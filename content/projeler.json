@@ -193,7 +193,7 @@
     "demo": "",
     "gorsel": "/uploads/foto2-mwgkgp0c.png",
     "gorselTipi": "cip",
-    "anaSayfada": false,
+    "anaSayfada": true,
     "en": {
       "baslik": "Sleep Disorder Classification using Signal Processing Filters on Tabular Data",
       "kategori": "Health",

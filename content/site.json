@@ -22,8 +22,11 @@
     "Makine Öğrenmesi"
   ],
   "uygulamaAlanlari": [
-    "Enerji",
-    "Savunma"
+    "Yapay Zekâ",
+    "Makine Öğrenmesi",
+    "Büyük Dil Modelleri",
+    "Derin Öğrenme",
+    "Veri Bilimi"
   ],
   "araclar": [
     {
@@ -201,8 +204,11 @@
       "Embedded systems"
     ],
     "uygulamaAlanlari": [
-      "Energy",
-      "Defense"
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Large Language Models",
+      "Deep Learning",
+      "Data Science"
     ],
     "araclar": [
       {
@@ -214,7 +220,7 @@
         "icerik": "Python, SQL, C/C++, Java"
       },
       {
-        "baslik": "Araçlar & Ortamlar",
+        "baslik": "Tools & Environments",
         "icerik": "Git/GitHub, Linux Sistem Yönetimi, Virtualization (UTM/Ubuntu/Kali)"
       },
       {
