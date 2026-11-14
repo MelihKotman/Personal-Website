@@ -27,20 +27,20 @@
   ],
   "araclar": [
     {
-      "baslik": "Modelleme",
-      "icerik": "LightGBM, PatchTST, Autoformer, EfficientNet, K-Means, SHAP"
+      "baslik": "Veri Bilimi & ML/DL",
+      "icerik": "Pandas, NumPy, Scikit-Learn, PyTorch, TensorFlow, LightGBM, 1D-CNN, LSTM, XAI (SHAP), SciPy, PyWavelets"
     },
     {
-      "baslik": "Servis ve veri",
-      "icerik": "FastAPI, Go, PostgreSQL, TimescaleDB"
-    },
-    {
-      "baslik": "Arayüz",
-      "icerik": "Next.js, PyQt5"
+      "baslik": "Diller",
+      "icerik": "Python, SQL, C/C++, Java"
     },
     {
       "baslik": "Donanım",
       "icerik": "Arduino, FPGA, Verilog"
+    },
+    {
+      "baslik": "Araçlar & Ortamlar",
+      "icerik": "Git/GitHub, Linux Sistem Yönetimi, Virtualization (UTM/Ubuntu/Kali)"
     }
   ],
   "ozgecmis": "/uploads/melihkotmanturkcecv-mwgkswt9.pdf",
@@ -186,8 +186,8 @@
     "durum": "Open to internships and jobs",
     "kisaca": "I'm a final-year Computer Engineering student at Bolu Abant İzzet Baysal University. I have a conference paper and a book chapter; my focus is on energy and defense applications.",
     "hakkimda": [
-      "I'm a computer engineering student specializing in machine learning and AI. I care less about how a model looks on paper and more about what it does inside a running system.",
-      "I've worked on time series forecasting, image classification and real-time services, and I've gone down to the hardware level with Arduino and FPGAs. Energy and defense are the two domains I keep coming back to. I'm a member of the AI Research Group at BAİBÜ Computer Engineering."
+      "I am a senior computer engineering student at Abant Izzet Baysal University. I continue to develop my skills with a focus on data science and machine learning.  Through Kaggle and individual projects, I am working on data analysis, data preprocessing, and model development processes. I am particularly interested in topics such as tabular datasets, model performance, and the impact of data quality on classification.",
+      "I actively use Python, scikit-learn, TensorFlow, and data analysis libraries, and I continue my learning journey by sharing my projects on GitHub. My goal is to develop both my technical and research skills by working on teams that solve data-driven problems."
     ],
     "egitim": {
       "bolum": "B.Sc. in Computer Engineering",
@@ -206,16 +206,16 @@
     ],
     "araclar": [
       {
-        "baslik": "Modeling",
-        "icerik": "LightGBM, PatchTST, Autoformer, EfficientNet, K-Means, SHAP"
+        "baslik": "Data Science & ML/DL",
+        "icerik": "Pandas, NumPy, Scikit-Learn, PyTorch, TensorFlow, LightGBM, 1D-CNN, LSTM, XAI (SHAP), SciPy, PyWavelets"
       },
       {
-        "baslik": "Services & data",
-        "icerik": "FastAPI, Go, PostgreSQL, TimescaleDB"
+        "baslik": "Programming Languages",
+        "icerik": "Python, SQL, C/C++, Java"
       },
       {
-        "baslik": "Interfaces",
-        "icerik": "Next.js, PyQt5"
+        "baslik": "Araçlar & Ortamlar",
+        "icerik": "Git/GitHub, Linux Sistem Yönetimi, Virtualization (UTM/Ubuntu/Kali)"
       },
       {
         "baslik": "Hardware",
