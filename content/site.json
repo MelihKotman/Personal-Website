@@ -1,38 +1,211 @@
 {
   "ad": "Melih Yiğit Kotman",
-  "kisaltma": "M—K",
+  "kisaltma": "MYK",
   "unvan": "Bilgisayar Mühendisliği, 4. sınıf",
   "kurum": "Bolu Abant İzzet Baysal Üniversitesi",
-  "kisaca": "Bolu Abant İzzet Baysal Üniversitesi'nde Bilgisayar Mühendisliği son sınıf öğrencisiyim. Bir konferans bildirim ve bir kitap bölümüm var; ilgim enerji ve savunma uygulamalarında.",
+  "durum": "Staj ve iş fırsatlarına açık",
+  "kisaca": "Veri bilimi ve makine öğrenmesi alanında uzmanlaşan son sınıf Bilgisayar Mühendisliği öğrencisiyim. Uçtan uca veri pipeline’ları, makine öğrenmesi modelleri ve açıklanabilir yapay zeka üzerine çalışıyorum.",
   "hakkimda": [
-    "Makine öğrenmesi ve yapay zekâ üzerine uzmanlaşan bir bilgisayar mühendisliği öğrencisiyim. Modelin kâğıt üzerinde değil, çalışan bir sistemin içinde ne yaptığıyla ilgileniyorum.",
-    "Zaman serisi tahmini, görüntü sınıflandırma ve gerçek zamanlı servisler üzerinde çalıştım; Arduino ve FPGA ile donanım tarafına da girdim. Enerji ve savunma uygulamaları sürekli döndüğüm iki alan. BAİBÜ Bilgisayar Mühendisliği Yapay Zekâ Araştırma Grubu'nda yer alıyorum."
+    "Abant İzzet Baysal Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisiyim. Veri bilimi ve makine öğrenmesi alanlarına odaklanarak kendimi geliştirmeye devam ediyorum.",
+    "Kaggle ve bireysel projeler üzerinden veri analizi, veri ön işleme ve model geliştirme süreçleri üzerine çalışıyorum. Özellikle tabular veri setleri, model performansı ve veri kalitesinin sınıflandırma üzerindeki etkisi gibi konular ilgimi çekiyor.",
+    "Python, scikit-learn, TensorFlow ve veri analizi kütüphanelerini aktif olarak kullanıyor, projelerimi GitHub üzerinden paylaşarak öğrenme sürecimi sürdürüyorum. Amacım veri odaklı problemlere çözüm üreten ekiplerde yer alarak hem teknik hem de araştırma yönümü geliştirmek."
   ],
   "egitim": {
-    "bolum": "Bilgisayar Mühendisliği, lisans",
+    "bolum": "Bilgisayar Mühendisliği, Lisans",
     "okul": "Bolu Abant İzzet Baysal Üniversitesi",
     "donem": "4. sınıf"
   },
-  "ilgiAlanlari": ["Zaman serisi tahmini", "Görüntü sınıflandırma", "LLM ve RAG", "Gömülü sistemler"],
-  "uygulamaAlanlari": ["Enerji", "Savunma"],
-  "araclar": [
-    { "baslik": "Modelleme", "icerik": "LightGBM, PatchTST, Autoformer, EfficientNet, K-Means, SHAP" },
-    { "baslik": "Servis ve veri", "icerik": "FastAPI, Go, PostgreSQL, TimescaleDB" },
-    { "baslik": "Arayüz", "icerik": "Next.js, PyQt5" },
-    { "baslik": "Donanım", "icerik": "Arduino, FPGA, Verilog" }
+  "ilgiAlanlari": [
+    "Zaman serisi tahmini",
+    "Görüntü sınıflandırma",
+    "LLM ve RAG",
+    "Makine Öğrenmesi"
   ],
-  "ozgecmis": "",
-  "portre": "",
-  "github": { "kullanici": "", "url": "https://github.com/" },
-  "kaggle": { "kullanici": "", "url": "https://www.kaggle.com/" },
+  "uygulamaAlanlari": [
+    "Enerji",
+    "Savunma"
+  ],
+  "araclar": [
+    {
+      "baslik": "Modelleme",
+      "icerik": "LightGBM, PatchTST, Autoformer, EfficientNet, K-Means, SHAP"
+    },
+    {
+      "baslik": "Servis ve veri",
+      "icerik": "FastAPI, Go, PostgreSQL, TimescaleDB"
+    },
+    {
+      "baslik": "Arayüz",
+      "icerik": "Next.js, PyQt5"
+    },
+    {
+      "baslik": "Donanım",
+      "icerik": "Arduino, FPGA, Verilog"
+    }
+  ],
+  "ozgecmis": "/uploads/melihkotmanturkcecv-mwgkswt9.pdf",
+  "portre": "/uploads/img-1763-mwgl14h2.jpg",
+  "github": {
+    "kullanici": "MelihKotman",
+    "url": "https://github.com/"
+  },
+  "kaggle": {
+    "kullanici": "MelihKotman",
+    "url": "https://www.kaggle.com/melihkotman"
+  },
   "baglantilar": [
-    { "ad": "E-posta gönder", "url": "mailto:", "ikon": "eposta", "ozelIkon": "" },
-    { "ad": "GitHub", "url": "https://github.com/", "ikon": "kod", "ozelIkon": "" },
-    { "ad": "Kaggle", "url": "https://www.kaggle.com/", "ikon": "veri", "ozelIkon": "" },
-    { "ad": "LinkedIn", "url": "https://www.linkedin.com/", "ikon": "is", "ozelIkon": "" }
+    {
+      "ad": "E-posta gönder",
+      "url": "mailto:mykotman@icloud.com",
+      "ikon": "eposta",
+      "ozelIkon": "",
+      "adEn": "Send an email"
+    },
+    {
+      "ad": "GitHub",
+      "url": "https://github.com/MelihKotman",
+      "ikon": "kod",
+      "ozelIkon": "/uploads/github-svgrepo-com-mwgkx62z.svg",
+      "adEn": "GitHub"
+    },
+    {
+      "ad": "Kaggle",
+      "url": "https://www.kaggle.com/melihkotman",
+      "ikon": "veri",
+      "ozelIkon": "/uploads/kaggle-svgrepo-com-mwgkx9sp.svg"
+    },
+    {
+      "ad": "LinkedIn",
+      "url": "https://www.linkedin.com/in/melih-kotman/",
+      "ikon": "is",
+      "ozelIkon": "/uploads/linkedin-svgrepo-com-mwgkxd4w.svg"
+    }
   ],
   "akademikProfiller": [
-    { "ad": "Google Scholar", "url": "https://scholar.google.com/", "aciklama": "" },
-    { "ad": "ORCID", "url": "https://orcid.org/", "aciklama": "" }
-  ]
+    {
+      "ad": "ORCID",
+      "url": "https://orcid.org/",
+      "aciklama": "0009-0000-4555-6369"
+    }
+  ],
+  "zamanCizelgesi": [
+    {
+      "tur": "yayin",
+      "baslik": "Güneş Enerjisi Üretimi Tahmininde Transformer Tabanlı ve Rejim Duyarlı Uyarlamalı Sinyal Filtreleme: Küresel Ölçekte Genellenebilir Ve Açıklanabilir Boru Hattı Tasarımı",
+      "kurum": "Farklı Disiplinlerde Makine Öğrenmesi Uygulamaları: Tahmin, Sınıflandırma ve Açıklanabilirlik Üzerine Vaka Çalışmaları, Bidge Yayınevi",
+      "baslangic": "2026-08",
+      "aciklama": ""
+    },
+    {
+      "tur": "yayin",
+      "baslik": "Tabular Verilerde Sinyal İşleme Filtrelerinin Uyku Bozukluğu Sınıflandırması Üzerindeki Etkisinin Değerlendirilmesi",
+      "kurum": "6. Uluslararası Mühendislik Araştırmaları Sempozyumu",
+      "baslangic": "2026-05",
+      "aciklama": "",
+      "konum": "Düzce"
+    },
+    {
+      "tur": "deneyim",
+      "baslik": "Lisans Araştırma Stajyeri",
+      "kurum": "BAİBÜ",
+      "baslangic": "2026-01",
+      "aciklama": "Python, Pandas, SciPy ve PyWavelets kullanılarak tabular sağlık verileri için 12 sinyal işleme filtresi içeren veri ön işleme (preprocessing) pipeline’ı geliştirildi.",
+      "bitis": "2026-02",
+      "konum": "Bolu"
+    },
+    {
+      "tarih": "Eylül 2026 - Devam",
+      "tur": "deneyim",
+      "baslik": "Araştırmacı Öğrenci",
+      "aciklama": "BAİBÜ Mühendislik Fakültesi Bilgisayar Mühendisliği Bölümü altında kurulan yarışma, savunma sanayii, sanayi iş birliği ve akademik alanlardaki çalışmalarda yer alan araştırma öğrencisiyim",
+      "en": {
+        "baslik": "Research Student",
+        "aciklama": "I am a graduate student involved in research projects in the fields of the defense industry, industrial collaboration, and academia as part of a competition established under the Department of Computer Engineering at the BAİBÜ Faculty of Engineering.",
+        "kurum": "BAIBU Artificial Intelligence Research Group",
+        "konum": "Bolu"
+      },
+      "baslangic": "2026-09",
+      "devam": true,
+      "bitis": "",
+      "etiketler": [],
+      "kurum": "BAİBÜ Yapay Zekâ Araştırma Grubu",
+      "konum": "Bolu"
+    },
+    {
+      "tarih": "[YIL]",
+      "tur": "deneyim",
+      "baslik": "Eğitmen",
+      "aciklama": "Senaryo tabanlı takım etkinlikleriyle öğrencilerin problem çözme, analitik düşünme ve karar verme becerilerini geliştirme.",
+      "en": {
+        "baslik": "Lecturer",
+        "aciklama": "Develop students' problem-solving, analytical thinking, and decision-making skills through scenario-based team activities.",
+        "kurum": "DENEYAP Türkiye",
+        "konum": "Bolu"
+      },
+      "kurum": "DENEYAP Türkiye",
+      "konum": "Bolu",
+      "baslangic": "2026-05",
+      "devam": false,
+      "bitis": "2026-09"
+    },
+    {
+      "tarih": "[YIL]",
+      "tur": "deneyim",
+      "baslik": "Lisans Araştırma Stajyeri",
+      "aciklama": "Python, R ve SQL kullanılarak olasılık, istatistiksel çıkarım, lineer cebir ve kalkülüs temellerini kapsayan yapılandırılmış bir öz-çalışma müfredatı (DS-Mastery-Journey) geliştirildi; notebook tabanlı laboratuvar çalışmaları hazırlandı.",
+      "en": {
+        "baslik": "Research Intern",
+        "aciklama": "A structured self-study curriculum (DS-Mastery-Journey) covering the fundamentals of probability, statistical inference, linear algebra, and calculus was developed using Python, R, and SQL; notebook-based lab exercises were prepared.",
+        "kurum": "BAIBU",
+        "konum": "Bolu"
+      },
+      "kurum": "BAİBÜ",
+      "konum": "Bolu",
+      "baslangic": "2026-08",
+      "bitis": "2026-08"
+    }
+  ],
+  "en": {
+    "unvan": "Computer Engineering, 4th year",
+    "kurum": "Bolu Abant İzzet Baysal University",
+    "durum": "Open to internships and jobs",
+    "kisaca": "I'm a final-year Computer Engineering student at Bolu Abant İzzet Baysal University. I have a conference paper and a book chapter; my focus is on energy and defense applications.",
+    "hakkimda": [
+      "I'm a computer engineering student specializing in machine learning and AI. I care less about how a model looks on paper and more about what it does inside a running system.",
+      "I've worked on time series forecasting, image classification and real-time services, and I've gone down to the hardware level with Arduino and FPGAs. Energy and defense are the two domains I keep coming back to. I'm a member of the AI Research Group at BAİBÜ Computer Engineering."
+    ],
+    "egitim": {
+      "bolum": "B.Sc. in Computer Engineering",
+      "okul": "Bolu Abant İzzet Baysal University",
+      "donem": "4th year"
+    },
+    "ilgiAlanlari": [
+      "Time series forecasting",
+      "Image classification",
+      "LLMs and RAG",
+      "Embedded systems"
+    ],
+    "uygulamaAlanlari": [
+      "Energy",
+      "Defense"
+    ],
+    "araclar": [
+      {
+        "baslik": "Modeling",
+        "icerik": "LightGBM, PatchTST, Autoformer, EfficientNet, K-Means, SHAP"
+      },
+      {
+        "baslik": "Services & data",
+        "icerik": "FastAPI, Go, PostgreSQL, TimescaleDB"
+      },
+      {
+        "baslik": "Interfaces",
+        "icerik": "Next.js, PyQt5"
+      },
+      {
+        "baslik": "Hardware",
+        "icerik": "Arduino, FPGA, Verilog"
+      }
+    ]
+  }
 }

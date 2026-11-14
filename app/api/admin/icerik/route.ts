@@ -1,18 +1,23 @@
 import { NextResponse } from 'next/server';
 import { hepsiniOku, KOLEKSIYONLAR, yaz, type Koleksiyon } from '@/lib/icerik';
+import { istekOturumu } from '@/lib/adminOturum';
+import { yerelIstekMi } from '@/lib/yerelKoruma';
 
 export const dynamic = 'force-dynamic';
 
 // Yönetim paneli yalnızca kendi bilgisayarında (npm run dev) çalışır.
-const yerelMi = () => process.env.NODE_ENV === 'development';
-
-export async function GET() {
-  if (!yerelMi()) return new NextResponse('Bulunamadı', { status: 404 });
+export async function GET(istek: Request) {
+  if (!yerelIstekMi(istek)) return new NextResponse('Bulunamadı', { status: 404 });
+  if (!istekOturumu(istek)) return NextResponse.json({ hata: 'Oturum yok ya da süresi doldu' }, { status: 401 });
   return NextResponse.json(hepsiniOku());
 }
 
 export async function PUT(istek: Request) {
-  if (!yerelMi()) return new NextResponse('Bulunamadı', { status: 404 });
+  if (!yerelIstekMi(istek)) return new NextResponse('Bulunamadı', { status: 404 });
+  if (!istekOturumu(istek)) return NextResponse.json({ hata: 'Oturum yok ya da süresi doldu' }, { status: 401 });
+  if (!istek.headers.get('content-type')?.includes('application/json')) {
+    return NextResponse.json({ hata: 'JSON bekleniyor' }, { status: 415 });
+  }
   const govde = (await istek.json()) as { koleksiyon?: string; veri?: unknown };
   if (!govde.koleksiyon || !KOLEKSIYONLAR.includes(govde.koleksiyon as Koleksiyon)) {
     return NextResponse.json({ hata: 'Geçersiz koleksiyon' }, { status: 400 });

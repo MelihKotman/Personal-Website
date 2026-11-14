@@ -1,17 +1,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
+import { istekOturumu } from '@/lib/adminOturum';
+import { yerelIstekMi } from '@/lib/yerelKoruma';
 
 export const dynamic = 'force-dynamic';
 
 const IZINLI = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.pdf'];
+const EN_BUYUK = 15 * 1024 * 1024; // 15 MB
 
 export async function POST(istek: Request) {
-  if (process.env.NODE_ENV !== 'development') return new NextResponse('Bulunamadı', { status: 404 });
+  if (!yerelIstekMi(istek)) return new NextResponse('Bulunamadı', { status: 404 });
+  if (!istekOturumu(istek)) return NextResponse.json({ hata: 'Oturum yok ya da süresi doldu' }, { status: 401 });
 
   const form = await istek.formData();
   const dosya = form.get('dosya');
   if (!(dosya instanceof File)) return NextResponse.json({ hata: 'Dosya yok' }, { status: 400 });
+
+  if (dosya.size > EN_BUYUK) return NextResponse.json({ hata: 'Dosya 15 MB\'tan büyük olamaz' }, { status: 413 });
 
   const uzanti = path.extname(dosya.name).toLowerCase();
   if (!IZINLI.includes(uzanti)) {

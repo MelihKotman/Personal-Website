@@ -1,30 +1,46 @@
 [
   {
-    "id": "konferans-bildirisi",
-    "tur": "Konferans bildirisi",
-    "baslik": "[BİLDİRİ BAŞLIĞI]",
-    "yazarlar": "M. Y. Kotman, [DİĞER YAZARLAR]",
-    "yer": "[KONFERANS ADI]",
-    "yayinevi": "",
-    "yil": "[YIL]",
-    "doi": "",
-    "pdf": "",
-    "gorsel": "",
-    "gorselTipi": "makale",
-    "anaSayfada": true
-  },
-  {
     "id": "kitap-bolumu",
     "tur": "Kitap bölümü",
-    "baslik": "[BÖLÜM BAŞLIĞI]",
-    "yazarlar": "M. Y. Kotman, [DİĞER YAZARLAR]",
-    "yer": "[KİTAP ADI]",
-    "yayinevi": "[YAYINEVİ]",
-    "yil": "[YIL]",
+    "baslik": "Güneş Enerjisi Üretimi Tahmininde Transformer Tabanlı ve Rejim Duyarlı Uyarlamalı Sinyal Filtreleme: Küresel Ölçekte Genellenebilir Ve Açıklanabilir Boru Hattı Tasarımı",
+    "yazarlar": "M. Y. Kotman, M. Milli",
+    "yer": "Farklı Disiplinlerde Makine Öğrenmesi Uygulamaları: Tahmin, Sınıflandırma ve Açıklanabilirlik Üzerine Vaka Çalışmaları",
+    "yayinevi": "Bidge Yayınevi",
+    "yil": "2026",
     "doi": "",
     "pdf": "",
     "gorsel": "",
     "gorselTipi": "kitap",
-    "anaSayfada": true
+    "anaSayfada": true,
+    "kimlikler": [
+      {
+        "tur": "doi",
+        "deger": "10.70269/10.70269/4277655638"
+      }
+    ]
+  },
+  {
+    "id": "konferans-bildirisi",
+    "tur": "Konferans bildirisi",
+    "baslik": "Tabular Verilerde Sinyal İşleme Filtrelerinin Uyku Bozukluğu Sınıflandırması Üzerindeki Etkisinin Değerlendirilmesi",
+    "yazarlar": "M. Y. Kotman, B. Dağ, M. Milli, İ. H. Parlak, F. Demiray",
+    "yer": "6. Uluslararası Mühendislik Araştırmaları Sempozyumu",
+    "yayinevi": "",
+    "yil": "2026",
+    "doi": "",
+    "pdf": "",
+    "gorsel": "",
+    "gorselTipi": "makale",
+    "anaSayfada": true,
+    "ozet": "Uyku bozuklukları hem bireysel sağlık hem de toplumsal üretkenlik açısından önemli bir sorun oluşturmaktadır. Literatürde makine öğrenmesi tabanlı tanı sistemleri yaygın olarak incelenmiş olsa da çalışmaların büyük bölümü model mimarilerinin geliştirilmesi ve sınıf dengesizliğinin giderilmesine odaklanmıştır. Buna karşılık, zamansal bağımlılık içermeyen tabular sağlık verilerinde sinyal işleme tabanlı filtreleme yaklaşımlarının model davranışı üzerindeki etkisi sınırlı düzeyde araştırılmıştır. Bu çalışmada, Sleep Health and Lifestyle veri seti üzerinde toplam 12 farklı filtreleme yöntemi (Low-pass, Wavelet, Moving Average, EMA, Savitzky–Golay, LOESS, Spline, Kalman, Median, Hampel, Gaussian ve ham veri senaryosu) farklı makine öğrenmesi ve derin öğrenme modelleri ile sistematik olarak değerlendirilmiştir. Performans analizi, sınıf dengesizliğini daha dengeli yansıtmak amacıyla makro ortalamalı F1-skoru ve makro ROC-AUC metrikleri üzerinden gerçekleştirilmiştir. Elde edilen bulgular, filtreleme etkisinin veri yapısı ve model türüne bağlı olarak değiştiğini göstermektedir. Özellikle Wavelet tabanlı yaklaşım birçok modelde performansı koruyarak daha dengeli karar sınırları sunmuş, Hampel filtresi ise aykırı değerlere karşı kararlı sonuçlar üretmiştir. Buna karşılık, agresif yumuşatma tekniklerinin ayırt edici varyansı azaltabildiği gözlemlenmiştir. Bu çalışma, tabular sağlık verilerinde uygun filtre seçiminin model davranışını stabilize edebileceğini ve filtre–model uyumunun performans değerlendirmelerinde kritik bir değişken olduğunu deneysel olarak ortaya koymaktadır.",
+    "en": {
+      "ozet": "Sleep disorders pose a significant problem for both individual health and societal productivity. Although machine learning-based diagnostic systems have been widely studied in the literature, most studies have focused on developing model architectures and addressing class imbalance. In contrast, the effect of signal-processing-based filtering approaches on model behaviour in tabular health data, which lacks temporal dependencies, has been investigated to a limited extent. In this study, 12 filtering methods (Low-pass, Wavelet, Moving Average, EMA, Savitzky–Golay, LOESS, Spline, Kalman, Median, Hampel, Gaussian, and raw data) were systematically evaluated across multiple machine learning and deep learning models on the Sleep Health and Lifestyle dataset. Performance was evaluated using the macro-averaged F1-score and macro-ROC-AUC to better reflect class imbalance. The findings indicate that the filtering effect varies depending on the data structure and model type. Specifically, the Wavelet-based approach maintained performance across many models while offering more balanced decision boundaries, and the Hampel filter produced stable results against outliers. In contrast, aggressive smoothing techniques were observed to reduce discriminative variance. This study experimentally demonstrates that appropriate filter selection in tabular health data can stabilise model behaviour and that filter–model compatibility is a critical variable in performance evaluations."
+    },
+    "kimlikler": [
+      {
+        "tur": "isbn",
+        "deger": "978-625-6330-27-6"
+      }
+    ]
   }
 ]

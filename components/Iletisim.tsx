@@ -1,14 +1,17 @@
+import { METIN, type Dil } from '@/lib/dil';
 import type { Baglanti } from '@/lib/tipler';
 import Ikon from './Ikon';
 
-export default function Iletisim({ baglantilar }: { baglantilar: Baglanti[] }) {
+export default function Iletisim({ baglantilar, dil = 'tr' }: { baglantilar: Baglanti[]; dil?: Dil }) {
+  const t = METIN[dil];
   return (
-    <footer className="iletisim">
+    <footer className="iletisim" id="iletisim" data-tema="acik">
       <div className="kap iletisim-ic">
-        <h2 className="dev-baslik">
-          İletişime<br />geçelim<span className="vurgu-nokta">.</span>
+        <p className="kucuk-baslik" data-belir="">{t.iletisimSoru}</p>
+        <h2 className="dev-baslik" data-belir="">
+          {t.iletisimBaslik}<span className="vurgu-nokta">.</span>
         </h2>
-        <div className="dugmeler">
+        <div className="dugmeler" data-belir="">
           {baglantilar.map((b, i) => (
             <a
               key={`${b.ad}-${i}`}
@@ -17,7 +20,7 @@ export default function Iletisim({ baglantilar }: { baglantilar: Baglanti[] }) {
               {...(b.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >
               <Ikon tip={b.ikon} ozel={b.ozelIkon} />
-              {b.ad}
+              {dil === 'en' && b.adEn?.trim() ? b.adEn : b.ad}
             </a>
           ))}
         </div>

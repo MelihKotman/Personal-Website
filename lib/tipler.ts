@@ -51,6 +51,17 @@ export interface Proje {
   gorsel: string;
   gorselTipi: GorselTipi;
   anaSayfada: boolean;
+  en?: { baslik?: string; kategori?: string; ozet?: string; aciklama?: string };
+}
+
+export type KimlikTuru = 'doi' | 'isbn' | 'issn' | 'arxiv' | 'handle' | 'pmid' | 'url' | 'diger';
+
+/** Yayın tanımlayıcısı (DOI, ISBN, ISSN, arXiv…) */
+export interface Kimlik {
+  tur: KimlikTuru;
+  deger: string;
+  /** Yalnızca "Diğer" için: örn. "Bildiri kitabı" */
+  etiket?: string;
 }
 
 export interface Yayin {
@@ -61,8 +72,13 @@ export interface Yayin {
   yer: string;
   yayinevi: string;
   yil: string;
+  /** Eski kayıtlarla uyum için; yeni kayıtlarda `kimlikler` kullanılır */
   doi: string;
+  kimlikler?: Kimlik[];
   pdf: string;
+  /** Yayın sayfasında görünen kısa tanıtım */
+  ozet?: string;
+  en?: { ozet?: string };
   gorsel: string;
   gorselTipi: GorselTipi;
   anaSayfada: boolean;
@@ -70,6 +86,8 @@ export interface Yayin {
 
 export interface Baglanti {
   ad: string;
+  /** İngilizce sürümde düğme yazısı */
+  adEn?: string;
   url: string;
   ikon: IkonTipi;
   ozelIkon: string;
@@ -86,11 +104,57 @@ export interface AracGrubu {
   icerik: string;
 }
 
+export type OlayTuru = 'egitim' | 'deneyim' | 'proje' | 'yayin' | 'yarisma' | 'odul';
+export const OLAY_TURLERI: { deger: OlayTuru; tr: string; en: string }[] = [
+  { deger: 'egitim', tr: 'Eğitim', en: 'Education' },
+  { deger: 'deneyim', tr: 'Deneyim', en: 'Experience' },
+  { deger: 'proje', tr: 'Proje', en: 'Project' },
+  { deger: 'yayin', tr: 'Yayın', en: 'Publication' },
+  { deger: 'yarisma', tr: 'Yarışma', en: 'Competition' },
+  { deger: 'odul', tr: 'Ödül', en: 'Award' },
+];
+
+export interface Olay {
+  tur: OlayTuru;
+  /** Pozisyon, derece ya da başlık: "Araştırmacı Öğrenci", "Lisans, Bilgisayar Mühendisliği" */
+  baslik: string;
+  /** Kurum, şirket, etkinlik ya da konferans */
+  kurum?: string;
+  /** Şehir ya da "Uzaktan" */
+  konum?: string;
+  /** "2026-09" ya da yalnızca yıl "2026" */
+  baslangic?: string;
+  /** "2027-06" ya da "2027"; boşsa tek tarihli bir olaydır */
+  bitis?: string;
+  devam?: boolean;
+  aciklama: string;
+  etiketler?: string[];
+  /** http(s) bağlantısı, isteğe bağlı */
+  baglanti?: string;
+  /** Eski serbest metin tarih alanı (yeni kayıtlarda kullanılmaz) */
+  tarih?: string;
+  en?: { baslik?: string; kurum?: string; konum?: string; aciklama?: string };
+}
+
+export interface SiteCevirisi {
+  unvan?: string;
+  kurum?: string;
+  durum?: string;
+  kisaca?: string;
+  hakkimda?: string[];
+  egitim?: { bolum?: string; okul?: string; donem?: string };
+  ilgiAlanlari?: string[];
+  uygulamaAlanlari?: string[];
+  araclar?: AracGrubu[];
+}
+
 export interface Site {
   ad: string;
   kisaltma: string;
   unvan: string;
   kurum: string;
+  /** Üst menüdeki durum rozeti, örn. "Staj fırsatlarına açık". Boşsa görünmez. */
+  durum?: string;
   kisaca: string;
   hakkimda: string[];
   egitim: { bolum: string; okul: string; donem: string };
@@ -103,6 +167,8 @@ export interface Site {
   kaggle: { kullanici: string; url: string };
   baglantilar: Baglanti[];
   akademikProfiller: AkademikProfil[];
+  zamanCizelgesi?: Olay[];
+  en?: SiteCevirisi;
 }
 
 export interface Icerik {

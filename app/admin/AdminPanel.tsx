@@ -1,18 +1,24 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { yazarlariAyir } from '@/lib/bibtex';
+import { KIMLIK_TURLERI, kimlikleri, kimlikUyarisi } from '@/lib/kimlik';
+import { AY_ADLARI_TAM, aralikYaz, olayUyarisi, sureYaz } from '@/lib/zaman';
 import {
-  GORSEL_TIPLERI, IKON_TIPLERI, YAYIN_TURLERI,
-  type Baglanti, type GorselTipi, type Icerik, type IkonTipi, type Proje, type Site, type Yayin,
+  GORSEL_TIPLERI, IKON_TIPLERI, OLAY_TURLERI, YAYIN_TURLERI,
+  type Baglanti, type Kimlik, type KimlikTuru, type Olay, type OlayTuru, type SiteCevirisi, type GorselTipi, type Icerik, type IkonTipi, type Proje, type Site, type Yayin,
 } from '@/lib/tipler';
 import { CizimGorsel } from '@/components/Gorsel';
 import Ikon from '@/components/Ikon';
 
 type Sekme = 'yayinlar' | 'projeler' | 'profil';
 
+/** Daha önce yayınlarda geçen yazarlar: yeni yayında öneri olarak çıkar */
+const YazarOnerileri = createContext<string[]>([]);
+
 const BOS_YAYIN: Yayin = {
   id: '', tur: 'Konferans bildirisi', baslik: '', yazarlar: 'M. Y. Kotman', yer: '', yayinevi: '',
-  yil: String(new Date().getFullYear()), doi: '', pdf: '', gorsel: '', gorselTipi: 'makale', anaSayfada: true,
+  yil: String(new Date().getFullYear()), doi: '', pdf: '', ozet: '', gorsel: '', gorselTipi: 'makale', anaSayfada: true,
 };
 const BOS_PROJE: Proje = {
   id: '', baslik: '', kategori: '', ozet: '', aciklama: '', teknolojiler: [], github: '', demo: '',
@@ -33,6 +39,7 @@ async function dosyaYukle(dosya: File): Promise<string> {
   const form = new FormData();
   form.append('dosya', dosya);
   const yanit = await fetch('/api/admin/yukle', { method: 'POST', body: form });
+  if (yanit.status === 401) { location.reload(); throw new Error('Oturum süresi doldu'); }
   const veri = await yanit.json();
   if (!yanit.ok) throw new Error(veri.hata || 'Yüklenemedi');
   return veri.yol as string;
@@ -49,7 +56,10 @@ export default function AdminPanel() {
 
   useEffect(() => {
     fetch('/api/admin/icerik')
-      .then((y) => (y.ok ? y.json() : Promise.reject(new Error(`${y.status}`))))
+      .then((y) => {
+        if (y.status === 401) location.reload();
+        return y.ok ? y.json() : Promise.reject(new Error(`${y.status}`));
+      })
       .then(setIcerik)
       .catch(() => setHata('İçerik okunamadı. Sunucunun "npm run dev" ile çalıştığından emin ol.'));
   }, []);
@@ -69,6 +79,7 @@ export default function AdminPanel() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ koleksiyon, veri }),
       });
+      if (yanit.status === 401) { location.reload(); return; }
       if (!yanit.ok) throw new Error();
       bildir('Kaydedildi');
     } catch {
@@ -87,7 +98,17 @@ export default function AdminPanel() {
           <h1>Yönetim paneli</h1>
           <p className="ap-bilgi">Değişiklikler anında <code>content/</code> klasörüne yazılır. Yayına almak için kodu GitHub&apos;a gönder.</p>
         </div>
-        <a className="ap-dugme" href="/" target="_blank" rel="noopener noreferrer">Siteyi aç</a>
+        <div className="ap-ust-dugmeler">
+          <a className="ap-dugme" href="/" target="_blank" rel="noopener noreferrer">Siteyi aç</a>
+          <ParolaDegistir bildir={bildir} />
+          <button
+            type="button"
+            className="ap-dugme"
+            onClick={async () => { await fetch('/api/admin/cikis', { method: 'POST' }); location.reload(); }}
+          >
+            Çıkış
+          </button>
+        </div>
       </header>
 
       <nav className="ap-sekmeler" aria-label="Bölümler">
@@ -103,6 +124,7 @@ export default function AdminPanel() {
       </nav>
 
       {sekme === 'yayinlar' && (
+        <YazarOnerileri.Provider value={[...new Set(icerik.yayinlar.flatMap((y) => yazarlariAyir(y.yazarlar)).filter((a) => !/[[\]]/.test(a)))]}>
         <KayitBolumu<Yayin>
           key="yayinlar"
           kayitlar={icerik.yayinlar}
@@ -112,6 +134,7 @@ export default function AdminPanel() {
           onDegis={(v) => kaydet('yayinlar', v)}
           Form={YayinFormu}
         />
+        </YazarOnerileri.Provider>
       )}
       {sekme === 'projeler' && (
         <KayitBolumu<Proje>
@@ -340,7 +363,8 @@ function FormDugmeleri({ onIptal, gecerli }: { onIptal: () => void; gecerli: boo
 /* Yayın formu                                                         */
 
 function YayinFormu({ deger, onKaydet, onIptal }: FormProps<Yayin>) {
-  const [y, setY] = useState<Yayin>(deger);
+  // Eski tek "doi" alanı tanımlayıcı listesine taşınır
+  const [y, setY] = useState<Yayin>({ ...deger, kimlikler: kimlikleri(deger), doi: '' });
   const d = <K extends keyof Yayin>(k: K, v: Yayin[K]) => setY((o) => ({ ...o, [k]: v }));
   const kitap = y.tur === 'Kitap bölümü';
 
@@ -359,8 +383,12 @@ function YayinFormu({ deger, onKaydet, onIptal }: FormProps<Yayin>) {
       <Alan etiket="Başlık *">
         <input value={y.baslik} onChange={(e) => d('baslik', e.target.value)} required />
       </Alan>
-      <Alan etiket="Yazarlar" ipucu="Örn. M. Y. Kotman, A. Yılmaz">
-        <input value={y.yazarlar} onChange={(e) => d('yazarlar', e.target.value)} />
+      <YazarSecici deger={y.yazarlar} onChange={(v) => d('yazarlar', v)} />
+      <Alan etiket="Kısa açıklama" ipucu="Yayınlar sayfasında başlığın altında görünür. 2-4 cümle: ne sordun, nasıl yaptın, ne buldun. BibTeX'e abstract olarak da girer.">
+        <MetinAlani rows={4} value={y.ozet ?? ''} onChange={(v) => d('ozet', v)} />
+      </Alan>
+      <Alan etiket="Kısa açıklama (İngilizce)" ipucu="Sitenin İngilizce sürümünde (/en) görünür. Boş bırakırsan Türkçesi gösterilir.">
+        <MetinAlani rows={3} value={y.en?.ozet ?? ''} onChange={(v) => d('en', { ...y.en, ozet: v })} />
       </Alan>
       <Alan etiket={kitap ? 'Kitap adı' : y.tur === 'Dergi makalesi' ? 'Dergi adı' : 'Konferans adı'}>
         <input value={y.yer} onChange={(e) => d('yer', e.target.value)} />
@@ -370,9 +398,11 @@ function YayinFormu({ deger, onKaydet, onIptal }: FormProps<Yayin>) {
           <input value={y.yayinevi} onChange={(e) => d('yayinevi', e.target.value)} />
         </Alan>
       )}
-      <Alan etiket="DOI" ipucu="Yalnızca numara yeterli, örn. 10.1109/XXXX.2026.1234567. Bağlantıyı site kendisi kurar.">
-        <input value={y.doi} onChange={(e) => d('doi', e.target.value)} placeholder="10.xxxx/xxxxx" />
-      </Alan>
+      <KimlikDuzenleyici
+        liste={y.kimlikler ?? []}
+        onChange={(v) => d('kimlikler', v)}
+        oneri={kitap ? 'isbn' : 'doi'}
+      />
       <DosyaAlani etiket="PDF" deger={y.pdf} onChange={(v) => d('pdf', v)} kabul="application/pdf" ipucu="İstersen tam metni yükle; yayıncının izin verdiğinden emin ol." />
       <GorselSecici gorsel={y.gorsel} tip={y.gorselTipi} onGorsel={(v) => d('gorsel', v)} onTip={(v) => d('gorselTipi', v)} />
       <label className="ap-anahtar">
@@ -381,6 +411,315 @@ function YayinFormu({ deger, onKaydet, onIptal }: FormProps<Yayin>) {
       </label>
       <FormDugmeleri onIptal={onIptal} gecerli={!!y.baslik.trim()} />
     </form>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Yolculuk (zaman çizelgesi)                                          */
+
+const BASLIK_ETIKETI: Record<OlayTuru, [string, string]> = {
+  egitim: ['Derece / bölüm', 'Lisans, Bilgisayar Mühendisliği'],
+  deneyim: ['Pozisyon', 'Araştırmacı Öğrenci, Stajyer Mühendis…'],
+  proje: ['Proje adı', 'homeVolt'],
+  yayin: ['Yayın türü ya da başlığı', 'Konferans bildirisi'],
+  yarisma: ['Yarışma ve derece', 'TEKNOFEST — Finalist'],
+  odul: ['Ödül', 'Bölüm birinciliği'],
+};
+const KURUM_ETIKETI: Record<OlayTuru, string> = {
+  egitim: 'Okul', deneyim: 'Kurum / şirket', proje: 'Kurum ya da ekip (isteğe bağlı)',
+  yayin: 'Konferans / dergi / kitap', yarisma: 'Düzenleyen', odul: 'Veren kurum',
+};
+
+function TarihSecici({ etiket, deger, onChange, kapali }: { etiket: string; deger?: string; onChange: (v: string) => void; kapali?: boolean }) {
+  const m = /^(\d{0,4})(?:-(\d{1,2}))?$/.exec(deger ?? '') ?? [];
+  const yil = m[1] ?? '';
+  const ay = m[2] ? String(Number(m[2])) : '';
+  const yaz = (y: string, a: string) => onChange(y ? (a ? `${y}-${a.padStart(2, '0')}` : y) : '');
+  return (
+    <div className="ap-alan">
+      <span className="ap-etiket">{etiket}</span>
+      <div className="ap-tarih">
+        <select aria-label={`${etiket}: ay`} value={ay} disabled={kapali} onChange={(e) => yaz(yil, e.target.value)}>
+          <option value="">Ay yok</option>
+          {AY_ADLARI_TAM.map((ad, i) => <option key={ad} value={String(i + 1)}>{ad}</option>)}
+        </select>
+        <input
+          aria-label={`${etiket}: yıl`}
+          inputMode="numeric"
+          placeholder="Yıl"
+          value={yil}
+          disabled={kapali}
+          onChange={(e) => yaz(e.target.value.replace(/\D/g, '').slice(0, 4), ay)}
+        />
+      </div>
+    </div>
+  );
+}
+
+function OlayKarti({ o, onChange, onSil }: { o: Olay; onChange: (o: Olay) => void; onSil: () => void }) {
+  const [etiketler, setEtiketler] = useState((o.etiketler ?? []).join(', '));
+  const d = <K extends keyof Olay>(k: K, v: Olay[K]) => onChange({ ...o, [k]: v });
+  const de = (k: 'baslik' | 'kurum' | 'konum' | 'aciklama', v: string) => onChange({ ...o, en: { ...o.en, [k]: v } });
+  const uyari = olayUyarisi(o);
+  const [baslikEtiketi, ornek] = BASLIK_ETIKETI[o.tur];
+  const onizleme = [aralikYaz(o, 'tr'), sureYaz(o, 'tr')].filter(Boolean).join(' · ');
+  return (
+    <div className="ap-olay">
+      <div className="ap-olay-ust">
+        <select aria-label="Tür" value={o.tur} onChange={(e) => d('tur', e.target.value as OlayTuru)}>
+          {OLAY_TURLERI.map((t) => <option key={t.deger} value={t.deger}>{t.tr}</option>)}
+        </select>
+        <span className="ap-olay-onizleme">{onizleme || 'Tarih yok'}</span>
+        <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={onSil}>Sil</button>
+      </div>
+      <Alan etiket={baslikEtiketi}><input value={o.baslik} onChange={(e) => d('baslik', e.target.value)} placeholder={ornek} /></Alan>
+      <div className="ap-iki">
+        <Alan etiket={KURUM_ETIKETI[o.tur]}><input value={o.kurum ?? ''} onChange={(e) => d('kurum', e.target.value)} /></Alan>
+        <Alan etiket="Konum (isteğe bağlı)"><input value={o.konum ?? ''} onChange={(e) => d('konum', e.target.value)} placeholder="Bolu, Ankara, Uzaktan…" /></Alan>
+      </div>
+      <div className="ap-iki">
+        <TarihSecici etiket="Başlangıç" deger={o.baslangic} onChange={(v) => d('baslangic', v)} />
+        <TarihSecici etiket="Bitiş" deger={o.devam ? '' : o.bitis} kapali={o.devam} onChange={(v) => d('bitis', v)} />
+      </div>
+      <label className="ap-anahtar">
+        <input type="checkbox" checked={!!o.devam} onChange={(e) => onChange({ ...o, devam: e.target.checked, bitis: e.target.checked ? '' : o.bitis })} />
+        <span>Devam ediyor</span>
+      </label>
+      <Alan etiket="Açıklama"><MetinAlani rows={3} value={o.aciklama} onChange={(v) => d('aciklama', v)} /></Alan>
+      <div className="ap-iki">
+        <Alan etiket="Etiketler (isteğe bağlı)" ipucu="Virgülle ayır: Python, PyTorch, YOLO">
+          <input
+            value={etiketler}
+            onChange={(e) => setEtiketler(e.target.value)}
+            onBlur={() => d('etiketler', etiketler.split(',').map((x) => x.trim()).filter(Boolean))}
+          />
+        </Alan>
+        <Alan etiket="Bağlantı (isteğe bağlı)"><input type="url" value={o.baglanti ?? ''} onChange={(e) => d('baglanti', e.target.value)} placeholder="https://…" /></Alan>
+      </div>
+      <details className="ap-ceviri">
+        <summary>İngilizce {o.en?.baslik ? '✓' : '— eksik'}</summary>
+        <div className="ap-iki">
+          <Alan etiket="Title / position"><input value={o.en?.baslik ?? ''} onChange={(e) => de('baslik', e.target.value)} /></Alan>
+          <Alan etiket="Organization"><input value={o.en?.kurum ?? ''} onChange={(e) => de('kurum', e.target.value)} /></Alan>
+        </div>
+        <Alan etiket="Location"><input value={o.en?.konum ?? ''} onChange={(e) => de('konum', e.target.value)} /></Alan>
+        <Alan etiket="Description"><MetinAlani rows={3} value={o.en?.aciklama ?? ''} onChange={(v) => de('aciklama', v)} /></Alan>
+      </details>
+      {uyari && <span className="ap-uyari">⚠ {uyari}</span>}
+    </div>
+  );
+}
+
+function OlayDuzenleyici({ olaylar, onChange }: { olaylar: Olay[]; onChange: (o: Olay[]) => void }) {
+  return (
+    <fieldset className="ap-grup">
+      <legend>Yolculuk (Hakkımda sayfasındaki zaman çizelgesi)</legend>
+      <p className="ap-ipucu">
+        Sitede kendiliğinden sıralanır: devam edenler en üstte, sonra en yeniden en eskiye. Ayı bilmiyorsan &quot;Ay yok&quot; bırak, yalnızca yıl görünür.
+        Bitiş tarihi olan kayıtlarda süre (örn. &quot;1 yıl 3 ay&quot;) kendiliğinden hesaplanır.
+      </p>
+      {olaylar.map((o, i) => (
+        <OlayKarti
+          key={i}
+          o={o}
+          onChange={(yeni) => onChange(olaylar.map((x, j) => (j === i ? yeni : x)))}
+          onSil={() => onChange(olaylar.filter((_, j) => j !== i))}
+        />
+      ))}
+      <button
+        type="button"
+        className="ap-dugme"
+        onClick={() => onChange([{ tur: 'deneyim', baslik: '', kurum: '', baslangic: String(new Date().getFullYear()), aciklama: '' }, ...olaylar])}
+      >
+        + Olay ekle
+      </button>
+    </fieldset>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Parola değiştirme                                                   */
+
+function ParolaDegistir({ bildir }: { bildir: (m: string, t?: 'iyi' | 'kotu') => void }) {
+  const [acik, setAcik] = useState(false);
+  const [mevcut, setMevcut] = useState('');
+  const [yeni, setYeni] = useState('');
+  const [tekrar, setTekrar] = useState('');
+  const [hata, setHata] = useState('');
+
+  async function gonder(e: React.FormEvent) {
+    e.preventDefault();
+    setHata('');
+    if (yeni !== tekrar) { setHata('Yeni parolalar aynı değil.'); return; }
+    const yanit = await fetch('/api/admin/parola', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mevcut, yeni }),
+    });
+    const veri = await yanit.json().catch(() => ({}));
+    if (!yanit.ok) { setHata(veri.hata ?? 'Değiştirilemedi.'); return; }
+    setAcik(false);
+    setMevcut(''); setYeni(''); setTekrar('');
+    bildir('Parola değiştirildi');
+  }
+
+  if (!acik) return <button type="button" className="ap-dugme" onClick={() => setAcik(true)}>Parolayı değiştir</button>;
+  return (
+    <form className="ap-parola" onSubmit={gonder}>
+      <input type="password" aria-label="Mevcut parola" placeholder="Mevcut parola" autoComplete="current-password" value={mevcut} onChange={(e) => setMevcut(e.target.value)} required />
+      <input type="password" aria-label="Yeni parola" placeholder="Yeni parola (en az 10)" autoComplete="new-password" value={yeni} onChange={(e) => setYeni(e.target.value)} required minLength={10} />
+      <input type="password" aria-label="Yeni parola tekrar" placeholder="Yeni parola (tekrar)" autoComplete="new-password" value={tekrar} onChange={(e) => setTekrar(e.target.value)} required />
+      <button type="submit" className="ap-dugme ap-dugme-ana">Kaydet</button>
+      <button type="button" className="ap-dugme" onClick={() => { setAcik(false); setHata(''); }}>Vazgeç</button>
+      {hata && <span className="ap-hata">{hata}</span>}
+    </form>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Tanımlayıcılar (DOI, ISBN…)                                         */
+
+function KimlikDuzenleyici({ liste, onChange, oneri }: { liste: Kimlik[]; onChange: (l: Kimlik[]) => void; oneri: KimlikTuru }) {
+  const degis = (i: number, k: Partial<Kimlik>) => onChange(liste.map((x, j) => (j === i ? { ...x, ...k } : x)));
+  const kullanilan = new Set(liste.map((k) => k.tur));
+  const siradaki = ([oneri, 'doi', 'isbn', 'issn', 'arxiv', 'url', 'diger'] as KimlikTuru[]).find((t) => !kullanilan.has(t) || t === 'diger') ?? 'diger';
+  return (
+    <fieldset className="ap-grup">
+      <legend>Tanımlayıcılar</legend>
+      <p className="ap-ipucu">DOI, ISBN, ISSN, arXiv… Hangisi varsa onu ekle; birden fazla da olabilir. İlki sitede öne çıkar. Bağlantıları site kendisi kurar.</p>
+      {liste.map((k, i) => {
+        const tur = KIMLIK_TURLERI.find((t) => t.deger === k.tur);
+        const uyari = kimlikUyarisi(k);
+        return (
+          <div key={i} className="ap-kimlik">
+            <select aria-label="Tür" value={k.tur} onChange={(e) => degis(i, { tur: e.target.value as KimlikTuru })}>
+              {KIMLIK_TURLERI.map((t) => <option key={t.deger} value={t.deger}>{t.ad}</option>)}
+            </select>
+            {k.tur === 'diger' && (
+              <input aria-label="Etiket" className="ap-kimlik-etiket" value={k.etiket ?? ''} onChange={(e) => degis(i, { etiket: e.target.value })} placeholder="Ne? örn. Bildiri kitabı" />
+            )}
+            <input aria-label="Değer" className="ap-genis" value={k.deger} onChange={(e) => degis(i, { deger: e.target.value })} placeholder={tur?.ornek} />
+            <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={() => onChange(liste.filter((_, j) => j !== i))}>Sil</button>
+            {uyari && <span className="ap-uyari">⚠ {uyari}</span>}
+          </div>
+        );
+      })}
+      <button type="button" className="ap-dugme" onClick={() => onChange([...liste, { tur: siradaki, deger: '' }])}>+ Tanımlayıcı ekle</button>
+    </fieldset>
+  );
+}
+
+/* PDF'ten kopyalanan metni temizler: satır sonlarını birleştirir, Unicode'u düzeltir. */
+function metniTemizle(t: string) {
+  return t
+    .normalize('NFC')
+    .replace(/\r\n?/g, '\n')
+    .replace(/(\S)-\n(?=\S)/g, '$1-')
+    .replace(/([^\n])\n(?!\n)/g, '$1 ')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\u00AD/g, '')
+    .trim();
+}
+
+/** PDF kopyalamasından kalan tipik bozuklukları sayar ("ü retkenlik", "signi icant"). */
+function bozuklukSayisi(t: string) {
+  // Türkçede tek başına "ü", "ö", "ğ" gibi bir kelime olmaz: "toplumsal ü retkenlik" PDF bozulmasıdır.
+  const ayrik = (t.match(/(^|\s)[üöğçşıÜÖĞÇŞ] (?=[a-zçğıöşü]{2,})/g) ?? []).length;
+  // "fi" / "fl" bitişik harfleri kaybolunca kalan parçalar
+  const kayip = (t.match(/\b(signi icant|speci ic\w*|re lect\w*|identi \w+|classi \w+|de ned|ef cient|in uence|ilter\w*|iltre\w*)\b/gi) ?? []).length;
+  return ayrik + kayip;
+}
+
+function MetinAlani({ value, onChange, rows }: { value: string; onChange: (v: string) => void; rows: number }) {
+  const sorun = bozuklukSayisi(value);
+  return (
+    <>
+      <textarea
+        rows={rows}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onPaste={(e) => {
+          const yapisan = e.clipboardData.getData('text/plain');
+          if (!yapisan.includes('\n')) return;
+          e.preventDefault();
+          const el = e.currentTarget;
+          const yeni = value.slice(0, el.selectionStart) + metniTemizle(yapisan) + value.slice(el.selectionEnd);
+          onChange(yeni);
+        }}
+      />
+      {sorun >= 2 && (
+        <span className="ap-uyari">
+          ⚠ Metin PDF&apos;ten kopyalanırken bozulmuş olabilir (ör. &quot;ü retkenlik&quot;, &quot;signi icant&quot;: harfler ayrılmış ya da &quot;fi&quot; kaybolmuş). Yayınlamadan önce kontrol et.
+        </span>
+      )}
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Yazar seçici                                                        */
+
+const benMiyim = (a: string) => /kotman/i.test(a);
+
+function YazarSecici({ deger, onChange }: { deger: string; onChange: (v: string) => void }) {
+  const oneriler = useContext(YazarOnerileri);
+  const [yeni, setYeni] = useState('');
+  const yazarlar = yazarlariAyir(deger);
+  const yaz = (liste: string[]) => onChange(liste.join(', '));
+
+  function ekle(ad: string) {
+    const temiz = ad.trim().replace(/,$/, '');
+    if (!temiz) return;
+    if (!yazarlar.some((a) => a.toLocaleLowerCase('tr') === temiz.toLocaleLowerCase('tr'))) yaz([...yazarlar, temiz]);
+    setYeni('');
+  }
+  function tasi(i: number, yon: -1 | 1) {
+    const l = [...yazarlar];
+    [l[i], l[i + yon]] = [l[i + yon], l[i]];
+    yaz(l);
+  }
+  const yeniKisiler = yazarlar.filter((a) => !benMiyim(a) && !/[[\]]/.test(a) && !oneriler.includes(a));
+  const kullanilmamis = oneriler.filter((o) => !benMiyim(o) && !yazarlar.includes(o));
+
+  return (
+    <fieldset className="ap-grup">
+      <legend>Yazarlar</legend>
+      <ol className="ap-yazarlar">
+        {yazarlar.map((a, i) => (
+          <li key={`${a}-${i}`} className={benMiyim(a) ? 'ben' : ''}>
+            <span className="ap-yazar-sira">{i + 1}</span>
+            <span className="ap-yazar-ad">{a}{benMiyim(a) && <em> (sen)</em>}</span>
+            <button type="button" onClick={() => tasi(i, -1)} disabled={i === 0} aria-label={`${a} öne al`}>↑</button>
+            <button type="button" onClick={() => tasi(i, 1)} disabled={i === yazarlar.length - 1} aria-label={`${a} geri al`}>↓</button>
+            <button type="button" onClick={() => yaz(yazarlar.filter((_, j) => j !== i))} aria-label={`${a} kaldır`}>×</button>
+          </li>
+        ))}
+      </ol>
+      <div className="ap-yazar-ekle">
+        <input
+          value={yeni}
+          list="yazar-onerileri"
+          placeholder="Ortak yazar ekle, örn. A. Yılmaz"
+          onChange={(e) => (e.target.value.endsWith(',') ? ekle(e.target.value) : setYeni(e.target.value))}
+          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); ekle(yeni); } }}
+          aria-label="Yazar adı"
+        />
+        <datalist id="yazar-onerileri">{kullanilmamis.map((o) => <option key={o} value={o} />)}</datalist>
+        <button type="button" className="ap-dugme" onClick={() => ekle(yeni)} disabled={!yeni.trim()}>Ekle</button>
+      </div>
+      {kullanilmamis.length > 0 && (
+        <div className="ap-yazar-oneriler">
+          <span className="ap-ipucu">Önceki yayınlardan:</span>
+          {kullanilmamis.slice(0, 12).map((o) => (
+            <button key={o} type="button" onClick={() => ekle(o)}>+ {o}</button>
+          ))}
+        </div>
+      )}
+      <span className="ap-ipucu">
+        Sıra atıftaki yazar sırasıdır. Aynı kişiyi her yayında aynı biçimde yaz ki ağda tek düğüm olsun.
+        {yeniKisiler.length > 0 && <> Bu yayın ağa {yeniKisiler.length} yeni kişi ekleyecek: <b>{yeniKisiler.join(', ')}</b>.</>}
+      </span>
+    </fieldset>
   );
 }
 
@@ -425,6 +764,16 @@ function ProjeFormu({ deger, onKaydet, onIptal }: FormProps<Proje>) {
           <input type="url" value={p.demo} onChange={(e) => d('demo', e.target.value)} placeholder="https://…" />
         </Alan>
       </div>
+      <fieldset className="ap-grup">
+        <legend>İngilizce (isteğe bağlı)</legend>
+        <p className="ap-ipucu">Sitenin İngilizce sürümünde (/en) bunlar görünür. Boş bıraktığın alanın Türkçesi gösterilir.</p>
+        <div className="ap-iki">
+          <Alan etiket="Title"><input value={p.en?.baslik ?? ''} onChange={(e) => d('en', { ...p.en, baslik: e.target.value })} /></Alan>
+          <Alan etiket="Category"><input value={p.en?.kategori ?? ''} onChange={(e) => d('en', { ...p.en, kategori: e.target.value })} /></Alan>
+        </div>
+        <Alan etiket="Short summary"><input value={p.en?.ozet ?? ''} onChange={(e) => d('en', { ...p.en, ozet: e.target.value })} /></Alan>
+        <Alan etiket="Description"><textarea rows={3} value={p.en?.aciklama ?? ''} onChange={(e) => d('en', { ...p.en, aciklama: e.target.value })} /></Alan>
+      </fieldset>
       <GorselSecici gorsel={p.gorsel} tip={p.gorselTipi} onGorsel={(v) => d('gorsel', v)} onTip={(v) => d('gorselTipi', v)} />
       <label className="ap-anahtar">
         <input type="checkbox" checked={p.anaSayfada} onChange={(e) => d('anaSayfada', e.target.checked)} />
@@ -443,6 +792,11 @@ function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => vo
   const [hakkimda, setHakkimda] = useState(site.hakkimda.join('\n\n'));
   const [ilgi, setIlgi] = useState(site.ilgiAlanlari.join(', '));
   const [uygulama, setUygulama] = useState(site.uygulamaAlanlari.join(', '));
+  const [hakkimdaEn, setHakkimdaEn] = useState((site.en?.hakkimda ?? []).join('\n\n'));
+  const [ilgiEn, setIlgiEn] = useState((site.en?.ilgiAlanlari ?? []).join(', '));
+  const [uygulamaEn, setUygulamaEn] = useState((site.en?.uygulamaAlanlari ?? []).join(', '));
+  const de = <K extends keyof SiteCevirisi>(k: K, v: SiteCevirisi[K]) => setS((o) => ({ ...o, en: { ...o.en, [k]: v } }));
+  const olaylar = s.zamanCizelgesi ?? [];
   const d = <K extends keyof Site>(k: K, v: Site[K]) => setS((o) => ({ ...o, [k]: v }));
   const virgul = (t: string) => t.split(',').map((x) => x.trim()).filter(Boolean);
 
@@ -467,6 +821,12 @@ function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => vo
           hakkimda: hakkimda.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
           ilgiAlanlari: virgul(ilgi),
           uygulamaAlanlari: virgul(uygulama),
+          en: {
+            ...s.en,
+            hakkimda: hakkimdaEn.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
+            ilgiAlanlari: virgul(ilgiEn),
+            uygulamaAlanlari: virgul(uygulamaEn),
+          },
         });
       }}
     >
@@ -480,6 +840,9 @@ function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => vo
           <Alan etiket="Unvan"><input value={s.unvan} onChange={(e) => d('unvan', e.target.value)} /></Alan>
           <Alan etiket="Kurum"><input value={s.kurum} onChange={(e) => d('kurum', e.target.value)} /></Alan>
         </div>
+        <Alan etiket="Durum rozeti (üst menüde)" ipucu="Örn. Staj ve iş fırsatlarına açık. Boş bırakırsan rozet görünmez.">
+          <input value={s.durum ?? ''} onChange={(e) => d('durum', e.target.value)} />
+        </Alan>
         <DosyaAlani etiket="Portre fotoğrafı" deger={s.portre} onChange={(v) => d('portre', v)} kabul="image/*" />
         <DosyaAlani etiket="Özgeçmiş (PDF)" deger={s.ozgecmis} onChange={(v) => d('ozgecmis', v)} kabul="application/pdf" />
       </fieldset>
@@ -497,6 +860,44 @@ function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => vo
         <Alan etiket="Okul"><input value={s.egitim.okul} onChange={(e) => d('egitim', { ...s.egitim, okul: e.target.value })} /></Alan>
         <Alan etiket="İlgi alanları" ipucu="Virgülle ayır."><input value={ilgi} onChange={(e) => setIlgi(e.target.value)} /></Alan>
         <Alan etiket="Uygulama alanları" ipucu="Virgülle ayır."><input value={uygulama} onChange={(e) => setUygulama(e.target.value)} /></Alan>
+      </fieldset>
+
+      <OlayDuzenleyici olaylar={olaylar} onChange={(v) => d('zamanCizelgesi', v)} />
+
+      <fieldset className="ap-grup">
+        <legend>İngilizce sürüm (/en)</legend>
+        <p className="ap-ipucu">Sitenin İngilizce sayfalarında bunlar görünür. Boş bıraktığın alanın Türkçesi gösterilir.</p>
+        <div className="ap-iki">
+          <Alan etiket="Title (unvan)"><input value={s.en?.unvan ?? ''} onChange={(e) => de('unvan', e.target.value)} /></Alan>
+          <Alan etiket="Institution (kurum)"><input value={s.en?.kurum ?? ''} onChange={(e) => de('kurum', e.target.value)} /></Alan>
+        </div>
+        <Alan etiket="Status badge (durum rozeti)"><input value={s.en?.durum ?? ''} onChange={(e) => de('durum', e.target.value)} placeholder="Open to internships and jobs" /></Alan>
+        <Alan etiket="In short (kısaca)"><textarea rows={3} value={s.en?.kisaca ?? ''} onChange={(e) => de('kisaca', e.target.value)} /></Alan>
+        <Alan etiket="About (hakkımda)" ipucu="Paragrafları boş bir satırla ayır.">
+          <textarea rows={6} value={hakkimdaEn} onChange={(e) => setHakkimdaEn(e.target.value)} />
+        </Alan>
+        <div className="ap-iki">
+          <Alan etiket="Degree (bölüm)"><input value={s.en?.egitim?.bolum ?? ''} onChange={(e) => de('egitim', { ...s.en?.egitim, bolum: e.target.value })} /></Alan>
+          <Alan etiket="Year (dönem)"><input value={s.en?.egitim?.donem ?? ''} onChange={(e) => de('egitim', { ...s.en?.egitim, donem: e.target.value })} /></Alan>
+        </div>
+        <Alan etiket="School (okul)"><input value={s.en?.egitim?.okul ?? ''} onChange={(e) => de('egitim', { ...s.en?.egitim, okul: e.target.value })} /></Alan>
+        <Alan etiket="Interests (ilgi alanları)" ipucu="Virgülle ayır."><input value={ilgiEn} onChange={(e) => setIlgiEn(e.target.value)} /></Alan>
+        <Alan etiket="Application areas (uygulama alanları)" ipucu="Virgülle ayır."><input value={uygulamaEn} onChange={(e) => setUygulamaEn(e.target.value)} /></Alan>
+        <span className="ap-etiket">Tools (araçlar) — Türkçedeki gruplarla aynı sırada</span>
+        {s.araclar.map((a, i) => {
+          const enA = s.en?.araclar ?? [];
+          const yaz = (alan: 'baslik' | 'icerik', v: string) => {
+            const yeni = s.araclar.map((_, j) => ({ baslik: enA[j]?.baslik ?? '', icerik: enA[j]?.icerik ?? '' }));
+            yeni[i] = { ...yeni[i], [alan]: v };
+            de('araclar', yeni);
+          };
+          return (
+            <div key={i} className="ap-satir">
+              <input aria-label="Group name" value={enA[i]?.baslik ?? ''} onChange={(e) => yaz('baslik', e.target.value)} placeholder={a.baslik || 'Group'} />
+              <input aria-label="Tools" className="ap-genis" value={enA[i]?.icerik ?? ''} onChange={(e) => yaz('icerik', e.target.value)} placeholder={a.icerik} />
+            </div>
+          );
+        })}
       </fieldset>
 
       <fieldset className="ap-grup">
@@ -538,6 +939,7 @@ function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => vo
                 <Alan etiket="Düğme yazısı"><input value={b.ad} onChange={(e) => baglantiDegis(i, { ad: e.target.value })} /></Alan>
                 <Alan etiket="Bağlantı"><input value={b.url} onChange={(e) => baglantiDegis(i, { url: e.target.value })} /></Alan>
               </div>
+              <Alan etiket="Düğme yazısı (İngilizce)"><input value={b.adEn ?? ''} onChange={(e) => baglantiDegis(i, { adEn: e.target.value })} placeholder={b.ad} /></Alan>
               <div className="ap-iki">
                 <Alan etiket="Genel simge">
                   <select value={b.ikon} onChange={(e) => baglantiDegis(i, { ikon: e.target.value as IkonTipi })}>

@@ -2,11 +2,18 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import {
-  BANT_METINLERI, FIILLER, MODELLER, RENKLER, SAHNE_SURESI, sahneVerisi, yuzde,
+  BANT_METINLERI, BANT_METINLERI_EN, FIILLER, FIILLER_EN, MODELLER, MODELLER_EN, RENKLER, SAHNE_ETIKETLERI, SAHNE_SURESI,
+  sahneVerisi, yuzde,
 } from '@/lib/sahneler';
-import Ust from './Ust';
+import { METIN, type Dil } from '@/lib/dil';
+import { RENK_ANAHTARI } from './RenkDongusu';
 
-export default function Hero({ ad, kisaltma }: { ad: string; kisaltma: string }) {
+export default function Hero({ ad, dil = 'tr' }: { ad: string; dil?: Dil }) {
+  const t = METIN[dil];
+  const e = (k: keyof typeof SAHNE_ETIKETLERI) => SAHNE_ETIKETLERI[k][dil === 'en' ? 1 : 0];
+  const FIIL = dil === 'en' ? FIILLER_EN : FIILLER;
+  const MODEL = dil === 'en' ? MODELLER_EN : MODELLER;
+  const BANT = dil === 'en' ? BANT_METINLERI_EN : BANT_METINLERI;
   const v = useMemo(sahneVerisi, []);
   const [sahne, setSahne] = useState(0);
   const [hazir, setHazir] = useState(false);
@@ -38,18 +45,19 @@ export default function Hero({ ad, kisaltma }: { ad: string; kisaltma: string })
   // Sahnenin rengi tüm sayfaya yayılır
   useEffect(() => {
     document.documentElement.style.setProperty('--vurgu', RENKLER[sahne]);
-  }, [sahne]);
+    if (hazir) try { sessionStorage.setItem(RENK_ANAHTARI, String(sahne)); } catch { /* yok say */ }
+  }, [sahne, hazir]);
   useEffect(() => () => {
     document.documentElement.style.removeProperty('--vurgu');
   }, []);
 
   const k = (i: number) => `katman${hazir && i === sahne ? ' aktif' : ''}`;
   const kelimeler = ad.split(/\s+/);
-  const bant = [...BANT_METINLERI[sahne], ...BANT_METINLERI[sahne]];
+  const bant = [...BANT[sahne], ...BANT[sahne]];
 
   return (
     <>
-      <section className="hero">
+      <section className="hero" data-tema="koyu">
         <div className="sahne" aria-hidden="true">
           <svg viewBox="0 0 1280 720" preserveAspectRatio="none">
             <defs>
@@ -131,48 +139,48 @@ export default function Hero({ ad, kisaltma }: { ad: string; kisaltma: string })
 
           <div className={k(0)}>
             <span className="etiket" style={{ left: '85.6%', top: '18%' }}>y = wx + b</span>
-            <span className="etiket" style={{ left: '48.7%', top: '86%' }}>Artıklar</span>
+            <span className="etiket" style={{ left: '48.7%', top: '86%' }}>{e('artiklar')}</span>
           </div>
           <div className={k(1)}>
-            <span className="etiket" style={{ left: '48.7%', top: '11%' }}>k = 3 · merkezler</span>
+            <span className="etiket" style={{ left: '48.7%', top: '11%' }}>{e('merkezler')}</span>
           </div>
           <div className={k(2)}>
-            <span className="etiket" style={{ left: '48.7%', top: '13.9%' }}>Sınıf A</span>
-            <span className="etiket etiket-vurgu" style={{ left: '88.1%', top: '13.9%' }}>Sınıf B</span>
-            <span className="etiket" style={{ left: '67%', top: '86%' }}>Karar sınırı</span>
+            <span className="etiket" style={{ left: '48.7%', top: '13.9%' }}>{e('sinifA')}</span>
+            <span className="etiket etiket-vurgu" style={{ left: '88.1%', top: '13.9%' }}>{e('sinifB')}</span>
+            <span className="etiket" style={{ left: '67%', top: '86%' }}>{e('kararSiniri')}</span>
           </div>
           <div className={k(3)}>
             <span className="etiket etiket-vurgu" style={{ left: '89.4%', top: '31.3%' }}>PC1</span>
             <span className="etiket" style={{ left: '74.7%', top: '61.8%' }}>PC2</span>
           </div>
           <div className={k(4)}>
-            <span className="etiket ortala" style={{ left: '54.4%', top: '15%' }}>Ağaç 1</span>
-            <span className="etiket ortala" style={{ left: '70.6%', top: '15%' }}>Ağaç 2</span>
-            <span className="etiket ortala" style={{ left: '86.9%', top: '15%' }}>Ağaç 3</span>
-            <span className="etiket ortala" style={{ left: '70.6%', top: '80%' }}>Çoğunluk oyu</span>
+            <span className="etiket ortala" style={{ left: '54.4%', top: '15%' }}>{e('agac')} 1</span>
+            <span className="etiket ortala" style={{ left: '70.6%', top: '15%' }}>{e('agac')} 2</span>
+            <span className="etiket ortala" style={{ left: '86.9%', top: '15%' }}>{e('agac')} 3</span>
+            <span className="etiket ortala" style={{ left: '70.6%', top: '80%' }}>{e('cogunluk')}</span>
           </div>
           <div className={k(5)}>
-            <span className="etiket" style={{ left: '48.7%', top: '13%' }}>Geçmiş</span>
-            <span className="etiket etiket-vurgu" style={{ left: '83%', top: '13%' }}>Tahmin</span>
+            <span className="etiket" style={{ left: '48.7%', top: '13%' }}>{e('gecmis')}</span>
+            <span className="etiket etiket-vurgu" style={{ left: '83%', top: '13%' }}>{e('tahmin')}</span>
           </div>
           <div className={k(6)}>
-            <span className="etiket" style={{ left: '56.9%', top: '26%' }}>Normal davranış</span>
-            <span className="etiket etiket-vurgu" style={{ left: '80%', top: '15%' }}>Anomali</span>
+            <span className="etiket" style={{ left: '56.9%', top: '26%' }}>{e('normal')}</span>
+            <span className="etiket etiket-vurgu" style={{ left: '80%', top: '15%' }}>{e('anomali')}</span>
           </div>
           <div className={k(7)}>
-            <span className="etiket ortala" style={{ left: '50.6%', top: '26%' }}>Girdi</span>
-            <span className="etiket ortala" style={{ left: '72.5%', top: '14%' }}>Gizli katmanlar</span>
-            <span className="etiket ortala etiket-vurgu" style={{ left: '94.4%', top: '37%' }}>Çıktı</span>
+            <span className="etiket ortala" style={{ left: '50.6%', top: '26%' }}>{e('girdi')}</span>
+            <span className="etiket ortala" style={{ left: '72.5%', top: '14%' }}>{e('gizli')}</span>
+            <span className="etiket ortala etiket-vurgu" style={{ left: '94.4%', top: '37%' }}>{e('cikti')}</span>
           </div>
           <div className={k(8)}>
-            <span className="etiket" style={{ left: '51.9%', top: '16%' }}>Girdi görüntüsü</span>
-            <span className="etiket" style={{ left: '78.1%', top: '26%' }}>Özellik haritası</span>
+            <span className="etiket" style={{ left: '51.9%', top: '16%' }}>{e('goruntu')}</span>
+            <span className="etiket" style={{ left: '78.1%', top: '26%' }}>{e('ozellik')}</span>
           </div>
           <div className={k(9)}>
-            <span className="etiket" style={{ left: '48.7%', top: '20%' }}>Vektör deposu</span>
+            <span className="etiket" style={{ left: '48.7%', top: '20%' }}>{e('vektor')}</span>
             <span className="llm-daire">LLM</span>
             <span className="yanit-kutu"><span /><span /><span style={{ width: '60%' }} /></span>
-            <span className="etiket etiket-vurgu" style={{ left: '87.5%', top: '33%' }}>Yanıt</span>
+            <span className="etiket etiket-vurgu" style={{ left: '87.5%', top: '33%' }}>{e('yanit')}</span>
           </div>
 
           {v.L[sahne].map((p, i) => {
@@ -202,11 +210,9 @@ export default function Hero({ ad, kisaltma }: { ad: string; kisaltma: string })
           })}
         </div>
 
-        <Ust aktif="/" kisaltma={kisaltma} koyu />
-
         <div className="hero-metin kap">
-          <p className="belir" style={{ animationDelay: '.1s', fontSize: 20, fontWeight: 500, margin: 0 }}>Merhaba, ben</p>
-          <h1 className="hero-ad">
+          <p className="belir" style={{ animationDelay: '.1s', fontSize: 20, fontWeight: 500, margin: 0 }}>{t.merhaba}</p>
+          <h1 className="hero-ad ozel-yazi">
             {kelimeler.map((kelime, i) => (
               <span className="satir" key={kelime + i}>
                 <span className="yukari" style={{ animationDelay: `${0.2 + i * 0.15}s` }}>
@@ -217,21 +223,21 @@ export default function Hero({ ad, kisaltma }: { ad: string; kisaltma: string })
             ))}
           </h1>
           <div className="hero-cumle belir" style={{ animationDelay: '1.1s' }}>
-            <span>Makine öğrenmesiyle</span>
-            <span className="gizli">{FIILLER[sahne]}</span>
-            <span className="donen vurgu-yazi" aria-hidden="true">
+            <span>{t.cumleBas}</span>
+            <span className="gizli">{FIIL[sahne]}</span>
+            <span className="donen vurgu-yazi ozel-yazi" aria-hidden="true">
               <span style={{ transform: `translateY(${-1.2 * sahne}em)` }}>
-                {FIILLER.map((f) => <span key={f}>{f}</span>)}
+                {FIIL.map((f) => <span key={f}>{f}</span>)}
               </span>
             </span>
-            <span>sistemler kuruyorum.</span>
+            <span>{t.cumleSon}</span>
           </div>
           <div className="hero-kontrol belir" style={{ animationDelay: '1.3s' }}>
             <button
               type="button"
               className="durdur"
               onClick={() => setDurdu((d) => !d)}
-              aria-label={durdu ? 'Animasyonu başlat' : 'Animasyonu duraklat'}
+              aria-label={durdu ? t.animasyonBaslat : t.animasyonDurdur}
             >
               {durdu ? (
                 <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2 L13 8 L4 14 Z" fill="currentColor" /></svg>
@@ -243,10 +249,10 @@ export default function Hero({ ad, kisaltma }: { ad: string; kisaltma: string })
               )}
             </button>
             <div className="model-blok">
-              <span className="gizli">{MODELLER[sahne]}</span>
+              <span className="gizli">{MODEL[sahne]}</span>
               <span className="model-ad vurgu-yazi" aria-hidden="true">
                 <span style={{ transform: `translateY(${-20 * sahne}px)` }}>
-                  {MODELLER.map((m) => <span key={m}>{m}</span>)}
+                  {MODEL.map((m) => <span key={m}>{m}</span>)}
                 </span>
               </span>
               <span className="ilerleme" aria-hidden="true">
@@ -263,7 +269,7 @@ export default function Hero({ ad, kisaltma }: { ad: string; kisaltma: string })
         </div>
       </section>
 
-      <div className="bant" aria-label="Çalışma alanları">
+      <div className="bant" aria-label={t.calismaAlanlari}>
         <div className="bant-ic">
           {[0, 1].map((kopya) => (
             <span key={kopya} aria-hidden={kopya === 1 ? true : undefined}>

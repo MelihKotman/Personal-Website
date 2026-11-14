@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { GorselTipi } from '@/lib/tipler';
 
 const V = { fill: 'var(--vurgu)', transition: 'fill .6s ease' };
@@ -138,11 +139,53 @@ export function CizimGorsel({ tip }: { tip: GorselTipi }) {
   }
 }
 
-export default function Gorsel({ gorsel, tip }: { gorsel: string; tip: GorselTipi }) {
+export interface GorselBoyutu { g: number; y: number }
+
+const KART_ORANI = 400 / 260;
+
+/**
+ * Proje/yayın görseli.
+ * - "kart": ana sayfadaki eşit boylu kartlar. Oran çerçeveye yakınsa doldurur; değilse görselin tamamını gösterir,
+ *   kalan boşluğu aynı görselin bulanık hâliyle doldurur (kırpma yok).
+ * - "dogal": görselin kendi oranı (projeler sayfası).
+ * Next.js görseli ekrana ve piksel yoğunluğuna uygun boyutta, sıkıştırılmış olarak sunar.
+ */
+export default function Gorsel({
+  gorsel, tip, boyut, mod = 'kart', sizes, alt = '',
+}: {
+  gorsel: string;
+  tip: GorselTipi;
+  boyut?: GorselBoyutu | null;
+  mod?: 'kart' | 'dogal';
+  sizes?: string;
+  alt?: string;
+}) {
+  if (!gorsel) {
+    return (
+      <div className="gorsel-kutu">
+        <div className="gorsel"><CizimGorsel tip={tip} /></div>
+      </div>
+    );
+  }
+
+  const oran = boyut ? boyut.g / boyut.y : KART_ORANI;
+  const cerceve = mod === 'dogal' ? Math.min(Math.max(oran, 0.8), 2.6) : KART_ORANI;
+  const doldur = Math.abs(oran / cerceve - 1) < 0.12; // oranlar yakınsa kırpma fark edilmez
+  const svg = /\.svg($|\?)/i.test(gorsel);
+  const ortak = {
+    src: gorsel,
+    alt,
+    fill: true,
+    sizes: sizes ?? (mod === 'dogal' ? '(max-width: 960px) 100vw, 480px' : '(max-width: 760px) 100vw, 400px'),
+    quality: 90,
+    unoptimized: svg,
+  };
+
   return (
     <div className="gorsel-kutu">
-      <div className="gorsel">
-        {gorsel ? <img src={gorsel} alt="" /> : <CizimGorsel tip={tip} />}
+      <div className={`gorsel gorsel-foto${doldur ? '' : ' sigdir'}`} style={{ aspectRatio: String(cerceve) }}>
+        {!doldur && <Image {...ortak} alt="" aria-hidden sizes="64px" quality={75} className="gorsel-arka" />}
+        <Image {...ortak} className="gorsel-on" style={{ objectFit: doldur ? 'cover' : 'contain' }} />
       </div>
     </div>
   );

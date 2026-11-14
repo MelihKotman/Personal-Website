@@ -31,6 +31,51 @@ export const BANT_METINLERI = [
   ['LLM ve RAG', 'Vektör arama', 'Bağlamla yanıt', 'Belge parçaları'],
 ];
 
+export const MODELLER_EN = [
+  'Linear regression', 'K-Means clustering', 'Classification', 'Principal component analysis', 'Random Forest',
+  'Time series forecasting', 'Anomaly detection', 'Neural network', 'Convolutional neural network', 'LLM and RAG',
+];
+
+export const FIILLER_EN = [
+  'predict', 'cluster', 'classify', 'compress dimensions', 'make decisions',
+  'forecast the future', 'catch anomalies', 'learn from data', 'recognize images', 'retrieve knowledge',
+];
+
+export const BANT_METINLERI_EN = [
+  ['Regression', 'Continuous prediction', 'Energy consumption', 'Error metrics'],
+  ['K-Means', 'Clustering', 'Regime detection', 'Unlabeled data'],
+  ['Classification', 'Decision boundary', 'Labeled data', 'Probability'],
+  ['PCA', 'Dimensionality reduction', 'Principal components', 'Variance'],
+  ['Random Forest', 'Decision trees', 'Ensemble learning', 'Feature importance'],
+  ['Time series', 'PatchTST', 'Autoformer', 'Solar irradiance'],
+  ['Anomaly detection', 'Outliers', 'Threshold monitoring', 'Real-time data'],
+  ['Neural networks', 'Layers', 'Backpropagation', 'Activation'],
+  ['Convolutional networks', 'EfficientNet', 'Aircraft recognition', 'Transfer learning'],
+  ['LLM and RAG', 'Vector search', 'Grounded answers', 'Document chunks'],
+];
+
+/** Sahnelerdeki küçük etiketler: [tr, en] */
+export const SAHNE_ETIKETLERI = {
+  artiklar: ['Artıklar', 'Residuals'],
+  merkezler: ['k = 3 · merkezler', 'k = 3 · centroids'],
+  sinifA: ['Sınıf A', 'Class A'],
+  sinifB: ['Sınıf B', 'Class B'],
+  kararSiniri: ['Karar sınırı', 'Decision boundary'],
+  agac: ['Ağaç', 'Tree'],
+  cogunluk: ['Çoğunluk oyu', 'Majority vote'],
+  gecmis: ['Geçmiş', 'History'],
+  tahmin: ['Tahmin', 'Forecast'],
+  normal: ['Normal davranış', 'Normal behaviour'],
+  anomali: ['Anomali', 'Anomaly'],
+  girdi: ['Girdi', 'Input'],
+  gizli: ['Gizli katmanlar', 'Hidden layers'],
+  cikti: ['Çıktı', 'Output'],
+  goruntu: ['Girdi görüntüsü', 'Input image'],
+  ozellik: ['Özellik haritası', 'Feature map'],
+  vektor: ['Vektör deposu', 'Vector store'],
+  yanit: ['Yanıt', 'Answer'],
+} as const;
+
 /** 'A' = o sahnenin vurgu rengi */
 export interface Nokta { x: number; y: number; f: string }
 

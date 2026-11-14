@@ -1,80 +1,204 @@
 [
   {
+    "id": "llm-rag-journey",
+    "baslik": "LLM ve RAG Uzmanlaşma",
+    "kategori": "Öğrenme",
+    "ozet": "LLM ve RAG mimarileri üzerine bağımsız öğrenme projesi.",
+    "aciklama": "Büyük Dil Modellerinin (LLM) ve Retrieval-Augmented Generation'ın (RAG) gerçekte nasıl çalıştığını, yüzeysel \"kullanmayı öğrenmek\" yerine algoritmik temeliyle kavramak için tutulan, Türkçe ağırlıklı, uygulamalı bir öğrenim deposu. Önce bir LLM'in içi (Faz 1), sonra onun üzerine kurulan RAG sistemleri (Faz 2) numaralı Jupyter notebook'larıyla işleniyor. DS-Mastery-Journey deposuyla aynı çalışma disiplinini izliyor.",
+    "teknolojiler": [
+      "Python",
+      "NumPy",
+      "Matplotlib",
+      "PyTorch",
+      "Hugging Face",
+      "Peft",
+      "Langchain",
+      "Faiss",
+      "GPT-2",
+      "BERT",
+      "T5",
+      "Multilingual-E5"
+    ],
+    "github": "https://github.com/MelihKotman/LLM-RAG-Journey",
+    "demo": "",
+    "gorsel": "",
+    "gorselTipi": "rag",
+    "anaSayfada": false,
+    "en": {
+      "kategori": "Learning",
+      "ozet": "An independent project for learning LLM and RAG architectures.",
+      "aciklama": "A practical learning repository, primarily in Turkish, designed to help you understand how Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) actually work—focusing on their algorithmic foundations rather than merely ‘learning how to use them’. The subject matter is covered through numbered Jupyter notebooks, first exploring the inner workings of an LLM (Phase 1), followed by RAG systems built upon it (Phase 2). It follows the same working methodology as the DS-Mastery-Journey repository.\n\nTranslated with DeepL.com (free version)",
+      "baslik": "LLM and RAG Journey"
+    }
+  },
+  {
+    "id": "ds-mastery-journey",
+    "baslik": "Veri Bilimi Uzmanlaşma ",
+    "kategori": "Öğrenme",
+    "ozet": "Veri Bilimi ve Makine Öğrenimi yolculuğum için kapsamlı bir çalışma ortamı. Baştan sona projeler, Kaggle not defterleri (XGBoost, RF, CNN) ve EDA’dan Derin Öğrenmeye kadar uzanan ayrıntılı teknik notlar içermektedir.",
+    "aciklama": "Veri bilimi ve makine öğrenmesini matematiksel temelden başlayarak, gerçek veri setleri ve üç farklı araçla (Python · R · SQL) öğrenmek için kurduğum, yapılandırılmış ve kendi kendine ilerleyen bir müfredat. Hedef: yöntemleri \"kullanmayı bilmek\" değil, neden çalıştıklarını anlayıp proje ve iş hayatında güvenle başvurulabilecek bir referans kaynağı üretmek.\n",
+    "teknolojiler": [
+      "Python",
+      "R",
+      "SQL",
+      "NumPy",
+      "SciPy",
+      "Pandas",
+      "Matplotlib",
+      "Seaborn",
+      "PyTorch",
+      "SymPy",
+      "Scikit-Image"
+    ],
+    "github": "https://github.com/MelihKotman/DS-Mastery-Journey",
+    "demo": "",
+    "gorsel": "",
+    "gorselTipi": "enerji",
+    "anaSayfada": false,
+    "en": {
+      "kategori": "Learning",
+      "ozet": "A comprehensive laboratory for my Data Science & Machine Learning journey. Contains end-to-end projects, Kaggle notebooks (XGBoost, RF, CNN), and detailed technical notes from EDA to Deep Learning.",
+      "aciklama": "A structured, self-paced curriculum I created to learn data science and machine learning, starting from the mathematical fundamentals and using real-world datasets and three different tools (Python · R · SQL). The goal is not merely to “know how to use” these methods, but to understand why they work and to create a reliable reference that can be confidently applied in projects and professional settings.\n\n\nTranslated with DeepL.com (free version)",
+      "baslik": "Data Science Mastery Journey"
+    }
+  },
+  {
     "id": "homevolt",
     "baslik": "homeVolt",
     "kategori": "Enerji",
     "ozet": "Gerçek zamanlı enerji tüketimi tahmin platformu.",
-    "aciklama": "Gerçek zamanlı enerji tüketimi tahmin platformu. Çok dilli mikroservis mimarisi, anomali tespiti ve canlı hata metrikleri.",
-    "teknolojiler": ["LightGBM", "Go", "FastAPI", "TimescaleDB", "Next.js"],
-    "github": "",
+    "aciklama": "homeV, akıllı sayaç verilerini kullanarak gerçek zamanlı enerji tüketim tahmini yapan, anomali tespiti ve çok sayfalı yönetim arayüzü içeren bir mikroservis mimarisi prototipidir.",
+    "teknolojiler": [
+      "PostgreSQL",
+      "NumPy",
+      "Pandas",
+      "Python",
+      "Go",
+      "TypeScript",
+      "LightGBM"
+    ],
+    "github": "https://github.com/MelihKotman/energy-forecast-platform",
     "demo": "",
-    "gorsel": "",
+    "gorsel": "/uploads/dashboard-mwgjyycz.jpg",
     "gorselTipi": "enerji",
-    "anaSayfada": true
-  },
-  {
-    "id": "iff-siniflandirici",
-    "baslik": "Uçak IFF sınıflandırıcı",
-    "kategori": "Savunma",
-    "ozet": "Yedi sınıflı hava aracı tanıma, %97,8 test doğruluğu.",
-    "aciklama": "F-16, F-35, TB2, MiG-29, Su-57, Heron ve sivil uçakları ayıran yedi sınıflı model. Test doğruluğu %97,8; eşzamansız çıkarım yapan masaüstü arayüz.",
-    "teknolojiler": ["EfficientNetB0", "Transfer öğrenme", "PyQt5"],
-    "github": "",
-    "demo": "",
-    "gorsel": "",
-    "gorselTipi": "radar",
-    "anaSayfada": true
+    "anaSayfada": true,
+    "en": {
+      "kategori": "Energy",
+      "ozet": "Real-time energy consumption forecasting platform.",
+      "aciklama": "Real-time energy consumption forecasting platform. Polyglot microservice architecture, anomaly detection and live error metrics.",
+      "baslik": "homeVolt"
+    }
   },
   {
     "id": "ghi-tahmini",
-    "baslik": "GHI tahmini",
+    "baslik": "Solar Forecasting XAI",
     "kategori": "Enerji",
-    "ozet": "PatchTST ve Autoformer ile güneş ışınımı tahmini.",
-    "aciklama": "Özel PatchTST ve Autoformer mimarileriyle güneş ışınımı tahmini. Uyarlamalı sinyal filtreleme, rejim kümeleme; beş ABD şehrinde eğitim, 20 şehirde dağılım dışı test, SHAP ile açıklama.",
-    "teknolojiler": ["PatchTST", "Autoformer", "K-Means", "SHAP"],
-    "github": "",
+    "ozet": "Bu proje, günlük hava rejimine göre uyarlanabilir sinyal filtreleme, astronomik öznitelikler ve Transformer modellerini birleştirerek açıklanabilir (SHAP) ve yüksek genelleme gücüne sahip (OOD) güneş ışınımı (GHI) tahminleri üreten uçtan uca bir yapay zeka hattıdır.",
+    "aciklama": "Güneş enerjisi üretimini doğru tahmin etmek, enerji şebekelerinin dengesi ve verimliliği için kritik öneme sahiptir. Bu proje, Küresel Yatay Işınım (GHI) verilerindeki ani atmosferik dalgalanmaları ve gürültüyü yönetmek amacıyla geliştirilmiş akıllı bir tahmin mimarisidir.",
+    "teknolojiler": [
+      "Python",
+      "PyTorch",
+      "NumPy",
+      "Pandas",
+      "SciPy",
+      "Scikit-Learn",
+      "PyWavelets",
+      "SHAP",
+      "PVLIB",
+      "Matplotlib"
+    ],
+    "github": "https://github.com/MelihKotman/Solar-Forecasting-XAI",
+    "demo": "",
+    "gorsel": "/uploads/pipeline-drawio-mwgka1gc.png",
+    "gorselTipi": "gunes",
+    "anaSayfada": true,
+    "en": {
+      "baslik": "Solar Forecasting XAI",
+      "kategori": "Energy",
+      "ozet": "This project is an end-to-end AI pipeline that combines weather-regime adaptive signal filtering, astronomical features, and Transformer models to deliver explainable (SHAP) and highly generalizable (OOD) Global Horizontal Irradiance (GHI) forecasts.",
+      "aciklama": "Accurate solar irradiance forecasting is essential for reliable renewable energy integration and smart grid management. This project addresses the non-stationary nature and atmospheric noise of Global Horizontal Irradiance (GHI) data through an intelligent, multi-stage forecasting architecture."
+    }
+  },
+  {
+    "id": "iff-siniflandirici",
+    "baslik": "Aircraft IFF Classifier",
+    "kategori": "Savunma",
+    "ozet": "Görsel tabanlı bir IFF (Identification Friend or Foe) sistemi. Hava araçlarını fotoğraftan tanıyarak dost/düşman/sivil olarak sınıflandırır.",
+    "aciklama": "F-16, F-35, TB2, MiG-29, Su-57, Heron ve sivil uçakları ayıran yedi sınıflı model. Test doğruluğu %97,8; eşzamansız çıkarım yapan masaüstü arayüz.",
+    "teknolojiler": [
+      "TensorFlow & Keras",
+      "OpenCV",
+      "PyQt5",
+      "EfficientNetB3",
+      "PIL",
+      "NumPy"
+    ],
+    "github": "https://github.com/MelihKotman/aircraft-iff-classifier",
+    "demo": "",
+    "gorsel": "/uploads/foto-mwgk5cs1.png",
+    "gorselTipi": "radar",
+    "anaSayfada": true,
+    "en": {
+      "baslik": "Aircraft IFF Classifier",
+      "kategori": "Defense",
+      "ozet": "Seven-class aircraft recognition, 97.8% test accuracy.",
+      "aciklama": "A seven-class model that tells apart the F-16, F-35, TB2, MiG-29, Su-57, Heron and civil aircraft. 97.8% test accuracy, with a desktop interface running asynchronous inference."
+    }
+  },
+  {
+    "id": "oltalama-url-lerinin-tespiti-rrab",
+    "baslik": "Oltalama URL'lerinin Tespiti",
+    "kategori": "Güvenlik",
+    "ozet": "Hızlı ve yüksek doğrulukta tehdit tespiti için 1D-CNN ve Beyaz Liste mimarisinden yararlanan bir Hibrit Kimlik Avı URL Tespit Sistemi.",
+    "aciklama": "Klasik Makine Öğrenimi (Random Forest) ile en gelişmiş Derin Öğrenme (CNN) yaklaşımlarını karşılaştırarak, kötü amaçlı URL’leri tespit edebilen sağlam bir siber güvenlik sistemi geliştirmek ve nihai olarak bir Hibrit Üretim Motoru oluşturmak.",
+    "teknolojiler": [
+      "Python",
+      "TensorFlow",
+      "Random Forest",
+      "SQLite",
+      "CNN"
+    ],
+    "github": "https://github.com/MelihKotman/Phishing-URL-Detection",
     "demo": "",
     "gorsel": "",
-    "gorselTipi": "gunes",
-    "anaSayfada": true
+    "gorselTipi": "radar",
+    "anaSayfada": false,
+    "en": {
+      "baslik": "Phishing URL Detection",
+      "kategori": "Security",
+      "ozet": "A Hybrid Phishing URL Detection System leveraging 1D-CNN and Whitelist architecture for fast and high-accuracy threat hunting.  Resources",
+      "aciklama": "To develop a robust cybersecurity system capable of detecting malicious URLs by comparing Classical Machine Learning (Random Forest) and State-of-the-Art Deep Learning (CNN) approaches, ultimately culminating in a Hybrid Production Engine."
+    }
   },
   {
     "id": "fpga-sumo",
-    "baslik": "FPGA sumo robot",
-    "kategori": "Donanım",
-    "ozet": "Sipeed Tang Nano 9K üzerinde Verilog ile yazılmış sumo robot.",
+    "baslik": "Tabular Verilerde Sinyal İşleme ve Uyku Bozukluğu Analizi",
+    "kategori": "Sağlık",
+    "ozet": "Zamansal olmayan tablo tabanlı sağlık verilerinde sinyal işleme temelli filtreleme ve gürültü azaltma tekniklerinin, makine öğrenmesi ve derin öğrenme modellerinin uyku bozukluğu sınıflandırma performansı ile karar kararlılığı üzerindeki etkisini araştırmaktadır.",
     "aciklama": "Sipeed Tang Nano 9K üzerinde Verilog ile yazılmış sumo robot. Motor sürücü, IR sensör ve seviye dönüştürücü entegrasyonu.",
-    "teknolojiler": ["Verilog", "Tang Nano 9K"],
-    "github": "",
+    "teknolojiler": [
+      "Python",
+      "NumPy",
+      "Pandas",
+      "SciPy",
+      "PyWavelets",
+      "Scikit-Learn",
+      "XGBoost",
+      "LightGBM",
+      "TensorFlow & Keras",
+      "Matplotlib",
+      "Seaborn"
+    ],
+    "github": "https://github.com/MelihKotman/sleep-disorder-signal-processing",
     "demo": "",
-    "gorsel": "",
+    "gorsel": "/uploads/foto2-mwgkgp0c.png",
     "gorselTipi": "cip",
-    "anaSayfada": false
-  },
-  {
-    "id": "ds-mastery-journey",
-    "baslik": "DS-Mastery-Journey",
-    "kategori": "Öğrenme",
-    "ozet": "Jupyter defterleriyle aşama aşama ilerleyen makine öğrenmesi müfredatı.",
-    "aciklama": "Matematik temellerinden klasik makine öğrenmesine, Jupyter defterleriyle aşama aşama ilerleyen müfredat.",
-    "teknolojiler": ["Jupyter", "Olasılık", "Lineer cebir", "Klasik ML"],
-    "github": "",
-    "demo": "",
-    "gorsel": "",
-    "gorselTipi": "dagilim",
-    "anaSayfada": false
-  },
-  {
-    "id": "llm-rag-journey",
-    "baslik": "LLM-RAG-Journey",
-    "kategori": "Öğrenme",
-    "ozet": "LLM ve RAG mimarileri üzerine bağımsız öğrenme projesi.",
-    "aciklama": "LLM ve RAG mimarilerini uygulayarak öğrenmek için açtığım bağımsız proje.",
-    "teknolojiler": ["LLM", "RAG"],
-    "github": "",
-    "demo": "",
-    "gorsel": "",
-    "gorselTipi": "rag",
-    "anaSayfada": false
+    "anaSayfada": false,
+    "en": {
+      "baslik": "Sleep Disorder Classification using Signal Processing Filters on Tabular Data",
+      "kategori": "Health",
+      "ozet": "How signal processing-based filtering and noise reduction techniques impact the classification performance and decision stability of machine learning and deep learning models for sleep disorders using non-temporal tabular health data.",
+      "aciklama": "Machine learning models in healthcare often focus on model architecture and class imbalance. However, the effect of signal processing–based denoising techniques on non-temporal tabular data remains underexplored.\n\nThis project aims to:\n\n- Systematically compare different signal processing filters on tabular health data\n- Analyze their effect on classification performance\n- Investigate filter–model compatibility\n- Provide practical guidance for preprocessing strategies"
+    }
   }
 ]
