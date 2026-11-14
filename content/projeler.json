@@ -1,0 +1,80 @@
+[
+  {
+    "id": "homevolt",
+    "baslik": "homeVolt",
+    "kategori": "Enerji",
+    "ozet": "Gerçek zamanlı enerji tüketimi tahmin platformu.",
+    "aciklama": "Gerçek zamanlı enerji tüketimi tahmin platformu. Çok dilli mikroservis mimarisi, anomali tespiti ve canlı hata metrikleri.",
+    "teknolojiler": ["LightGBM", "Go", "FastAPI", "TimescaleDB", "Next.js"],
+    "github": "",
+    "demo": "",
+    "gorsel": "",
+    "gorselTipi": "enerji",
+    "anaSayfada": true
+  },
+  {
+    "id": "iff-siniflandirici",
+    "baslik": "Uçak IFF sınıflandırıcı",
+    "kategori": "Savunma",
+    "ozet": "Yedi sınıflı hava aracı tanıma, %97,8 test doğruluğu.",
+    "aciklama": "F-16, F-35, TB2, MiG-29, Su-57, Heron ve sivil uçakları ayıran yedi sınıflı model. Test doğruluğu %97,8; eşzamansız çıkarım yapan masaüstü arayüz.",
+    "teknolojiler": ["EfficientNetB0", "Transfer öğrenme", "PyQt5"],
+    "github": "",
+    "demo": "",
+    "gorsel": "",
+    "gorselTipi": "radar",
+    "anaSayfada": true
+  },
+  {
+    "id": "ghi-tahmini",
+    "baslik": "GHI tahmini",
+    "kategori": "Enerji",
+    "ozet": "PatchTST ve Autoformer ile güneş ışınımı tahmini.",
+    "aciklama": "Özel PatchTST ve Autoformer mimarileriyle güneş ışınımı tahmini. Uyarlamalı sinyal filtreleme, rejim kümeleme; beş ABD şehrinde eğitim, 20 şehirde dağılım dışı test, SHAP ile açıklama.",
+    "teknolojiler": ["PatchTST", "Autoformer", "K-Means", "SHAP"],
+    "github": "",
+    "demo": "",
+    "gorsel": "",
+    "gorselTipi": "gunes",
+    "anaSayfada": true
+  },
+  {
+    "id": "fpga-sumo",
+    "baslik": "FPGA sumo robot",
+    "kategori": "Donanım",
+    "ozet": "Sipeed Tang Nano 9K üzerinde Verilog ile yazılmış sumo robot.",
+    "aciklama": "Sipeed Tang Nano 9K üzerinde Verilog ile yazılmış sumo robot. Motor sürücü, IR sensör ve seviye dönüştürücü entegrasyonu.",
+    "teknolojiler": ["Verilog", "Tang Nano 9K"],
+    "github": "",
+    "demo": "",
+    "gorsel": "",
+    "gorselTipi": "cip",
+    "anaSayfada": false
+  },
+  {
+    "id": "ds-mastery-journey",
+    "baslik": "DS-Mastery-Journey",
+    "kategori": "Öğrenme",
+    "ozet": "Jupyter defterleriyle aşama aşama ilerleyen makine öğrenmesi müfredatı.",
+    "aciklama": "Matematik temellerinden klasik makine öğrenmesine, Jupyter defterleriyle aşama aşama ilerleyen müfredat.",
+    "teknolojiler": ["Jupyter", "Olasılık", "Lineer cebir", "Klasik ML"],
+    "github": "",
+    "demo": "",
+    "gorsel": "",
+    "gorselTipi": "dagilim",
+    "anaSayfada": false
+  },
+  {
+    "id": "llm-rag-journey",
+    "baslik": "LLM-RAG-Journey",
+    "kategori": "Öğrenme",
+    "ozet": "LLM ve RAG mimarileri üzerine bağımsız öğrenme projesi.",
+    "aciklama": "LLM ve RAG mimarilerini uygulayarak öğrenmek için açtığım bağımsız proje.",
+    "teknolojiler": ["LLM", "RAG"],
+    "github": "",
+    "demo": "",
+    "gorsel": "",
+    "gorselTipi": "rag",
+    "anaSayfada": false
+  }
+]

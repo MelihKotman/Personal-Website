@@ -1,0 +1,38 @@
+{
+  "ad": "Melih Yiğit Kotman",
+  "kisaltma": "M—K",
+  "unvan": "Bilgisayar Mühendisliği, 4. sınıf",
+  "kurum": "Bolu Abant İzzet Baysal Üniversitesi",
+  "kisaca": "Bolu Abant İzzet Baysal Üniversitesi'nde Bilgisayar Mühendisliği son sınıf öğrencisiyim. Bir konferans bildirim ve bir kitap bölümüm var; ilgim enerji ve savunma uygulamalarında.",
+  "hakkimda": [
+    "Makine öğrenmesi ve yapay zekâ üzerine uzmanlaşan bir bilgisayar mühendisliği öğrencisiyim. Modelin kâğıt üzerinde değil, çalışan bir sistemin içinde ne yaptığıyla ilgileniyorum.",
+    "Zaman serisi tahmini, görüntü sınıflandırma ve gerçek zamanlı servisler üzerinde çalıştım; Arduino ve FPGA ile donanım tarafına da girdim. Enerji ve savunma uygulamaları sürekli döndüğüm iki alan. BAİBÜ Bilgisayar Mühendisliği Yapay Zekâ Araştırma Grubu'nda yer alıyorum."
+  ],
+  "egitim": {
+    "bolum": "Bilgisayar Mühendisliği, lisans",
+    "okul": "Bolu Abant İzzet Baysal Üniversitesi",
+    "donem": "4. sınıf"
+  },
+  "ilgiAlanlari": ["Zaman serisi tahmini", "Görüntü sınıflandırma", "LLM ve RAG", "Gömülü sistemler"],
+  "uygulamaAlanlari": ["Enerji", "Savunma"],
+  "araclar": [
+    { "baslik": "Modelleme", "icerik": "LightGBM, PatchTST, Autoformer, EfficientNet, K-Means, SHAP" },
+    { "baslik": "Servis ve veri", "icerik": "FastAPI, Go, PostgreSQL, TimescaleDB" },
+    { "baslik": "Arayüz", "icerik": "Next.js, PyQt5" },
+    { "baslik": "Donanım", "icerik": "Arduino, FPGA, Verilog" }
+  ],
+  "ozgecmis": "",
+  "portre": "",
+  "github": { "kullanici": "", "url": "https://github.com/" },
+  "kaggle": { "kullanici": "", "url": "https://www.kaggle.com/" },
+  "baglantilar": [
+    { "ad": "E-posta gönder", "url": "mailto:", "ikon": "eposta", "ozelIkon": "" },
+    { "ad": "GitHub", "url": "https://github.com/", "ikon": "kod", "ozelIkon": "" },
+    { "ad": "Kaggle", "url": "https://www.kaggle.com/", "ikon": "veri", "ozelIkon": "" },
+    { "ad": "LinkedIn", "url": "https://www.linkedin.com/", "ikon": "is", "ozelIkon": "" }
+  ],
+  "akademikProfiller": [
+    { "ad": "Google Scholar", "url": "https://scholar.google.com/", "aciklama": "" },
+    { "ad": "ORCID", "url": "https://orcid.org/", "aciklama": "" }
+  ]
+}

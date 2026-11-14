@@ -1,0 +1,30 @@
+[
+  {
+    "id": "konferans-bildirisi",
+    "tur": "Konferans bildirisi",
+    "baslik": "[BİLDİRİ BAŞLIĞI]",
+    "yazarlar": "M. Y. Kotman, [DİĞER YAZARLAR]",
+    "yer": "[KONFERANS ADI]",
+    "yayinevi": "",
+    "yil": "[YIL]",
+    "doi": "",
+    "pdf": "",
+    "gorsel": "",
+    "gorselTipi": "makale",
+    "anaSayfada": true
+  },
+  {
+    "id": "kitap-bolumu",
+    "tur": "Kitap bölümü",
+    "baslik": "[BÖLÜM BAŞLIĞI]",
+    "yazarlar": "M. Y. Kotman, [DİĞER YAZARLAR]",
+    "yer": "[KİTAP ADI]",
+    "yayinevi": "[YAYINEVİ]",
+    "yil": "[YIL]",
+    "doi": "",
+    "pdf": "",
+    "gorsel": "",
+    "gorselTipi": "kitap",
+    "anaSayfada": true
+  }
+]
