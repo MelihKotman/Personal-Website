@@ -1,16 +1,16 @@
 // İki dil desteği: Türkçe (varsayılan, kök adresler) ve İngilizce (/en altında).
 
 export type Dil = 'tr' | 'en';
-export type SayfaAnahtari = 'ana' | 'projeler' | 'yayinlar' | 'hakkimda';
+export type SayfaAnahtari = 'ana' | 'projeler' | 'yayinlar' | 'hakkimda' | 'cv';
 
 export const YOLLAR: Record<Dil, Record<SayfaAnahtari, string>> = {
-  tr: { ana: '/', projeler: '/projeler', yayinlar: '/yayinlar', hakkimda: '/hakkimda' },
-  en: { ana: '/en', projeler: '/en/projects', yayinlar: '/en/publications', hakkimda: '/en/about' },
+  tr: { ana: '/', projeler: '/projeler', yayinlar: '/yayinlar', hakkimda: '/hakkimda', cv: '/cv' },
+  en: { ana: '/en', projeler: '/en/projects', yayinlar: '/en/publications', hakkimda: '/en/about', cv: '/en/cv' },
 };
 
 export const SAYFA_ADLARI: Record<Dil, Record<SayfaAnahtari, string>> = {
-  tr: { ana: 'Ana Sayfa', projeler: 'Projeler', yayinlar: 'Yayınlar', hakkimda: 'Hakkımda' },
-  en: { ana: 'Home', projeler: 'Projects', yayinlar: 'Publications', hakkimda: 'About' },
+  tr: { ana: 'Ana Sayfa', projeler: 'Projeler', yayinlar: 'Yayınlar', hakkimda: 'Hakkımda', cv: 'CV' },
+  en: { ana: 'Home', projeler: 'Projects', yayinlar: 'Publications', hakkimda: 'About', cv: 'CV' },
 };
 
 export function dilYolu(yol: string): Dil {
@@ -41,6 +41,21 @@ const tr = {
   kaggleAciklama: 'Not defterlerim ve veri çalışmalarım',
   oneCikan: 'Öne çıkan işler',
   tumProjeler: 'Tüm projeler',
+  vakaCalismasi: 'Vaka çalışması',
+  vakaGeri: '← Tüm projeler',
+  vakaProblem: 'Problem',
+  vakaVeri: 'Veri',
+  vakaYontem: 'Yöntem',
+  vakaSonuclar: 'Sonuçlar',
+  vakaFarkli: 'Ne farklı yaptım',
+  vakaSinirlar: 'Sınırlar',
+  vakaTekrar: 'Nasıl tekrar çalıştırılır',
+  vakaOrtam: 'Ortam',
+  vakaVeriKaynagi: 'Veri kaynağı',
+  vakaKomutlar: 'Komutlar',
+  vakaSure: 'Süre',
+  vakaYayin: 'Yayını gör',
+  vakaVideo: 'Çalışırken',
   yayinlar: 'Yayınlar',
   tumYayinlar: 'Tüm yayınlar',
   // İletişim
@@ -86,6 +101,8 @@ const tr = {
   agYayinSayi: 'yayın',
   // Hakkımda
   ozgecmisIndir: 'Özgeçmişi indir (PDF)',
+  cvSayfasi: 'Çevrimiçi CV',
+  cvYazdir: 'PDF olarak indir',
   portreYok: 'Portre fotoğrafı',
   egitim: 'Eğitim',
   ilgiAlanlari: 'İlgi alanları',
@@ -119,6 +136,21 @@ const en: Sozluk = {
   kaggleAciklama: 'My notebooks and data work',
   oneCikan: 'Selected work',
   tumProjeler: 'All projects',
+  vakaCalismasi: 'Case study',
+  vakaGeri: '← All projects',
+  vakaProblem: 'Problem',
+  vakaVeri: 'Data',
+  vakaYontem: 'Method',
+  vakaSonuclar: 'Results',
+  vakaFarkli: 'What is different',
+  vakaSinirlar: 'Limitations',
+  vakaTekrar: 'How to reproduce',
+  vakaOrtam: 'Environment',
+  vakaVeriKaynagi: 'Data source',
+  vakaKomutlar: 'Commands',
+  vakaSure: 'Runtime',
+  vakaYayin: 'See the publication',
+  vakaVideo: 'In action',
   yayinlar: 'Publications',
   tumYayinlar: 'All publications',
   iletisimSoru: 'Have an idea, a project or a question?',
@@ -159,6 +191,8 @@ const en: Sozluk = {
   agOrtakYazar: 'co-authors',
   agYayinSayi: 'publications',
   ozgecmisIndir: 'Download CV (PDF)',
+  cvSayfasi: 'CV online',
+  cvYazdir: 'Download as PDF',
   portreYok: 'Portrait',
   egitim: 'Education',
   ilgiAlanlari: 'Interests',

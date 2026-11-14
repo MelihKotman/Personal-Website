@@ -2,12 +2,10 @@ import Link from 'next/link';
 import Hero from '@/components/Hero';
 import { OkIkonu } from '@/components/Ikon';
 import Iletisim from '@/components/Iletisim';
-import Kart from '@/components/Kart';
 import Terminal from '@/components/Terminal';
 import Ust from '@/components/Ust';
 import { METIN, YOLLAR, yayinTuru, yerellestir, type Dil } from '@/lib/dil';
 import { projeleriOku, siteOku, yayinlariOku } from '@/lib/icerik';
-import { gorselBoyutu } from '@/lib/gorselBoyutu';
 import { sahneVerisi } from '@/lib/sahneler';
 import { kimlikEtiketi, kimlikleri } from '@/lib/kimlik';
 
@@ -19,7 +17,7 @@ export default function AnaSayfa({ dil }: { dil: Dil }) {
   const tumYayinlar = yayinlariOku().map((y) => yerellestir(y, dil));
   const projeler = tumProjeler.filter((p) => p.anaSayfada);
   const yayinlar = tumYayinlar.filter((x) => x.anaSayfada);
-  const hucreler = sahneVerisi().hucreler;
+  const hucreler = sahneVerisi().hucreler.slice(0, 22 * 3);
 
   return (
     <main>
@@ -88,9 +86,16 @@ export default function AnaSayfa({ dil }: { dil: Dil }) {
             <h2 className="orta-baslik">{t.oneCikan}</h2>
             <Link href={y.projeler} className="metin-baglanti">{t.tumProjeler}</Link>
           </div>
-          <div className="kart-izgara">
+          <div className="ozet-liste">
             {projeler.map((p) => (
-              <Kart key={p.id} href={`${y.projeler}#${p.id}`} ust={p.kategori} baslik={p.baslik} alt={p.ozet} gorsel={p.gorsel} tip={p.gorselTipi} boyut={gorselBoyutu(p.gorsel)} />
+              <Link key={p.id} href={`${y.projeler}#${p.id}`} className="ozet-satir" data-belir="">
+                <span className="ozet-sol">
+                  <span className="ust-etiket">{p.kategori}</span>
+                  <span className="ozet-baslik">{p.baslik}</span>
+                </span>
+                <span className="ozet-sag">{p.ozet}</span>
+                <span className="ozet-ok" aria-hidden="true"><OkIkonu /></span>
+              </Link>
             ))}
           </div>
         </section>
@@ -102,18 +107,18 @@ export default function AnaSayfa({ dil }: { dil: Dil }) {
             <h2 className="orta-baslik">{t.yayinlar}</h2>
             <Link href={y.yayinlar} className="metin-baglanti">{t.tumYayinlar}</Link>
           </div>
-          <div className="kart-izgara">
+          <div className="ozet-liste">
             {yayinlar.map((x) => (
-              <Kart
-                key={x.id}
-                href={`${y.yayinlar}#${x.id}`}
-                ust={[yayinTuru(x.tur, dil), x.yil].filter(Boolean).join(' · ')}
-                baslik={x.baslik}
-                alt={[x.yer, x.yayinevi, kimlikleri(x)[0] ? kimlikEtiketi(kimlikleri(x)[0]) : ''].filter(Boolean).join(' · ')}
-                gorsel={x.gorsel}
-                tip={x.gorselTipi}
-                boyut={gorselBoyutu(x.gorsel)}
-              />
+              <Link key={x.id} href={`${y.yayinlar}#${x.id}`} className="ozet-satir ozet-satir-yayin" data-belir="">
+                <span className="ust-etiket">{[yayinTuru(x.tur, dil), x.yil].filter(Boolean).join(' · ')}</span>
+                <span className="ozet-sol">
+                  <span className="ozet-baslik ozet-baslik-kucuk">{x.baslik}</span>
+                  <span className="ozet-sag">
+                    {[x.yer, x.yayinevi, kimlikleri(x)[0] ? kimlikEtiketi(kimlikleri(x)[0]) : ''].filter(Boolean).join(' · ')}
+                  </span>
+                </span>
+                <span className="ozet-ok" aria-hidden="true"><OkIkonu /></span>
+              </Link>
             ))}
           </div>
         </section>

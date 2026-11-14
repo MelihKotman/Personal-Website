@@ -5,24 +5,26 @@ import { yazarlariAyir } from '@/lib/bibtex';
 import { KIMLIK_TURLERI, kimlikleri, kimlikUyarisi } from '@/lib/kimlik';
 import { AY_ADLARI_TAM, aralikYaz, olayUyarisi, sureYaz } from '@/lib/zaman';
 import {
-  GORSEL_TIPLERI, IKON_TIPLERI, OLAY_TURLERI, YAYIN_TURLERI,
-  type Baglanti, type Kimlik, type KimlikTuru, type Olay, type OlayTuru, type SiteCevirisi, type GorselTipi, type Icerik, type IkonTipi, type Proje, type Site, type Yayin,
+  IKON_TIPLERI, OLAY_TURLERI, YAYIN_TURLERI,
+  type Baglanti, type Kimlik, type KimlikTuru, type Olay, type OlayTuru, type SiteCevirisi, type Icerik, type IkonTipi, type Proje, type Site, type Yayin,
 } from '@/lib/tipler';
-import { CizimGorsel } from '@/components/Gorsel';
 import Ikon from '@/components/Ikon';
+import CvDuzenleyici from './CvDuzenleyici';
 
-type Sekme = 'yayinlar' | 'projeler' | 'profil';
+type Sekme = 'yayinlar' | 'projeler' | 'cv' | 'profil' | 'hakkimda' | 'iletisim' | 'akademik' | 'ingilizce';
+/** Site bilgilerini düzenleyen sekmeler: hepsi aynı formu (ve kaydedilmemiş değişiklikleri) paylaşır */
+const SITE_SEKMELERI: Sekme[] = ['profil', 'hakkimda', 'iletisim', 'akademik', 'ingilizce'];
 
 /** Daha önce yayınlarda geçen yazarlar: yeni yayında öneri olarak çıkar */
 const YazarOnerileri = createContext<string[]>([]);
 
 const BOS_YAYIN: Yayin = {
   id: '', tur: 'Konferans bildirisi', baslik: '', yazarlar: 'M. Y. Kotman', yer: '', yayinevi: '',
-  yil: String(new Date().getFullYear()), doi: '', pdf: '', ozet: '', gorsel: '', gorselTipi: 'makale', anaSayfada: true,
+  yil: String(new Date().getFullYear()), doi: '', pdf: '', ozet: '', anaSayfada: true,
 };
 const BOS_PROJE: Proje = {
   id: '', baslik: '', kategori: '', ozet: '', aciklama: '', teknolojiler: [], github: '', demo: '',
-  gorsel: '', gorselTipi: 'enerji', anaSayfada: false,
+  anaSayfada: false,
 };
 
 function kimlikUret(baslik: string) {
@@ -115,7 +117,12 @@ export default function AdminPanel() {
         {([
           ['yayinlar', `Yayınlar (${icerik.yayinlar.length})`],
           ['projeler', `Projeler (${icerik.projeler.length})`],
-          ['profil', 'Profil ve bağlantılar'],
+          ['cv', 'CV'],
+          ['profil', 'Profil'],
+          ['hakkimda', 'Hakkımda sayfası'],
+          ['iletisim', 'İletişim'],
+          ['akademik', 'Akademik profiller'],
+          ['ingilizce', 'İngilizce'],
         ] as [Sekme, string][]).map(([s, ad]) => (
           <button key={s} type="button" className={sekme === s ? 'secili' : ''} aria-pressed={sekme === s} onClick={() => setSekme(s)}>
             {ad}
@@ -147,7 +154,8 @@ export default function AdminPanel() {
           Form={ProjeFormu}
         />
       )}
-      {sekme === 'profil' && <ProfilFormu site={icerik.site} onKaydet={(s) => kaydet('site', s)} />}
+      {sekme === 'cv' && <CvDuzenleyici key="cv" cv={icerik.cv} onKaydet={(c) => kaydet('cv', c)} />}
+      {SITE_SEKMELERI.includes(sekme) && <ProfilFormu bolum={sekme} site={icerik.site} onKaydet={(s) => kaydet('site', s)} />}
 
       {durum && <div className={`ap-bildirim ${durum.tur}`} role="status">{durum.metin}</div>}
     </div>
@@ -307,49 +315,6 @@ function DosyaAlani({
   );
 }
 
-function GorselSecici({
-  gorsel, tip, onGorsel, onTip,
-}: {
-  gorsel: string;
-  tip: GorselTipi;
-  onGorsel: (y: string) => void;
-  onTip: (t: GorselTipi) => void;
-}) {
-  return (
-    <fieldset className="ap-grup">
-      <legend>Kart görseli</legend>
-      <DosyaAlani
-        etiket="Kendi görselin"
-        deger={gorsel}
-        onChange={onGorsel}
-        kabul="image/*"
-        ipucu="Yüklersen çizim yerine bu görünür. 400×260 oranı en iyi sonucu verir."
-      />
-      {!gorsel && (
-        <div className="ap-alan">
-          <span className="ap-etiket">Yoksa hangi çizim görünsün?</span>
-          <div className="ap-cizimler" role="radiogroup" aria-label="Çizim">
-            {GORSEL_TIPLERI.map((g) => (
-              <button
-                key={g.deger}
-                type="button"
-                role="radio"
-                aria-checked={tip === g.deger}
-                className={tip === g.deger ? 'secili' : ''}
-                onClick={() => onTip(g.deger)}
-                title={g.ad}
-              >
-                <CizimGorsel tip={g.deger} />
-                <span>{g.ad}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </fieldset>
-  );
-}
-
 function FormDugmeleri({ onIptal, gecerli }: { onIptal: () => void; gecerli: boolean }) {
   return (
     <div className="ap-form-dugmeler">
@@ -404,7 +369,6 @@ function YayinFormu({ deger, onKaydet, onIptal }: FormProps<Yayin>) {
         oneri={kitap ? 'isbn' : 'doi'}
       />
       <DosyaAlani etiket="PDF" deger={y.pdf} onChange={(v) => d('pdf', v)} kabul="application/pdf" ipucu="İstersen tam metni yükle; yayıncının izin verdiğinden emin ol." />
-      <GorselSecici gorsel={y.gorsel} tip={y.gorselTipi} onGorsel={(v) => d('gorsel', v)} onTip={(v) => d('gorselTipi', v)} />
       <label className="ap-anahtar">
         <input type="checkbox" checked={y.anaSayfada} onChange={(e) => d('anaSayfada', e.target.checked)} />
         <span>Ana sayfada göster</span>
@@ -420,13 +384,14 @@ function YayinFormu({ deger, onKaydet, onIptal }: FormProps<Yayin>) {
 const BASLIK_ETIKETI: Record<OlayTuru, [string, string]> = {
   egitim: ['Derece / bölüm', 'Lisans, Bilgisayar Mühendisliği'],
   deneyim: ['Pozisyon', 'Araştırmacı Öğrenci, Stajyer Mühendis…'],
+  topluluk: ['Görevin', 'Yönetim Kurulu Üyesi'],
   proje: ['Proje adı', 'homeVolt'],
   yayin: ['Yayın türü ya da başlığı', 'Konferans bildirisi'],
   yarisma: ['Yarışma ve derece', 'TEKNOFEST — Finalist'],
   odul: ['Ödül', 'Bölüm birinciliği'],
 };
 const KURUM_ETIKETI: Record<OlayTuru, string> = {
-  egitim: 'Okul', deneyim: 'Kurum / şirket', proje: 'Kurum ya da ekip (isteğe bağlı)',
+  egitim: 'Okul', deneyim: 'Kurum / şirket', topluluk: 'Topluluk adı', proje: 'Kurum ya da ekip (isteğe bağlı)',
   yayin: 'Konferans / dergi / kitap', yarisma: 'Düzenleyen', odul: 'Veren kurum',
 };
 
@@ -458,78 +423,107 @@ function TarihSecici({ etiket, deger, onChange, kapali }: { etiket: string; dege
 
 function OlayKarti({ o, onChange, onSil }: { o: Olay; onChange: (o: Olay) => void; onSil: () => void }) {
   const [etiketler, setEtiketler] = useState((o.etiketler ?? []).join(', '));
+  // Yeni (başlıksız) olay açık gelir; dolu olanlar tek satırlık özet olarak kapalı durur
+  const [acik, setAcik] = useState(!o.baslik.trim());
   const d = <K extends keyof Olay>(k: K, v: Olay[K]) => onChange({ ...o, [k]: v });
   const de = (k: 'baslik' | 'kurum' | 'konum' | 'aciklama', v: string) => onChange({ ...o, en: { ...o.en, [k]: v } });
   const uyari = olayUyarisi(o);
   const [baslikEtiketi, ornek] = BASLIK_ETIKETI[o.tur];
   const onizleme = [aralikYaz(o, 'tr'), sureYaz(o, 'tr')].filter(Boolean).join(' · ');
+  const turAdi = OLAY_TURLERI.find((t) => t.deger === o.tur)?.tr ?? o.tur;
   return (
-    <div className="ap-olay">
-      <div className="ap-olay-ust">
-        <select aria-label="Tür" value={o.tur} onChange={(e) => d('tur', e.target.value as OlayTuru)}>
-          {OLAY_TURLERI.map((t) => <option key={t.deger} value={t.deger}>{t.tr}</option>)}
-        </select>
-        <span className="ap-olay-onizleme">{onizleme || 'Tarih yok'}</span>
-        <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={onSil}>Sil</button>
-      </div>
-      <Alan etiket={baslikEtiketi}><input value={o.baslik} onChange={(e) => d('baslik', e.target.value)} placeholder={ornek} /></Alan>
-      <div className="ap-iki">
-        <Alan etiket={KURUM_ETIKETI[o.tur]}><input value={o.kurum ?? ''} onChange={(e) => d('kurum', e.target.value)} /></Alan>
-        <Alan etiket="Konum (isteğe bağlı)"><input value={o.konum ?? ''} onChange={(e) => d('konum', e.target.value)} placeholder="Bolu, Ankara, Uzaktan…" /></Alan>
-      </div>
-      <div className="ap-iki">
-        <TarihSecici etiket="Başlangıç" deger={o.baslangic} onChange={(v) => d('baslangic', v)} />
-        <TarihSecici etiket="Bitiş" deger={o.devam ? '' : o.bitis} kapali={o.devam} onChange={(v) => d('bitis', v)} />
-      </div>
-      <label className="ap-anahtar">
-        <input type="checkbox" checked={!!o.devam} onChange={(e) => onChange({ ...o, devam: e.target.checked, bitis: e.target.checked ? '' : o.bitis })} />
-        <span>Devam ediyor</span>
-      </label>
-      <Alan etiket="Açıklama"><MetinAlani rows={3} value={o.aciklama} onChange={(v) => d('aciklama', v)} /></Alan>
-      <div className="ap-iki">
-        <Alan etiket="Etiketler (isteğe bağlı)" ipucu="Virgülle ayır: Python, PyTorch, YOLO">
-          <input
-            value={etiketler}
-            onChange={(e) => setEtiketler(e.target.value)}
-            onBlur={() => d('etiketler', etiketler.split(',').map((x) => x.trim()).filter(Boolean))}
-          />
-        </Alan>
-        <Alan etiket="Bağlantı (isteğe bağlı)"><input type="url" value={o.baglanti ?? ''} onChange={(e) => d('baglanti', e.target.value)} placeholder="https://…" /></Alan>
-      </div>
-      <details className="ap-ceviri">
-        <summary>İngilizce {o.en?.baslik ? '✓' : '— eksik'}</summary>
-        <div className="ap-iki">
-          <Alan etiket="Title / position"><input value={o.en?.baslik ?? ''} onChange={(e) => de('baslik', e.target.value)} /></Alan>
-          <Alan etiket="Organization"><input value={o.en?.kurum ?? ''} onChange={(e) => de('kurum', e.target.value)} /></Alan>
+    <details className="ap-ol" open={acik} onToggle={(e) => setAcik((e.currentTarget as HTMLDetailsElement).open)}>
+      <summary className="ap-ol-ozet">
+        <span className="ap-rozet">{turAdi}</span>
+        <span className="ap-ol-baslik">
+          {o.baslik.trim() || 'Yeni olay'}
+          {o.kurum?.trim() && <span className="ap-ol-kurum"> — {o.kurum}</span>}
+        </span>
+        {uyari && <span className="ap-ol-uyari" title={uyari}>⚠</span>}
+        <span className="ap-ol-tarih">{onizleme || 'Tarih yok'}</span>
+      </summary>
+      <div className="ap-ol-govde">
+        <div className="ap-ol-satir ap-ol-tur">
+          <Alan etiket="Tür">
+            <select value={o.tur} onChange={(e) => d('tur', e.target.value as OlayTuru)}>
+              {OLAY_TURLERI.map((t) => <option key={t.deger} value={t.deger}>{t.tr}</option>)}
+            </select>
+          </Alan>
+          <Alan etiket={baslikEtiketi}><input value={o.baslik} onChange={(e) => d('baslik', e.target.value)} placeholder={ornek} /></Alan>
         </div>
-        <Alan etiket="Location"><input value={o.en?.konum ?? ''} onChange={(e) => de('konum', e.target.value)} /></Alan>
-        <Alan etiket="Description"><MetinAlani rows={3} value={o.en?.aciklama ?? ''} onChange={(v) => de('aciklama', v)} /></Alan>
-      </details>
-      {uyari && <span className="ap-uyari">⚠ {uyari}</span>}
-    </div>
+        <div className="ap-ol-satir">
+          <Alan etiket={KURUM_ETIKETI[o.tur]}><input value={o.kurum ?? ''} onChange={(e) => d('kurum', e.target.value)} /></Alan>
+          <Alan etiket="Konum (isteğe bağlı)"><input value={o.konum ?? ''} onChange={(e) => d('konum', e.target.value)} placeholder="Bolu, Ankara, Uzaktan…" /></Alan>
+        </div>
+        <div className="ap-ol-satir ap-ol-tarihler">
+          <TarihSecici etiket="Başlangıç" deger={o.baslangic} onChange={(v) => d('baslangic', v)} />
+          <TarihSecici etiket="Bitiş" deger={o.devam ? '' : o.bitis} kapali={o.devam} onChange={(v) => d('bitis', v)} />
+          <label className="ap-anahtar ap-ol-devam">
+            <input type="checkbox" checked={!!o.devam} onChange={(e) => onChange({ ...o, devam: e.target.checked, bitis: e.target.checked ? '' : o.bitis })} />
+            <span>Devam ediyor</span>
+          </label>
+        </div>
+        <Alan etiket="Açıklama"><MetinAlani rows={3} value={o.aciklama} onChange={(v) => d('aciklama', v)} /></Alan>
+        <div className="ap-ol-satir">
+          <Alan etiket="Etiketler (isteğe bağlı)" ipucu="Virgülle ayır: Python, PyTorch, YOLO">
+            <input
+              value={etiketler}
+              onChange={(e) => setEtiketler(e.target.value)}
+              onBlur={() => d('etiketler', etiketler.split(',').map((x) => x.trim()).filter(Boolean))}
+            />
+          </Alan>
+          <Alan etiket="Bağlantı (isteğe bağlı)"><input type="url" value={o.baglanti ?? ''} onChange={(e) => d('baglanti', e.target.value)} placeholder="https://…" /></Alan>
+        </div>
+        <details className="ap-detay">
+          <summary>İngilizce {o.en?.baslik ? '✓' : '— eksik'}</summary>
+          <div className="ap-ol-satir">
+            <Alan etiket="Title / position"><input value={o.en?.baslik ?? ''} onChange={(e) => de('baslik', e.target.value)} /></Alan>
+            <Alan etiket="Organization"><input value={o.en?.kurum ?? ''} onChange={(e) => de('kurum', e.target.value)} /></Alan>
+          </div>
+          <Alan etiket="Location"><input value={o.en?.konum ?? ''} onChange={(e) => de('konum', e.target.value)} /></Alan>
+          <Alan etiket="Description"><MetinAlani rows={3} value={o.en?.aciklama ?? ''} onChange={(v) => de('aciklama', v)} /></Alan>
+        </details>
+        {uyari && <span className="ap-uyari">⚠ {uyari}</span>}
+        <div className="ap-ol-alt">
+          <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={onSil}>Bu olayı sil</button>
+        </div>
+      </div>
+    </details>
   );
 }
 
 function OlayDuzenleyici({ olaylar, onChange }: { olaylar: Olay[]; onChange: (o: Olay[]) => void }) {
+  // Kartların açık/kapalı durumu silme ve ekleme sırasında karışmasın diye her karta kalıcı bir anahtar verilir
+  const sayac = useRef(olaylar.length);
+  const [anahtarlar, setAnahtarlar] = useState<number[]>(() => olaylar.map((_, i) => i));
+  const ks = anahtarlar.length === olaylar.length ? anahtarlar : olaylar.map((_, i) => i);
   return (
     <fieldset className="ap-grup">
       <legend>Yolculuk (Hakkımda sayfasındaki zaman çizelgesi)</legend>
       <p className="ap-ipucu">
-        Sitede kendiliğinden sıralanır: devam edenler en üstte, sonra en yeniden en eskiye. Ayı bilmiyorsan &quot;Ay yok&quot; bırak, yalnızca yıl görünür.
-        Bitiş tarihi olan kayıtlarda süre (örn. &quot;1 yıl 3 ay&quot;) kendiliğinden hesaplanır.
+        Sitede kendiliğinden sıralanır: devam edenler en üstte, sonra en yeniden en eskiye; burada eklediğin sıra önemli değil. Ayı bilmiyorsan &quot;Ay yok&quot; bırak,
+        yalnızca yıl görünür. Bitiş tarihi olan kayıtlarda süre kendiliğinden hesaplanır. Kartı açmak için satıra tıkla.
       </p>
-      {olaylar.map((o, i) => (
-        <OlayKarti
-          key={i}
-          o={o}
-          onChange={(yeni) => onChange(olaylar.map((x, j) => (j === i ? yeni : x)))}
-          onSil={() => onChange(olaylar.filter((_, j) => j !== i))}
-        />
-      ))}
+      <div className="ap-ol-liste">
+        {olaylar.map((o, i) => (
+          <OlayKarti
+            key={ks[i]}
+            o={o}
+            onChange={(yeni) => onChange(olaylar.map((x, j) => (j === i ? yeni : x)))}
+            onSil={() => {
+              setAnahtarlar(ks.filter((_, j) => j !== i));
+              onChange(olaylar.filter((_, j) => j !== i));
+            }}
+          />
+        ))}
+      </div>
       <button
         type="button"
         className="ap-dugme"
-        onClick={() => onChange([{ tur: 'deneyim', baslik: '', kurum: '', baslangic: String(new Date().getFullYear()), aciklama: '' }, ...olaylar])}
+        onClick={() => {
+          setAnahtarlar([...ks, sayac.current++]);
+          onChange([...olaylar, { tur: 'deneyim', baslik: '', kurum: '', baslangic: String(new Date().getFullYear()), aciklama: '' }]);
+        }}
       >
         + Olay ekle
       </button>
@@ -774,7 +768,6 @@ function ProjeFormu({ deger, onKaydet, onIptal }: FormProps<Proje>) {
         <Alan etiket="Short summary"><input value={p.en?.ozet ?? ''} onChange={(e) => d('en', { ...p.en, ozet: e.target.value })} /></Alan>
         <Alan etiket="Description"><textarea rows={3} value={p.en?.aciklama ?? ''} onChange={(e) => d('en', { ...p.en, aciklama: e.target.value })} /></Alan>
       </fieldset>
-      <GorselSecici gorsel={p.gorsel} tip={p.gorselTipi} onGorsel={(v) => d('gorsel', v)} onTip={(v) => d('gorselTipi', v)} />
       <label className="ap-anahtar">
         <input type="checkbox" checked={p.anaSayfada} onChange={(e) => d('anaSayfada', e.target.checked)} />
         <span>Ana sayfada göster (Öne çıkan işler)</span>
@@ -787,7 +780,7 @@ function ProjeFormu({ deger, onKaydet, onIptal }: FormProps<Proje>) {
 /* ------------------------------------------------------------------ */
 /* Profil formu                                                        */
 
-function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => void }) {
+function ProfilFormu({ bolum, site, onKaydet }: { bolum: Sekme; site: Site; onKaydet: (s: Site) => void }) {
   const [s, setS] = useState<Site>(site);
   const [hakkimda, setHakkimda] = useState(site.hakkimda.join('\n\n'));
   const [ilgi, setIlgi] = useState(site.ilgiAlanlari.join(', '));
@@ -830,6 +823,9 @@ function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => vo
         });
       }}
     >
+      {bolum === 'profil' && (
+        <>
+        <p className="ap-ipucu">Sitenin her yerinde görünen temel bilgiler: ad, unvan, durum rozeti, portre ve özgeçmiş.</p>
       <fieldset className="ap-grup">
         <legend>Kimlik</legend>
         <div className="ap-iki">
@@ -846,7 +842,11 @@ function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => vo
         <DosyaAlani etiket="Portre fotoğrafı" deger={s.portre} onChange={(v) => d('portre', v)} kabul="image/*" />
         <DosyaAlani etiket="Özgeçmiş (PDF)" deger={s.ozgecmis} onChange={(v) => d('ozgecmis', v)} kabul="application/pdf" />
       </fieldset>
-
+        </>
+      )}
+      {bolum === 'hakkimda' && (
+        <>
+        <p className="ap-ipucu">Ana sayfadaki &quot;Kısaca&quot; ile Hakkımda sayfasındaki metinler, yolculuk (zaman çizelgesi) ve araçlar.</p>
       <fieldset className="ap-grup">
         <legend>Metinler</legend>
         <Alan etiket="Kısaca (ana sayfa)"><textarea rows={3} value={s.kisaca} onChange={(e) => d('kisaca', e.target.value)} /></Alan>
@@ -861,9 +861,93 @@ function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => vo
         <Alan etiket="İlgi alanları" ipucu="Virgülle ayır."><input value={ilgi} onChange={(e) => setIlgi(e.target.value)} /></Alan>
         <Alan etiket="Uygulama alanları" ipucu="Virgülle ayır."><input value={uygulama} onChange={(e) => setUygulama(e.target.value)} /></Alan>
       </fieldset>
-
       <OlayDuzenleyici olaylar={olaylar} onChange={(v) => d('zamanCizelgesi', v)} />
-
+      <fieldset className="ap-grup">
+        <legend>Araçlar (Hakkımda sayfası)</legend>
+        {s.araclar.map((a, i) => (
+          <div key={i} className="ap-satir">
+            <input aria-label="Grup adı" value={a.baslik} onChange={(e) => d('araclar', s.araclar.map((x, j) => (j === i ? { ...x, baslik: e.target.value } : x)))} placeholder="Grup adı" />
+            <input aria-label="Araçlar" className="ap-genis" value={a.icerik} onChange={(e) => d('araclar', s.araclar.map((x, j) => (j === i ? { ...x, icerik: e.target.value } : x)))} placeholder="Virgülle ayrılmış araçlar" />
+            <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={() => d('araclar', s.araclar.filter((_, j) => j !== i))}>Sil</button>
+          </div>
+        ))}
+        <button type="button" className="ap-dugme" onClick={() => d('araclar', [...s.araclar, { baslik: '', icerik: '' }])}>+ Grup ekle</button>
+      </fieldset>
+        </>
+      )}
+      {bolum === 'iletisim' && (
+        <>
+        <p className="ap-ipucu">Ana sayfa ve sayfa altlarındaki iletişim düğmeleri. İlk düğme koyu (ana) düğmedir; e-posta için <code>mailto:adresin@ornek.com</code> yaz.</p>
+        <fieldset className="ap-grup">
+          <legend>İletişim düğmeleri</legend>
+          {s.baglantilar.map((b, i) => (
+            <div key={i} className="ap-baglanti">
+              <div className="ap-sira">
+                <button type="button" onClick={() => baglantiTasi(i, -1)} disabled={i === 0} aria-label={`${b.ad}: yukarı taşı`}>↑</button>
+                <button type="button" onClick={() => baglantiTasi(i, 1)} disabled={i === s.baglantilar.length - 1} aria-label={`${b.ad}: aşağı taşı`}>↓</button>
+              </div>
+              <span className="ap-onizleme" aria-hidden="true"><Ikon tip={b.ikon} ozel={b.ozelIkon} /></span>
+              <div className="ap-baglanti-alanlar">
+                <div className="ap-iki">
+                  <Alan etiket="Düğme yazısı"><input value={b.ad} onChange={(e) => baglantiDegis(i, { ad: e.target.value })} /></Alan>
+                  <Alan etiket="Bağlantı"><input value={b.url} onChange={(e) => baglantiDegis(i, { url: e.target.value })} /></Alan>
+                </div>
+                <details className="ap-detay">
+                  <summary>Ayrıntılar: İngilizce yazı ve simge</summary>
+                  <Alan etiket="Düğme yazısı (İngilizce)"><input value={b.adEn ?? ''} onChange={(e) => baglantiDegis(i, { adEn: e.target.value })} placeholder={b.ad} /></Alan>
+                  <div className="ap-iki">
+                    <Alan etiket="Genel simge">
+                      <select value={b.ikon} onChange={(e) => baglantiDegis(i, { ikon: e.target.value as IkonTipi })}>
+                        {IKON_TIPLERI.map((t) => <option key={t.deger} value={t.deger}>{t.ad}</option>)}
+                      </select>
+                    </Alan>
+                    <DosyaAlani etiket="Resmî logo (SVG/PNG, isteğe bağlı)" deger={b.ozelIkon} onChange={(v) => baglantiDegis(i, { ozelIkon: v })} kabul="image/svg+xml,image/png" />
+                  </div>
+                </details>
+              </div>
+              <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={() => d('baglantilar', s.baglantilar.filter((_, j) => j !== i))}>Sil</button>
+            </div>
+          ))}
+          <button type="button" className="ap-dugme" onClick={() => d('baglantilar', [...s.baglantilar, { ad: '', url: '', ikon: 'baglanti', ozelIkon: '' }])}>+ Düğme ekle</button>
+        </fieldset>
+      <fieldset className="ap-grup">
+        <legend>GitHub ve Kaggle kutuları (ana sayfa)</legend>
+        <div className="ap-iki">
+          <Alan etiket="GitHub kullanıcı adı"><input value={s.github.kullanici} onChange={(e) => d('github', { ...s.github, kullanici: e.target.value })} /></Alan>
+          <Alan etiket="GitHub profil bağlantısı"><input type="url" value={s.github.url} onChange={(e) => d('github', { ...s.github, url: e.target.value })} /></Alan>
+        </div>
+        <div className="ap-iki">
+          <Alan etiket="Kaggle kullanıcı adı"><input value={s.kaggle.kullanici} onChange={(e) => d('kaggle', { ...s.kaggle, kullanici: e.target.value })} /></Alan>
+          <Alan etiket="Kaggle profil bağlantısı"><input type="url" value={s.kaggle.url} onChange={(e) => d('kaggle', { ...s.kaggle, url: e.target.value })} /></Alan>
+        </div>
+      </fieldset>
+        </>
+      )}
+      {bolum === 'akademik' && (
+        <>
+        <p className="ap-ipucu">Yayınlar sayfasının altındaki kartlar: ORCID, Google Scholar, DergiPark, Scopus, ResearchGate… Platformun resmî logosunu &quot;Ayrıntılar&quot; içinden yükleyebilirsin.</p>
+        <fieldset className="ap-grup">
+          <legend>Akademik profiller</legend>
+          {s.akademikProfiller.map((p, i) => (
+            <div key={i} className="ap-profil-satir">
+              <div className="ap-satir">
+                <input aria-label="Ad" value={p.ad} onChange={(e) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, ad: e.target.value } : x)))} placeholder="Google Scholar" />
+                <input aria-label="Bağlantı" className="ap-genis" value={p.url} onChange={(e) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} placeholder="https://…" />
+                <input aria-label="Açıklama" value={p.aciklama} onChange={(e) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, aciklama: e.target.value } : x)))} placeholder="Örn. ORCID numarası" />
+                <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={() => d('akademikProfiller', s.akademikProfiller.filter((_, j) => j !== i))}>Sil</button>
+              </div>
+              <details className="ap-detay">
+                <summary>Ayrıntılar: platform logosu</summary>
+                <DosyaAlani etiket="Platform logosu (SVG/PNG, isteğe bağlı)" deger={p.ozelIkon ?? ''} onChange={(v) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, ozelIkon: v } : x)))} kabul="image/svg+xml,image/png" />
+              </details>
+            </div>
+          ))}
+          <button type="button" className="ap-dugme" onClick={() => d('akademikProfiller', [...s.akademikProfiller, { ad: '', url: '', aciklama: '', ozelIkon: '' }])}>+ Profil ekle</button>
+        </fieldset>
+        </>
+      )}
+      {bolum === 'ingilizce' && (
+        <>
       <fieldset className="ap-grup">
         <legend>İngilizce sürüm (/en)</legend>
         <p className="ap-ipucu">Sitenin İngilizce sayfalarında bunlar görünür. Boş bıraktığın alanın Türkçesi gösterilir.</p>
@@ -899,80 +983,10 @@ function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => vo
           );
         })}
       </fieldset>
-
-      <fieldset className="ap-grup">
-        <legend>Araçlar (Hakkımda sayfası)</legend>
-        {s.araclar.map((a, i) => (
-          <div key={i} className="ap-satir">
-            <input aria-label="Grup adı" value={a.baslik} onChange={(e) => d('araclar', s.araclar.map((x, j) => (j === i ? { ...x, baslik: e.target.value } : x)))} placeholder="Grup adı" />
-            <input aria-label="Araçlar" className="ap-genis" value={a.icerik} onChange={(e) => d('araclar', s.araclar.map((x, j) => (j === i ? { ...x, icerik: e.target.value } : x)))} placeholder="Virgülle ayrılmış araçlar" />
-            <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={() => d('araclar', s.araclar.filter((_, j) => j !== i))}>Sil</button>
-          </div>
-        ))}
-        <button type="button" className="ap-dugme" onClick={() => d('araclar', [...s.araclar, { baslik: '', icerik: '' }])}>+ Grup ekle</button>
-      </fieldset>
-
-      <fieldset className="ap-grup">
-        <legend>GitHub ve Kaggle kutuları (ana sayfa)</legend>
-        <div className="ap-iki">
-          <Alan etiket="GitHub kullanıcı adı"><input value={s.github.kullanici} onChange={(e) => d('github', { ...s.github, kullanici: e.target.value })} /></Alan>
-          <Alan etiket="GitHub profil bağlantısı"><input type="url" value={s.github.url} onChange={(e) => d('github', { ...s.github, url: e.target.value })} /></Alan>
-        </div>
-        <div className="ap-iki">
-          <Alan etiket="Kaggle kullanıcı adı"><input value={s.kaggle.kullanici} onChange={(e) => d('kaggle', { ...s.kaggle, kullanici: e.target.value })} /></Alan>
-          <Alan etiket="Kaggle profil bağlantısı"><input type="url" value={s.kaggle.url} onChange={(e) => d('kaggle', { ...s.kaggle, url: e.target.value })} /></Alan>
-        </div>
-      </fieldset>
-
-      <fieldset className="ap-grup">
-        <legend>İletişim düğmeleri</legend>
-        <p className="ap-ipucu">İlk düğme koyu (ana) düğmedir. E-posta için bağlantıya <code>mailto:adresin@ornek.com</code> yaz. Bir platformun resmî simgesini kullanmak istersen, o platformun marka sayfasından indirdiğin SVG ya da PNG dosyasını &quot;Özel simge&quot; olarak yükle.</p>
-        {s.baglantilar.map((b, i) => (
-          <div key={i} className="ap-baglanti">
-            <div className="ap-sira">
-              <button type="button" onClick={() => baglantiTasi(i, -1)} disabled={i === 0} aria-label={`${b.ad}: yukarı taşı`}>↑</button>
-              <button type="button" onClick={() => baglantiTasi(i, 1)} disabled={i === s.baglantilar.length - 1} aria-label={`${b.ad}: aşağı taşı`}>↓</button>
-            </div>
-            <span className="ap-onizleme" aria-hidden="true"><Ikon tip={b.ikon} ozel={b.ozelIkon} /></span>
-            <div className="ap-baglanti-alanlar">
-              <div className="ap-iki">
-                <Alan etiket="Düğme yazısı"><input value={b.ad} onChange={(e) => baglantiDegis(i, { ad: e.target.value })} /></Alan>
-                <Alan etiket="Bağlantı"><input value={b.url} onChange={(e) => baglantiDegis(i, { url: e.target.value })} /></Alan>
-              </div>
-              <Alan etiket="Düğme yazısı (İngilizce)"><input value={b.adEn ?? ''} onChange={(e) => baglantiDegis(i, { adEn: e.target.value })} placeholder={b.ad} /></Alan>
-              <div className="ap-iki">
-                <Alan etiket="Genel simge">
-                  <select value={b.ikon} onChange={(e) => baglantiDegis(i, { ikon: e.target.value as IkonTipi })}>
-                    {IKON_TIPLERI.map((t) => <option key={t.deger} value={t.deger}>{t.ad}</option>)}
-                  </select>
-                </Alan>
-                <DosyaAlani etiket="Özel simge (isteğe bağlı)" deger={b.ozelIkon} onChange={(v) => baglantiDegis(i, { ozelIkon: v })} kabul="image/svg+xml,image/png" />
-              </div>
-            </div>
-            <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={() => d('baglantilar', s.baglantilar.filter((_, j) => j !== i))}>Sil</button>
-          </div>
-        ))}
-        <button type="button" className="ap-dugme" onClick={() => d('baglantilar', [...s.baglantilar, { ad: '', url: '', ikon: 'baglanti', ozelIkon: '' }])}>+ Düğme ekle</button>
-      </fieldset>
-
-      <fieldset className="ap-grup">
-        <legend>Akademik profiller (Yayınlar sayfası)</legend>
-        {s.akademikProfiller.map((p, i) => (
-          <div key={i} className="ap-satir">
-            <input aria-label="Ad" value={p.ad} onChange={(e) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, ad: e.target.value } : x)))} placeholder="Google Scholar" />
-            <input aria-label="Bağlantı" className="ap-genis" value={p.url} onChange={(e) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} placeholder="https://…" />
-            <input aria-label="Açıklama" value={p.aciklama} onChange={(e) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, aciklama: e.target.value } : x)))} placeholder="Örn. ORCID numarası" />
-            <div style={{ flex: '1 1 100%' }}>
-              <DosyaAlani etiket="Platform logosu (isteğe bağlı)" deger={p.ozelIkon ?? ''} onChange={(v) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, ozelIkon: v } : x)))} kabul="image/svg+xml,image/png" />
-            </div>
-            <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={() => d('akademikProfiller', s.akademikProfiller.filter((_, j) => j !== i))}>Sil</button>
-          </div>
-        ))}
-        <button type="button" className="ap-dugme" onClick={() => d('akademikProfiller', [...s.akademikProfiller, { ad: '', url: '', aciklama: '', ozelIkon: '' }])}>+ Profil ekle</button>
-      </fieldset>
-
+        </>
+      )}
       <div className="ap-form-dugmeler ap-yapiskan">
-        <button type="submit" className="ap-dugme ap-dugme-ana">Profili kaydet</button>
+        <button type="submit" className="ap-dugme ap-dugme-ana">Kaydet</button>
       </div>
     </form>
   );

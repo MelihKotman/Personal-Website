@@ -1,0 +1,304 @@
+{
+  "iletisim": {
+    "konum": "Bolu/Türkiye",
+    "eposta": "mykotman@icloud.com",
+    "github": "https://github.com/MelihKotman",
+    "linkedin": "https://www.linkedin.com/in/melih-kotman"
+  },
+  "tr": {
+    "unvan": "Data Scientist & Machine Learning Engineering Student",
+    "ozet": "Veri bilimi ve makine öğrenmesi alanında uzmanlaşan son sınıf Bilgisayar Mühendisliği öğrencisiyim. Uçtan uca veri pipeline’ları, makine öğrenmesi modelleri ve açıklanabilir yapay zeka üzerine çalışıyorum.",
+    "bolumler": {
+      "ozet": "Hakkımda",
+      "egitim": "Eğitim",
+      "deneyim": "Deneyimler",
+      "proje": "Projeler",
+      "yayin": "Yayınlar",
+      "yetkinlik": "Yetkinlikler",
+      "diger": "Sertifikalar ve Diller"
+    },
+    "egitim": [
+      {
+        "kurum": "Bolu Abant İzzet Baysal Üniversitesi, Mühendislik Fakültesi",
+        "donem": "Eylül 2022 – Devam",
+        "aciklama": "Bilgisayar Mühendisliği Lisans Programı, GANO: 3.75 / 4.00"
+      }
+    ],
+    "deneyim": [
+      {
+        "baslik": "Eğitmen",
+        "kurum": "DENEYAP Türkiye",
+        "donem": "Mayıs 2026 – Eylül 2026",
+        "maddeler": [
+          "Senaryo tabanlı takım etkinlikleriyle öğrencilerin problem çözme, analitik düşünme ve karar verme becerilerini geliştirme."
+        ]
+      },
+      {
+        "baslik": "Lisans Araştırmacısı (Staj II)",
+        "kurum": "Bolu Abant İzzet Baysal Üniversitesi",
+        "donem": "Ağustos 2026",
+        "maddeler": [
+          "Python, R ve SQL kullanılarak olasılık, istatistiksel çıkarım, lineer cebir ve kalkülüs temellerini kapsayan yapılandırılmış bir öz-çalışma müfredatı (DS-Mastery-Journey) geliştirildi; notebook tabanlı laboratuvar çalışmaları hazırlandı."
+        ]
+      },
+      {
+        "baslik": "Lisans Araştırmacısı (Staj I)",
+        "kurum": "Bolu Abant İzzet Baysal Üniversitesi",
+        "donem": "Ocak 2026 – Şubat 2026",
+        "maddeler": [
+          "Python, Pandas, SciPy ve PyWavelets kullanılarak tabular sağlık verileri için 12 sinyal işleme filtresi içeren veri ön işleme (preprocessing) pipeline'ı geliştirildi."
+        ]
+      },
+      {
+        "baslik": "Yönetim Kurulu Üyesi & Etkinlik Sorumlusu",
+        "kurum": "BAİBÜ Siber Güvenlik Topluluğu",
+        "donem": "Kasım 2025 – Mart 2026",
+        "maddeler": [
+          "Etkinlik takviminin oluşturulması, tüm operasyonel süreçlerin yönetimi ve sponsorluk iletişimlerinin yürütülmesi."
+        ]
+      },
+      {
+        "baslik": "Yönetim Kurulu Üyesi & Sponsorluk Sorumlusu",
+        "kurum": "GDG on Campus AIBU",
+        "donem": "Aralık 2024 – Ağustos 2025",
+        "maddeler": [
+          "Topluluk etkinliklerinin sponsorluk süreçleri ve işbirliklerinin yürütülmesi."
+        ]
+      }
+    ],
+    "proje": [
+      {
+        "ad": "Solar-XAI-Forecasting (Bitirme Projesi)",
+        "teknolojiler": "Python, PatchTST, Autoformer, PyTorch, XAI",
+        "maddeler": [
+          "Güneş enerjisi üretimi tahmini için geleneksel modeller yerine modern Transformer tabanlı derin öğrenme mimarileri tasarlandı ve optimize edildi.",
+          "Açıklanabilir Yapay Zeka (XAI) teknikleri entegre edilerek, meteorolojik özniteliklerin model kararları üzerindeki etkisi şeffaf hale getirildi."
+        ]
+      },
+      {
+        "ad": "homeV Energy Forecast Platform",
+        "teknolojiler": "Python, FastAPI, Next.js, LightGBM, TimescaleDB",
+        "maddeler": [
+          "Gerçek zamanlı enerji tüketimi tahmini ve anomali tespiti için LightGBM, FastAPI, Next.js ve TimescaleDB tabanlı uçtan uca veri pipeline’ı geliştirildi; model açıklanabilirliği dashboard’a entegre edildi."
+        ]
+      },
+      {
+        "ad": "Tabular Verilerde Sinyal İşleme ve Uyku Bozukluğu Analizi",
+        "teknolojiler": "Python, Pandas, Scikit-Learn",
+        "maddeler": [
+          "Dengesiz veri setinde model performansını incelemek amacıyla Wavelet ve Hampel dâhil 12 farklı filtre, çeşitli makine öğrenmesi modelleriyle karşılaştırıldı."
+        ]
+      },
+      {
+        "ad": "Aircraft IFF Classifier",
+        "teknolojiler": "Python, TensorFlow/Keras (EfficientNetB3), OpenCV, Scikit-Learn",
+        "maddeler": [
+          "EfficientNetB3 ile 7 sınıflı hava aracı sınıflandırma modeli geliştirildi; sınıf ağırlıklandırması ile veri dengesizliği ele alındı."
+        ]
+      },
+      {
+        "ad": "Hibrit Oltalama (Phishing) URL Tespit Sistemi",
+        "teknolojiler": "Python, Pandas, TensorFlow, SQLite",
+        "maddeler": [
+          "1D-CNN ve whitelist tabanlı hibrit model ile %97.26 doğruluk elde eden phishing URL tespit sistemi geliştirildi."
+        ]
+      }
+    ],
+    "yayin": [
+      {
+        "yazarlar": "Melih Yiğit Kotman, Mehmet Milli",
+        "baslik": "Güneş Enerjisi Üretimi Tahmininde Transformer Tabanlı ve Rejim Duyarlı Uyarlamalı Sinyal Filtreleme: Küresel Ölçekte Genellenebilir Ve Açıklanabilir Boru Hattı Tasarımı",
+        "yer": "Machine Learning Applications Across Disciplines: Case Studies on Forecasting, Classification, and Explainability, Bidge Yayınları, Temmuz 2026, s. 1–53",
+        "kimlik": {
+          "etiket": "DOI",
+          "deger": "10.70269/10.70269/4277655638",
+          "url": "https://doi.org/10.70269/10.70269/4277655638"
+        },
+        "tur": "Uluslararası Kitap Bölümü"
+      },
+      {
+        "yazarlar": "Melih Yiğit Kotman, Beyza Dağ, Mehmet Milli, İsmail Hakkı Parlak, Ferhat Demiray",
+        "baslik": "Tabular Verilerde Sinyal İşleme Filtrelerinin Uyku Bozukluğu Sınıflandırması Üzerindeki Etkisinin Değerlendirilmesi",
+        "yer": "6th International Engineering Research Symposium (INERS'26), 7–9 Mayıs 2026, Düzce/Türkiye",
+        "kimlik": {
+          "etiket": "ISBN",
+          "deger": "978-625-6330-27-6"
+        },
+        "tur": "Uluslararası Bildiri / Sözlü Sunum"
+      }
+    ],
+    "yetkinlik": [
+      {
+        "ad": "Veri Bilimi & ML/DL",
+        "deger": "Pandas, NumPy, Scikit-Learn, PyTorch, TensorFlow, LightGBM, 1D-CNN, LSTM, XAI (SHAP), SciPy, PyWavelets"
+      },
+      {
+        "ad": "Diller",
+        "deger": "Python, SQL, C/C++, Java"
+      },
+      {
+        "ad": "Araçlar & Ortamlar",
+        "deger": "Git/GitHub, Linux Sistem Yönetimi, Virtualization (UTM/Ubuntu/Kali)"
+      }
+    ],
+    "diger": [
+      {
+        "ad": "Diller",
+        "deger": "Türkçe (Ana Dil), İngilizce (B1)"
+      },
+      {
+        "ad": "Sertifikalar",
+        "deger": "Python Programlama 101-401 (Turkcell Geleceği Yazanlar), Veri Analizi Okulu Katılım Belgesi ve Başarı Belgesi (Nüfus ve Sosyal Araştırmalar Enstitüsü - Marmara Üniversitesi)."
+      }
+    ]
+  },
+  "en": {
+    "unvan": "Data Scientist & Machine Learning Engineering Student",
+    "ozet": "Senior Computer Engineering student specializing in Data Science and Machine Learning. Experienced in developing end-to-end data pipelines and designing MLOps workflows using various machine learning and deep learning algorithms.",
+    "bolumler": {
+      "ozet": "Summary",
+      "egitim": "Education",
+      "deneyim": "Experience",
+      "proje": "Projects",
+      "yayin": "Publications",
+      "yetkinlik": "Technical Skills",
+      "diger": "Certificates and Languages"
+    },
+    "egitim": [
+      {
+        "kurum": "Bolu Abant Izzet Baysal University, Faculty of Engineering",
+        "donem": "Sep 2022 – Present",
+        "aciklama": "B.S. in Computer Engineering, GPA: 3.75 / 4.00"
+      }
+    ],
+    "deneyim": [
+      {
+        "baslik": "Instructor",
+        "kurum": "DENEYAP Türkiye",
+        "donem": "May 2026 – Sep 2026",
+        "maddeler": [
+          "Accelerating learning by transforming technical topics into age-appropriate, scenario-based team activities.",
+          "Organizing classroom activities that foster students' problem-solving, analytical thinking, and crisis-management skills."
+        ]
+      },
+      {
+        "baslik": "Undergraduate Researcher (Internship II)",
+        "kurum": "Bolu Abant Izzet Baysal University",
+        "donem": "Aug 2026",
+        "maddeler": [
+          "A structured self-study curriculum (DS-Mastery-Journey) covering the fundamentals of probability, statistical inference, linear algebra, and calculus was developed using Python, R, and SQL; notebook-based lab exercises were prepared."
+        ]
+      },
+      {
+        "baslik": "Undergraduate Researcher (Internship I)",
+        "kurum": "Bolu Abant Izzet Baysal University",
+        "donem": "Jan 2026 – Feb 2026",
+        "maddeler": [
+          "Developed a data preprocessing pipeline featuring 12 signal processing filters for tabular health data using Python, Pandas, SciPy, and PyWavelets."
+        ]
+      },
+      {
+        "baslik": "Board Member & Event Coordinator",
+        "kurum": "BAIBUSEC (Cybersecurity Club)",
+        "donem": "Nov 2025 – Mar 2026",
+        "maddeler": [
+          "Managed event calendars, operational workflows, workshop logistics, and corporate sponsorship communications."
+        ]
+      },
+      {
+        "baslik": "Board Member & Sponsorship Coordinator",
+        "kurum": "GDG on Campus AIBU",
+        "donem": "Dec 2024 – Aug 2025",
+        "maddeler": [
+          "Led sponsorship acquisition processes and managed external stakeholder collaborations for community tech events."
+        ]
+      }
+    ],
+    "proje": [
+      {
+        "ad": "Solar-XAI-Forecasting (Senior Capstone Project)",
+        "teknolojiler": "Python, PatchTST, Autoformer, PyTorch, XAI",
+        "maddeler": [
+          "Designed and optimized modern Transformer-based deep learning architectures over traditional models for solar irradiance forecasting.",
+          "Integrated Explainable AI (XAI) methods to make meteorological feature contributions to model predictions fully transparent."
+        ]
+      },
+      {
+        "ad": "homeV Energy Forecast Platform",
+        "teknolojiler": "Python, FastAPI, Next.js, LightGBM, TimescaleDB",
+        "maddeler": [
+          "Engineered an end-to-end data pipeline simulating smart meter data for real-time energy consumption forecasting and anomaly detection.",
+          "Performed time-series forecasting via LightGBM and reflected live feature importance to an interactive SaaS dashboard using XAI techniques."
+        ]
+      },
+      {
+        "ad": "Signal Processing and Sleep Disorder Analysis on Tabular Data",
+        "teknolojiler": "Python, Pandas, Scikit-Learn",
+        "maddeler": [
+          "Applied 12 distinct filters (including Wavelet and Hampel) to stabilize decision boundaries on imbalanced datasets."
+        ]
+      },
+      {
+        "ad": "Aircraft IFF Classifier",
+        "teknolojiler": "Python, TensorFlow/Keras (EfficientNetB3), OpenCV, Scikit-Learn",
+        "maddeler": [
+          "Trained a 7-class aircraft classification model using EfficientNetB3; mitigated data imbalance using class weighting strategies."
+        ]
+      },
+      {
+        "ad": "Hybrid Phishing URL Detection System",
+        "teknolojiler": "Python, Pandas, TensorFlow, SQLite",
+        "maddeler": [
+          "Developed a high-performance cyber threat detection engine utilizing a hybrid 1D-CNN and whitelist architecture, achieving 97.26% accuracy."
+        ]
+      }
+    ],
+    "yayin": [
+      {
+        "yazarlar": "Melih Yiğit Kotman, Mehmet Milli",
+        "baslik": "Transformer-Based and Regime-Aware Adaptive Signal Filtering in Solar Energy Generation Forecasting: A Globally Generalizable and Explainable Pipeline Design",
+        "yer": "Machine Learning Applications Across Disciplines: Case Studies on Forecasting, Classification, and Explainability, Bidge Publications, July 2026, pp. 1–53",
+        "kimlik": {
+          "etiket": "DOI",
+          "deger": "10.70269/10.70269/4277655638",
+          "url": "https://doi.org/10.70269/10.70269/4277655638"
+        },
+        "tur": "International Book Chapter"
+      },
+      {
+        "yazarlar": "Melih Yiğit Kotman, Beyza Dağ, Mehmet Milli, Ismail Hakki Parlak, Ferhat Demiray",
+        "baslik": "Evaluation of the Effect of Signal Processing Filters on Sleep Disorder Classification in Tabular Data",
+        "yer": "6th International Engineering Research Symposium (INERS'26), 7–9 May 2026, Düzce/Turkey",
+        "kimlik": {
+          "etiket": "ISBN",
+          "deger": "978-625-6330-27-6"
+        },
+        "tur": "International Conference Paper / Oral Presentation"
+      }
+    ],
+    "yetkinlik": [
+      {
+        "ad": "Data Science & ML/DL",
+        "deger": "Pandas, NumPy, Scikit-Learn, PyTorch, TensorFlow, LightGBM, 1D-CNN, LSTM, XAI (SHAP), SciPy, PyWavelets"
+      },
+      {
+        "ad": "Languages",
+        "deger": "Python, SQL, C/C++, Java"
+      },
+      {
+        "ad": "Tools & Environments",
+        "deger": "Git/GitHub, Linux System Administration, Virtualization (UTM/Ubuntu/Kali)"
+      }
+    ],
+    "diger": [
+      {
+        "ad": "Languages",
+        "deger": "Turkish (Native), English (B1)"
+      },
+      {
+        "ad": "Certificates",
+        "deger": "Python Programming 101-401 (Turkcell Gelecegi Yazanlar), Data Analysis School Certificate of Participation and Achievement (Institute of Population and Social Research - Marmara University)."
+      }
+    ]
+  }
+}

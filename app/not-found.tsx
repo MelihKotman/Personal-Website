@@ -7,8 +7,8 @@ import { SAYFA_ADLARI, YOLLAR, dilYolu, type SayfaAnahtari } from '@/lib/dil';
 
 const ANAHTARLAR: SayfaAnahtari[] = ['ana', 'projeler', 'yayinlar', 'hakkimda'];
 const KLASOR: Record<'tr' | 'en', Record<SayfaAnahtari, string>> = {
-  tr: { ana: '~', projeler: 'projeler', yayinlar: 'yayinlar', hakkimda: 'hakkimda' },
-  en: { ana: '~', projeler: 'projects', yayinlar: 'publications', hakkimda: 'about' },
+  tr: { ana: '~', projeler: 'projeler', yayinlar: 'yayinlar', hakkimda: 'hakkimda', cv: 'cv' },
+  en: { ana: '~', projeler: 'projects', yayinlar: 'publications', hakkimda: 'about', cv: 'cv' },
 };
 
 export default function BulunamadiSayfasi() {

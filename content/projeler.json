@@ -21,8 +21,6 @@
     ],
     "github": "https://github.com/MelihKotman/LLM-RAG-Journey",
     "demo": "",
-    "gorsel": "",
-    "gorselTipi": "rag",
     "anaSayfada": false,
     "en": {
       "kategori": "Learning",
@@ -52,8 +50,6 @@
     ],
     "github": "https://github.com/MelihKotman/DS-Mastery-Journey",
     "demo": "",
-    "gorsel": "",
-    "gorselTipi": "enerji",
     "anaSayfada": false,
     "en": {
       "kategori": "Learning",
@@ -79,8 +75,6 @@
     ],
     "github": "https://github.com/MelihKotman/energy-forecast-platform",
     "demo": "",
-    "gorsel": "/uploads/dashboard-mwgjyycz.jpg",
-    "gorselTipi": "enerji",
     "anaSayfada": true,
     "en": {
       "kategori": "Energy",
@@ -109,14 +103,36 @@
     ],
     "github": "https://github.com/MelihKotman/Solar-Forecasting-XAI",
     "demo": "",
-    "gorsel": "/uploads/pipeline-drawio-mwgka1gc.png",
-    "gorselTipi": "gunes",
     "anaSayfada": true,
     "en": {
       "baslik": "Solar Forecasting XAI",
       "kategori": "Energy",
       "ozet": "This project is an end-to-end AI pipeline that combines weather-regime adaptive signal filtering, astronomical features, and Transformer models to deliver explainable (SHAP) and highly generalizable (OOD) Global Horizontal Irradiance (GHI) forecasts.",
       "aciklama": "Accurate solar irradiance forecasting is essential for reliable renewable energy integration and smart grid management. This project addresses the non-stationary nature and atmospheric noise of Global Horizontal Irradiance (GHI) data through an intelligent, multi-stage forecasting architecture."
+    },
+    "vaka": {
+      "taslak": true,
+      "problem": "[DOLDUR: Hangi sorunu çözüyorsun? Örn. güneş ışınımı (GHI) tahmin modelleri farklı hava rejimlerinde ve farklı bölgelerde neden başarısız oluyor? 2-3 cümle]",
+      "veri": "[DOLDUR: Veri kaynağı, konum(lar), zaman aralığı, örnek sayısı, eğitim/doğrulama/test bölünmesi]",
+      "yontem": "Günlük hava rejimine göre uyarlanabilir sinyal filtreleme, astronomik öznitelikler ve Transformer modellerini birleştiren uçtan uca bir hat. Tahminler SHAP ile açıklanır ve dağılım dışı (OOD) genelleme açısından değerlendirilir.\n\n[DOLDUR: Mimariyi birkaç cümleyle aç: rejimler nasıl belirleniyor, hangi öznitelikler kullanılıyor, model boyutu ve eğitim ayarları]",
+      "sonuclar": [
+        {
+          "etiket": "[DOLDUR: metrik adı, örn. RMSE]",
+          "deger": "[DOLDUR]",
+          "not": "[DOLDUR: neye göre, örn. en iyi taban modele karşı]"
+        }
+      ],
+      "farkli": "[DOLDUR: Bu çalışmada standart yaklaşımdan farklı olan nedir? Neden bu fark önemli?]",
+      "sinirlar": "[DOLDUR: Dürüstçe: model nerede zorlanıyor, hangi varsayımlar var, sonraki adım ne?]",
+      "yayinId": "kitap-bolumu",
+      "video": "",
+      "en": {},
+      "tekrar": {
+        "ortam": "[DOLDUR: Python sürümü, ana kütüphane sürümleri (PyTorch, SHAP…), CPU/GPU]",
+        "veriKaynagi": "[DOLDUR: GHI verisi nereden, hangi yıllar, lisans/erişim]",
+        "komutlar": "[DOLDUR: README'deki kurulum ve çalıştırma komutları, satır satır]",
+        "sure": "[DOLDUR: yaklaşık süre ve donanım]"
+      }
     }
   },
   {
@@ -135,8 +151,6 @@
     ],
     "github": "https://github.com/MelihKotman/aircraft-iff-classifier",
     "demo": "",
-    "gorsel": "/uploads/foto-mwgk5cs1.png",
-    "gorselTipi": "radar",
     "anaSayfada": true,
     "en": {
       "baslik": "Aircraft IFF Classifier",
@@ -160,8 +174,6 @@
     ],
     "github": "https://github.com/MelihKotman/Phishing-URL-Detection",
     "demo": "",
-    "gorsel": "",
-    "gorselTipi": "radar",
     "anaSayfada": false,
     "en": {
       "baslik": "Phishing URL Detection",
@@ -191,9 +203,7 @@
     ],
     "github": "https://github.com/MelihKotman/sleep-disorder-signal-processing",
     "demo": "",
-    "gorsel": "/uploads/foto2-mwgkgp0c.png",
-    "gorselTipi": "cip",
-    "anaSayfada": true,
+    "anaSayfada": false,
     "en": {
       "baslik": "Sleep Disorder Classification using Signal Processing Filters on Tabular Data",
       "kategori": "Health",

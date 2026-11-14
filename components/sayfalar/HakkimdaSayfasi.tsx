@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Iletisim from '@/components/Iletisim';
 import RenkDongusu from '@/components/RenkDongusu';
 import Ust from '@/components/Ust';
-import { METIN, SAYFA_ADLARI, yerellestir, type Dil } from '@/lib/dil';
+import Link from 'next/link';
+import { METIN, SAYFA_ADLARI, YOLLAR, yerellestir, type Dil } from '@/lib/dil';
 import { siteOku } from '@/lib/icerik';
 import { OLAY_TURLERI } from '@/lib/tipler';
 import { aralikParcalari, olaylariSirala, sureYaz } from '@/lib/zaman';
@@ -11,7 +12,7 @@ export default function HakkimdaSayfasi({ dil }: { dil: Dil }) {
   const t = METIN[dil];
   const site = yerellestir(siteOku(), dil);
   const [ilk, ...digerleri] = site.hakkimda;
-  const olaylar = olaylariSirala((site.zamanCizelgesi ?? []).map((o) => yerellestir(o, dil)).filter((o) => o.baslik.trim()));
+  const olaylar = olaylariSirala((site.zamanCizelgesi ?? []).map((o) => yerellestir(o, dil)).filter((o) => o.baslik.trim() && o.tur !== 'yayin'));
   const turAdi = (tur: string) => OLAY_TURLERI.find((x) => x.deger === tur)?.[dil] ?? tur;
 
   return (
@@ -33,11 +34,12 @@ export default function HakkimdaSayfasi({ dil }: { dil: Dil }) {
           {digerleri.map((p, i) => (
             <p key={i} className="soluk belir" style={{ animationDelay: `${0.75 + i * 0.1}s` }}>{p}</p>
           ))}
-          {site.ozgecmis && (
-            <a className="dugme dugme-ana belir" href={site.ozgecmis} target="_blank" rel="noopener noreferrer" style={{ animationDelay: '.9s', alignSelf: 'flex-start' }}>
-              {t.ozgecmisIndir}
-            </a>
-          )}
+          <div className="satir-dugmeler belir" style={{ animationDelay: '.9s' }}>
+            {site.ozgecmis && (
+              <a className="dugme dugme-kucuk dugme-ana" href={site.ozgecmis} target="_blank" rel="noopener noreferrer">{t.ozgecmisIndir}</a>
+            )}
+            <Link className="dugme dugme-kucuk" href={YOLLAR[dil].cv}>{t.cvSayfasi} →</Link>
+          </div>
         </div>
       </section>
 
@@ -113,17 +115,15 @@ export default function HakkimdaSayfasi({ dil }: { dil: Dil }) {
       )}
 
       {site.araclar.length > 0 && (
-        <section className="koyu-bolum" data-tema="koyu">
-          <div className="kap koyu-bolum-ic">
-            <h2 className="orta-baslik">{t.araclar}</h2>
-            <div className="arac-izgara">
-              {site.araclar.map((a) => (
-                <div key={a.baslik} className="arac" data-belir="">
-                  <h3 className="kucuk-baslik vurgu-yazi">{a.baslik}</h3>
-                  <p>{a.icerik}</p>
-                </div>
-              ))}
-            </div>
+        <section className="kap arac-bolum">
+          <h2 className="kucuk-baslik">{t.araclar}</h2>
+          <div className="arac-izgara">
+            {site.araclar.map((a) => (
+              <div key={a.baslik} className="arac" data-belir="">
+                <h3 className="kucuk-baslik vurgu-yazi">{a.baslik}</h3>
+                <p>{a.icerik}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}

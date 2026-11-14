@@ -82,6 +82,12 @@
       "url": "https://www.linkedin.com/in/melih-kotman/",
       "ikon": "is",
       "ozelIkon": "/uploads/linkedin-svgrepo-com-mwgkxd4w.svg"
+    },
+    {
+      "ad": "Hugging Face",
+      "url": "https://huggingface.co/MelihKotman",
+      "ikon": "baglanti",
+      "ozelIkon": "/uploads/hf-logo-mwgwgvqs.svg"
     }
   ],
   "akademikProfiller": [
@@ -194,6 +200,36 @@
       "konum": "Bolu",
       "baslangic": "2026-08",
       "bitis": "2026-08"
+    },
+    {
+      "tur": "topluluk",
+      "baslik": "Yönetim Kurulu Üyesi & Etkinlik Sorumlusu",
+      "kurum": "BAİBÜ Siber Güvenlik Topluluğu",
+      "baslangic": "2025-11",
+      "bitis": "2026-03",
+      "aciklama": "Etkinlik takviminin oluşturulması, tüm operasyonel süreçlerin yönetimi ve sponsorluk iletişimlerinin yürütülmesi.",
+      "konum": "Bolu",
+      "en": {
+        "baslik": "Board Member & Event Coordinator",
+        "kurum": "BAIBUSEC (Cybersecurity Club)",
+        "konum": "Bolu",
+        "aciklama": "Managed event calendars, operational workflows, workshop logistics, and corporate sponsorship communications."
+      }
+    },
+    {
+      "tur": "topluluk",
+      "baslik": "Yönetim Kurulu Üyesi & Sponsorluk Sorumlusu",
+      "kurum": "GDG on Campus AIBU",
+      "baslangic": "2024-12",
+      "bitis": "2025-08",
+      "aciklama": "Topluluk etkinliklerinin sponsorluk süreçleri ve işbirliklerinin yürütülmesi.",
+      "konum": "Bolu",
+      "en": {
+        "baslik": "Board Member & Sponsorship Coordinator",
+        "kurum": "GDG on Campus AIBU",
+        "konum": "Bolu",
+        "aciklama": "Led sponsorship acquisition processes and managed external stakeholder collaborations for community tech events."
+      }
     }
   ],
   "en": {

@@ -126,20 +126,6 @@
 .ap-dosya img { width: 96px; height: 62px; object-fit: cover; border: 1px solid #D4D4D4; }
 .ap-dosya a { font-size: 13px; word-break: break-all; }
 
-.ap-cizimler { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
-.ap-cizimler button {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 4px;
-  background: #FFFFFF;
-  border: 2px solid #D4D4D4;
-  font: inherit;
-  font-size: 12px;
-  text-align: left;
-  cursor: pointer;
-}
-.ap-cizimler button.secili { border-color: #0B0B0C; }
 
 .ap-form-dugmeler { display: flex; gap: 10px; padding-top: 4px; }
 .ap-yapiskan { position: sticky; bottom: 0; background: #FFFFFF; padding: 16px 0; border-top: 1px solid #D4D4D4; }
@@ -181,8 +167,6 @@
 .ap-yazar-oneriler button:hover { border-style: solid; border-color: #0B0B0C; }
 
 /* Zaman çizelgesi düzenleyici */
-.ap-olay { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px; border: 1px solid #D4D4D4; background: #FFFFFF; }
-.ap-olay-alanlar { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .ap-ceviri summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 4px 0; }
 .ap-ceviri[open] { display: flex; flex-direction: column; gap: 10px; }
 
@@ -205,11 +189,38 @@
 .ap-parola .ap-hata { flex: 1 1 100%; }
 
 /* Yolculuk düzenleyici */
-.ap-olay { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #D4D4D4; background: #FFFFFF; }
-.ap-olay-ust { display: flex; align-items: center; gap: 12px; }
-.ap .ap-olay-ust select { width: auto; flex: 0 0 160px; }
-.ap-olay-onizleme { flex: 1; font-family: var(--mono-font); font-size: 13px; color: #5C5C5C; }
 .ap-tarih { display: flex; gap: 8px; }
 .ap .ap-tarih select { flex: 1 1 60%; }
 .ap .ap-tarih input { flex: 1 1 40%; }
 .ap-tarih :disabled { opacity: .45; }
+
+/* Sade düzen: ikincil alanlar açılır "Ayrıntılar" içinde */
+.ap-detay { border-top: 1px dashed #D4D4D4; padding-top: 8px; display: flex; flex-direction: column; gap: 10px; }
+.ap-detay summary { cursor: pointer; font-size: 13px; color: #5C5C5C; width: fit-content; }
+.ap-detay summary:hover { color: #0B0B0C; }
+.ap-profil-satir { display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #ECECEC; }
+.ap-profil-satir:last-of-type { border-bottom: 0; }
+.ap-form > .ap-ipucu, .ap-profil > .ap-ipucu { margin: 0 0 4px; }
+
+/* Yolculuk ve araştırma kartları: tek satırlık özet, tıklayınca açılır */
+.ap-ol-liste { display: flex; flex-direction: column; gap: 6px; max-width: 680px; }
+.ap-ol { border: 1px solid #D9D9D9; border-radius: 10px; background: #FFFFFF; overflow: hidden; }
+.ap-ol[open] { border-color: #0B0B0C; }
+.ap-ol-ozet { display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 14px; cursor: pointer; list-style: none; min-width: 0; }
+.ap-ol-ozet::-webkit-details-marker { display: none; }
+.ap-ol-ozet::after { content: ''; flex: none; width: 8px; height: 8px; border-right: 2px solid #5C5C5C; border-bottom: 2px solid #5C5C5C; transform: rotate(45deg); margin: -3px 2px 0 4px; transition: transform .15s ease; }
+.ap-ol[open] > .ap-ol-ozet::after { transform: rotate(-135deg); margin-top: 3px; }
+.ap-ol-ozet:hover { background: #F7F7F7; }
+.ap-rozet { flex: none; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #F0F0F0; color: #333; }
+.ap-ol-baslik { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap-ol-kurum { font-weight: 400; color: #5C5C5C; }
+.ap-ol-tarih { flex: none; font-family: var(--mono-font); font-size: 12px; color: #5C5C5C; }
+.ap-ol-uyari { flex: none; color: #B3261E; }
+.ap-ol-govde { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-top: 1px solid #ECECEC; }
+.ap-ol-satir { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; }
+.ap-ol-tur { grid-template-columns: 150px minmax(0, 1fr); }
+.ap-ol-tarihler { grid-template-columns: 1fr 1fr auto; align-items: end; }
+.ap-ol-devam { padding-bottom: 8px; }
+.ap-ol-alt { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding-top: 4px; border-top: 1px solid #ECECEC; }
+.ap-ol-alt .ap-dugme-tehlike { margin-left: auto; }
+@media (max-width: 640px) { .ap-ol-tarihler { grid-template-columns: 1fr; } .ap-ol-tur { grid-template-columns: 1fr; } .ap-ol-tarih { display: none; } }

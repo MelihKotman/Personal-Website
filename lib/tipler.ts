@@ -1,24 +1,3 @@
-export type GorselTipi =
-  | 'enerji'
-  | 'radar'
-  | 'gunes'
-  | 'cip'
-  | 'dagilim'
-  | 'rag'
-  | 'makale'
-  | 'kitap';
-
-export const GORSEL_TIPLERI: { deger: GorselTipi; ad: string }[] = [
-  { deger: 'enerji', ad: 'Çubuk grafik ve eğri' },
-  { deger: 'radar', ad: 'Radar' },
-  { deger: 'gunes', ad: 'Güneş' },
-  { deger: 'cip', ad: 'Çip' },
-  { deger: 'dagilim', ad: 'Dağılım ve doğru' },
-  { deger: 'rag', ad: 'Belgeler ve model' },
-  { deger: 'makale', ad: 'Makale sayfası' },
-  { deger: 'kitap', ad: 'Açık kitap' },
-];
-
 export type IkonTipi = 'eposta' | 'kod' | 'veri' | 'is' | 'akademik' | 'baglanti';
 
 export const IKON_TIPLERI: { deger: IkonTipi; ad: string }[] = [
@@ -48,10 +27,52 @@ export interface Proje {
   teknolojiler: string[];
   github: string;
   demo: string;
-  gorsel: string;
-  gorselTipi: GorselTipi;
   anaSayfada: boolean;
   en?: { baslik?: string; kategori?: string; ozet?: string; aciklama?: string };
+  /** İsteğe bağlı vaka çalışması sayfası (/projeler/<id>); hazır olana dek yalnızca yerelde görünür */
+  vaka?: VakaCalismasi;
+}
+
+export interface VakaSonuc {
+  /** Metrik adı, örn. "RMSE (W/m²)" */
+  etiket: string;
+  /** Büyük görünen değer, örn. "%12 daha düşük" */
+  deger: string;
+  /** Neye göre, hangi koşulda */
+  not?: string;
+}
+
+/** Tekrar üretilebilirlik bloğu: bir okuyucu sonucu kendi makinesinde yeniden elde edebilmeli */
+export interface VakaTekrar {
+  /** Python sürümü, GPU/CPU, ana kütüphane sürümleri */
+  ortam: string;
+  /** Veri nereden indirilir, lisans ve sürüm */
+  veriKaynagi: string;
+  /** Satır satır çalıştırılacak komutlar */
+  komutlar: string;
+  /** Tahmini çalışma süresi ve donanım, örn. "~25 dk, M2 CPU" */
+  sure?: string;
+}
+
+/** Bir projenin "problem → veri → yöntem → sonuç" anlatısı. Alanlar boşsa o bölüm görünmez. */
+export interface VakaCalismasi {
+  /** true iken sayfa yalnızca yerelde (npm run dev) görünür */
+  taslak: boolean;
+  problem: string;
+  veri: string;
+  yontem: string;
+  sonuclar: VakaSonuc[];
+  /** Standart yaklaşımdan farkı */
+  farkli: string;
+  /** Dürüstçe: sınırlar ve açık sorular */
+  sinirlar: string;
+  /** Sonucu başkasının tekrar üretebilmesi için gerekenler */
+  tekrar?: VakaTekrar;
+  /** yayinlar.json içindeki ilgili yayının kimliği */
+  yayinId?: string;
+  /** /public altındaki kısa ekran kaydı, örn. /videolar/homevolt.mp4 */
+  video?: string;
+  en?: { problem?: string; veri?: string; yontem?: string; farkli?: string; sinirlar?: string; tekrar?: { ortam?: string; veriKaynagi?: string; sure?: string } };
 }
 
 export type KimlikTuru = 'doi' | 'isbn' | 'issn' | 'arxiv' | 'handle' | 'pmid' | 'url' | 'diger';
@@ -79,8 +100,6 @@ export interface Yayin {
   /** Yayın sayfasında görünen kısa tanıtım */
   ozet?: string;
   en?: { baslik?: string; yer?: string; yayinevi?: string; ozet?: string };
-  gorsel: string;
-  gorselTipi: GorselTipi;
   anaSayfada: boolean;
 }
 
@@ -106,10 +125,11 @@ export interface AracGrubu {
   icerik: string;
 }
 
-export type OlayTuru = 'egitim' | 'deneyim' | 'proje' | 'yayin' | 'yarisma' | 'odul';
+export type OlayTuru = 'egitim' | 'deneyim' | 'topluluk' | 'proje' | 'yayin' | 'yarisma' | 'odul';
 export const OLAY_TURLERI: { deger: OlayTuru; tr: string; en: string }[] = [
   { deger: 'egitim', tr: 'Eğitim', en: 'Education' },
   { deger: 'deneyim', tr: 'Deneyim', en: 'Experience' },
+  { deger: 'topluluk', tr: 'Topluluk', en: 'Community' },
   { deger: 'proje', tr: 'Proje', en: 'Project' },
   { deger: 'yayin', tr: 'Yayın', en: 'Publication' },
   { deger: 'yarisma', tr: 'Yarışma', en: 'Competition' },
@@ -179,6 +199,7 @@ export interface Icerik {
   site: Site;
   projeler: Proje[];
   yayinlar: Yayin[];
+  cv: CvVerisi;
 }
 
 export function doiBaglantisi(doi: string): string {
@@ -188,4 +209,23 @@ export function doiBaglantisi(doi: string): string {
 
 export function doiMetni(doi: string): string {
   return doi.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '');
+}
+
+/** content/cv.json: LaTeX CV'nin web karşılığı. Metinler CV'dekiyle birebir aynı tutulur. */
+export interface CvAnahtarDeger { ad: string; deger: string }
+export interface CvDili {
+  unvan: string;
+  ozet: string;
+  bolumler: { ozet: string; egitim: string; deneyim: string; proje: string; yayin: string; yetkinlik: string; diger: string };
+  egitim: { kurum: string; donem: string; aciklama: string }[];
+  deneyim: { baslik: string; kurum: string; donem: string; maddeler: string[] }[];
+  proje: { ad: string; teknolojiler: string; maddeler: string[] }[];
+  yayin: { yazarlar: string; baslik: string; yer: string; kimlik: { etiket: string; deger: string; url?: string }; tur: string }[];
+  yetkinlik: CvAnahtarDeger[];
+  diger: CvAnahtarDeger[];
+}
+export interface CvVerisi {
+  iletisim: { konum: string; eposta: string; github: string; linkedin: string };
+  tr: CvDili;
+  en: CvDili;
 }

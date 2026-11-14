@@ -22,7 +22,7 @@ export async function PUT(istek: Request) {
   if (!govde.koleksiyon || !KOLEKSIYONLAR.includes(govde.koleksiyon as Koleksiyon)) {
     return NextResponse.json({ hata: 'Geçersiz koleksiyon' }, { status: 400 });
   }
-  const dizi = govde.koleksiyon !== 'site';
+  const dizi = govde.koleksiyon !== 'site' && govde.koleksiyon !== 'cv';
   if (dizi ? !Array.isArray(govde.veri) : typeof govde.veri !== 'object' || govde.veri === null) {
     return NextResponse.json({ hata: 'Geçersiz veri' }, { status: 400 });
   }

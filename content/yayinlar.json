@@ -9,8 +9,6 @@
     "yil": "2026",
     "doi": "",
     "pdf": "",
-    "gorsel": "",
-    "gorselTipi": "kitap",
     "anaSayfada": true,
     "kimlikler": [
       {
@@ -33,8 +31,6 @@
     "yil": "2026",
     "doi": "",
     "pdf": "",
-    "gorsel": "",
-    "gorselTipi": "makale",
     "anaSayfada": true,
     "ozet": "Uyku bozuklukları hem bireysel sağlık hem de toplumsal üretkenlik açısından önemli bir sorun oluşturmaktadır. Literatürde makine öğrenmesi tabanlı tanı sistemleri yaygın olarak incelenmiş olsa da çalışmaların büyük bölümü model mimarilerinin geliştirilmesi ve sınıf dengesizliğinin giderilmesine odaklanmıştır. Buna karşılık, zamansal bağımlılık içermeyen tabular sağlık verilerinde sinyal işleme tabanlı filtreleme yaklaşımlarının model davranışı üzerindeki etkisi sınırlı düzeyde araştırılmıştır. Bu çalışmada, Sleep Health and Lifestyle veri seti üzerinde toplam 12 farklı filtreleme yöntemi (Low-pass, Wavelet, Moving Average, EMA, Savitzky–Golay, LOESS, Spline, Kalman, Median, Hampel, Gaussian ve ham veri senaryosu) farklı makine öğrenmesi ve derin öğrenme modelleri ile sistematik olarak değerlendirilmiştir. Performans analizi, sınıf dengesizliğini daha dengeli yansıtmak amacıyla makro ortalamalı F1-skoru ve makro ROC-AUC metrikleri üzerinden gerçekleştirilmiştir. Elde edilen bulgular, filtreleme etkisinin veri yapısı ve model türüne bağlı olarak değiştiğini göstermektedir. Özellikle Wavelet tabanlı yaklaşım birçok modelde performansı koruyarak daha dengeli karar sınırları sunmuş, Hampel filtresi ise aykırı değerlere karşı kararlı sonuçlar üretmiştir. Buna karşılık, agresif yumuşatma tekniklerinin ayırt edici varyansı azaltabildiği gözlemlenmiştir. Bu çalışma, tabular sağlık verilerinde uygun filtre seçiminin model davranışını stabilize edebileceğini ve filtre–model uyumunun performans değerlendirmelerinde kritik bir değişken olduğunu deneysel olarak ortaya koymaktadır.",
     "en": {
