@@ -962,10 +962,13 @@ function ProfilFormu({ site, onKaydet }: { site: Site; onKaydet: (s: Site) => vo
             <input aria-label="Ad" value={p.ad} onChange={(e) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, ad: e.target.value } : x)))} placeholder="Google Scholar" />
             <input aria-label="Bağlantı" className="ap-genis" value={p.url} onChange={(e) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} placeholder="https://…" />
             <input aria-label="Açıklama" value={p.aciklama} onChange={(e) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, aciklama: e.target.value } : x)))} placeholder="Örn. ORCID numarası" />
+            <div style={{ flex: '1 1 100%' }}>
+              <DosyaAlani etiket="Platform logosu (isteğe bağlı)" deger={p.ozelIkon ?? ''} onChange={(v) => d('akademikProfiller', s.akademikProfiller.map((x, j) => (j === i ? { ...x, ozelIkon: v } : x)))} kabul="image/svg+xml,image/png" />
+            </div>
             <button type="button" className="ap-dugme ap-dugme-tehlike" onClick={() => d('akademikProfiller', s.akademikProfiller.filter((_, j) => j !== i))}>Sil</button>
           </div>
         ))}
-        <button type="button" className="ap-dugme" onClick={() => d('akademikProfiller', [...s.akademikProfiller, { ad: '', url: '', aciklama: '' }])}>+ Profil ekle</button>
+        <button type="button" className="ap-dugme" onClick={() => d('akademikProfiller', [...s.akademikProfiller, { ad: '', url: '', aciklama: '', ozelIkon: '' }])}>+ Profil ekle</button>
       </fieldset>
 
       <div className="ap-form-dugmeler ap-yapiskan">

@@ -87,8 +87,21 @@
   "akademikProfiller": [
     {
       "ad": "ORCID",
-      "url": "https://orcid.org/",
-      "aciklama": "0009-0000-4555-6369"
+      "url": "https://orcid.org/0009-0000-4555-6369",
+      "aciklama": "0009-0000-4555-6369",
+      "ozelIkon": "/uploads/orcid-id-mwgumc8s.svg"
+    },
+    {
+      "ad": "ResearchGate",
+      "url": "https://www.researchgate.net/profile/Melih-Kotman",
+      "aciklama": "Melih Kotman",
+      "ozelIkon": "/uploads/researchgate-streamline-simple-icons-mwgumfsn.svg"
+    },
+    {
+      "ad": "DergiPark",
+      "url": "https://dergipark.org.tr/en/pub/@melih-yigit-kotman",
+      "aciklama": "Melih Yiğit Kotman",
+      "ozelIkon": "/uploads/dergipark-logo-mwgumigk.png"
     }
   ],
   "zamanCizelgesi": [

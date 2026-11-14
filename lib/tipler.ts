@@ -97,6 +97,8 @@ export interface AkademikProfil {
   ad: string;
   url: string;
   aciklama: string;
+  /** Platformun resmî logosu (yüklenen SVG/PNG yolu); boşsa genel kep simgesi görünür */
+  ozelIkon?: string;
 }
 
 export interface AracGrubu {

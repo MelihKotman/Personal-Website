@@ -6,6 +6,9 @@ import { METIN, yayinTuru, type Dil } from '@/lib/dil';
 import { kimlikBaglantisi, kimlikEtiketi, kimlikleri } from '@/lib/kimlik';
 import type { Yayin } from '@/lib/tipler';
 
+/** Bu sayıdan az yayında arama ve tür süzgeci gösterilmez (iki kayıt için gereksiz yük). */
+const ARAMA_ESIGI = 6;
+
 function sade(s: string) {
   return s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFKD').replace(/[̀-ͯ]/g, '');
 }
@@ -50,43 +53,56 @@ export default function YayinListesi({ yayinlar, dil = 'tr' }: { yayinlar: Yayin
     }
   }
 
+  const bibDugmesi = (
+    <button
+      type="button"
+      className="bib-link"
+      onClick={() => indir('kotman-yayinlar.bib', gorunen.map(bibtex).join('\n\n') + '\n')}
+      disabled={gorunen.length === 0}
+    >
+      ↓ {t.bibIndir}
+    </button>
+  );
+
   return (
     <>
-      <div className="kap yayin-arac" data-belir="">
-        <label className="arama">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" />
-          </svg>
-          <input
-            type="search"
-            value={arama}
-            onChange={(e) => setArama(e.target.value)}
-            placeholder={t.aramaYeri}
-            aria-label={t.aramaEtiket}
-          />
-        </label>
-        <div className="filtre" role="group" aria-label={t.tureGoreSuz}>
-          {turler.map(([ad, sayi]) => (
-            <button
-              key={ad || '*'}
-              type="button"
-              className={`filtre-cip${tur === ad ? ' secili' : ''}`}
-              aria-pressed={tur === ad}
-              onClick={() => setTur(ad)}
-            >
-              {ad ? yayinTuru(ad, dil) : t.tumu} <span>{sayi}</span>
-            </button>
-          ))}
-          <button
-            type="button"
-            className="filtre-cip bib-indir"
-            onClick={() => indir('kotman-yayinlar.bib', gorunen.map(bibtex).join('\n\n') + '\n')}
-            disabled={gorunen.length === 0}
-          >
-            {t.bibIndir} <span>{gorunen.length}</span>
-          </button>
+      {yayinlar.length >= ARAMA_ESIGI ? (
+        <div className="kap yayin-arac" data-belir="">
+          <label className="arama">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" />
+            </svg>
+            <input
+              type="search"
+              value={arama}
+              onChange={(e) => setArama(e.target.value)}
+              placeholder={t.aramaYeri}
+              aria-label={t.aramaEtiket}
+            />
+          </label>
+          <div className="filtre" role="group" aria-label={t.tureGoreSuz}>
+            {turler.map(([ad, sayi]) => (
+              <button
+                key={ad || '*'}
+                type="button"
+                className={`filtre-cip${tur === ad ? ' secili' : ''}`}
+                aria-pressed={tur === ad}
+                onClick={() => setTur(ad)}
+              >
+                {ad ? yayinTuru(ad, dil) : t.tumu} <span>{sayi}</span>
+              </button>
+            ))}
+            {bibDugmesi}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="kap yayin-arac yayin-arac-sade" data-belir="">
+          <span className="soluk">
+            {yayinlar.length} {dil === 'en' ? (yayinlar.length === 1 ? 'publication' : 'publications') : 'yayın'}
+          </span>
+          {bibDugmesi}
+        </div>
+      )}
 
       <section className="kap yayin-liste" aria-live="polite">
         {gorunen.length === 0 && <p className="soluk bos-sonuc">{t.aramaBos}</p>}

@@ -1005,6 +1005,46 @@ html.menu-acik { overflow: hidden; }
 .arama:focus-within { border-bottom-color: var(--vurgu); box-shadow: 0 2px 0 var(--vurgu); }
 .arama input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-family: var(--baslik-font); font-size: clamp(20px, 2.4vw, 28px); padding: 6px 0; color: var(--siyah); }
 .bib-indir { margin-left: auto; }
+
+/* Yayınlar araç çubuğu: sade ve hafif (yalnızca bu sayfada; proje süzgecine dokunmaz) */
+.yayin-arac { padding-top: 40px; padding-bottom: 8px; gap: 0; }
+.yayin-arac-sade { flex-direction: row; align-items: center; justify-content: space-between; font-size: 14px; padding-bottom: 14px; }
+.yayin-arac .arama { border: 1px solid #D6D6D6; border-radius: 999px; padding: 2px 18px; gap: 10px; background: var(--beyaz); transition: border-color .2s ease, box-shadow .2s ease; }
+.yayin-arac .arama:focus-within { border-color: var(--vurgu); box-shadow: 0 0 0 3px rgba(91, 140, 255, .18); }
+.yayin-arac .arama svg { color: var(--soluk); flex: none; }
+.yayin-arac .arama input { font-family: var(--govde-font); font-size: 16px; padding: 10px 0; }
+.yayin-arac .filtre { padding-top: 14px; gap: 8px; align-items: center; }
+.yayin-arac .filtre-cip { font-size: 13px; font-weight: 500; padding: 6px 13px; border: 1px solid #D6D6D6; border-radius: 999px; color: var(--soluk); }
+.yayin-arac .filtre-cip:hover { border-color: var(--vurgu); color: var(--siyah); }
+.yayin-arac .filtre-cip.secili { background: rgba(91, 140, 255, .14); border-color: var(--vurgu); color: var(--siyah); }
+.bib-link { margin-left: auto; font: inherit; font-size: 13px; color: var(--soluk); background: none; border: 0; padding: 6px 2px; cursor: pointer; text-decoration: underline; text-decoration-color: #C4C4C4; text-underline-offset: 4px; transition: color .2s ease, text-decoration-color .2s ease; }
+.bib-link:hover:not(:disabled) { color: var(--siyah); text-decoration-color: var(--vurgu); }
+.bib-link:disabled { opacity: .4; cursor: not-allowed; }
+
+/* Yayın kartı düğmeleri: DOI/ISBN etiketi ve "Atıf" hafif hap biçiminde (site genelindeki .dugme'ye dokunmaz) */
+.yayin .satir-dugmeler { gap: 8px; padding-top: 10px; }
+.yayin .satir-dugmeler .dugme {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border: 1px solid #D6D6D6;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--soluk);
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+.yayin .satir-dugmeler .dugme.kimlik { font-size: 12.5px; color: var(--siyah); background: #F6F6F6; }
+.yayin .satir-dugmeler .dugme:hover { border-color: var(--vurgu); background: rgba(91, 140, 255, .12); color: var(--siyah); }
+.yayin .satir-dugmeler .dugme.kimlik-duz { border-style: solid; }
+.yayin .satir-dugmeler .dugme.kimlik-duz:hover { border-color: #D6D6D6; background: #F6F6F6; }
+.yayin .satir-dugmeler .dugme[aria-expanded="true"] { border-color: var(--vurgu); background: rgba(91, 140, 255, .12); color: var(--siyah); }
+
+/* Yayın ayraçları: kalın siyah yerine ince açık gri */
+.yayin { border-top: 1px solid #E4E4E4; }
+.yayin:last-child { border-bottom: 1px solid #E4E4E4; }
+
+/* Akademik profil logosu: koyu zeminde her logo okunsun diye beyaz kutu */
+.profil-logo { width: 44px; height: 44px; border-radius: 10px; background: var(--beyaz); display: grid; place-items: center; }
 .filtre-cip:disabled { opacity: .4; cursor: not-allowed; }
 .bos-sonuc { padding: 36px 0; border-top: 2px solid var(--cizgi); }
 .yayin { transition: background-color .25s ease; }
