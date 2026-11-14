@@ -111,27 +111,58 @@
       "aciklama": "Accurate solar irradiance forecasting is essential for reliable renewable energy integration and smart grid management. This project addresses the non-stationary nature and atmospheric noise of Global Horizontal Irradiance (GHI) data through an intelligent, multi-stage forecasting architecture."
     },
     "vaka": {
-      "taslak": true,
-      "problem": "[DOLDUR: Hangi sorunu çözüyorsun? Örn. güneş ışınımı (GHI) tahmin modelleri farklı hava rejimlerinde ve farklı bölgelerde neden başarısız oluyor? 2-3 cümle]",
-      "veri": "[DOLDUR: Veri kaynağı, konum(lar), zaman aralığı, örnek sayısı, eğitim/doğrulama/test bölünmesi]",
-      "yontem": "Günlük hava rejimine göre uyarlanabilir sinyal filtreleme, astronomik öznitelikler ve Transformer modellerini birleştiren uçtan uca bir hat. Tahminler SHAP ile açıklanır ve dağılım dışı (OOD) genelleme açısından değerlendirilir.\n\n[DOLDUR: Mimariyi birkaç cümleyle aç: rejimler nasıl belirleniyor, hangi öznitelikler kullanılıyor, model boyutu ve eğitim ayarları]",
+      "taslak": false,
+      "problem": "GHI tahmin modelleri çoğunlukla tek bir santralin ya da tek bir iklim bölgesinin verisiyle geliştirilip sınanıyor; farklı iklimlerde ne kadar dayanıklı oldukları ölçülmüyor. Berrak bir günle bulut geçişlerinin sürdüğü kaotik bir günü aynı filtre ve aynı katmanlarla öğretmek de gürültüye aşırı uyum riskini artırıyor.\n\nBu çalışma, günün hava rejimine göre filtre seçen, yalnızca ABD verisiyle eğitilip eğitimde görmediği 20 şehirde sınanan ve kararlarını SHAP ile açıklayan bir tahmin hattı kuruyor.",
+      "veri": "Eğitim ve içi-dağılım testi: NSRDB (NREL/NLR), 5 ABD şehri (Denver, Miami, Phoenix, Seattle, Boston), 1 Ocak 2020 – 31 Aralık 2024, 30 dakika çözünürlük, toplam 438.000 satır (şehir başına 87.600). Kronolojik bölme: 2020–2022 eğitim (262.800 satır), 2023 doğrulama (87.600), 2024 test (87.600).\n\nDağılım dışı (OOD) test: Open-Meteo Archive API'den 20 küresel şehir, 1 Ocak – 31 Mart 2024 (kod bu aralığı çekiyor; kitap bölümünde 2023 yazıyor). Saatlik veri enterpolasyonla 30 dakikaya getirildi, şehir başına 4.248 tahmin penceresi. Şehirler 6 zorlu senaryoya ayrıldı: sıcak/kurak, sürekli kapalı/yağışlı, tropikal/muson, ekstrem zenit/albedo, güney yarımküre ve mekânsal ezber kontrolü.",
+      "yontem": "Günlük hava rejimine göre uyarlanabilir sinyal filtreleme, astronomik öznitelikler ve Transformer modellerini birleştiren uçtan uca bir hat. Tahminler SHAP ile açıklanır ve dağılım dışı (OOD) genelleme açısından değerlendirilir.\n\nRejimler: günlük GHI profilleri ortalama ve standart sapmaya göre K-Means (k = 3) ile \"güneşli\", \"kaotik\" ve \"kapalı\" olarak ayrılıyor (5 şehir, 9.125 gün). Her rejime ayrı filtre uygulanıyor: güneşli günlerde tepe genliğini korumak için Savitzky-Golay (3. derece, pencere 9), kaotik günlerde bulut kaynaklı yüksek frekanslı gürültü için db4 ayrık dalgacık dönüşümü (2 seviye, yumuşak eşik), kapalı günlerde faz kaymasını önleyen merkezlenmiş 5 adımlı hareketli ortalama.\n\nÖznitelikler: toplam 11 kanal. Filtrelenmiş GHI ve meteorolojik değişkenlere ek olarak pvlib ile güneş başucu açısı ve berraklık indeksi, saat ve ay için sin/cos kodlaması (gece yarısı ve yılbaşında yapay sıçrama olmasın diye).\n\nModeller: 96 adım (48 saat) girdiden 24 adım (12 saat) tahmin. Custom PatchTST: yama uzunluğu 16, adım 8, d_model 64, 4 dikkat kafası, 2 encoder katmanı, 580.324 parametre. Custom Autoformer: Auto-Correlation yerine trend/mevsimsel ayrıştırma ve doğrusal projeksiyon, çekirdek 25, 4.668 parametre. İkisi de Adam, MSE, öğrenme oranı 0,001, batch 128 ile 15 epoch eğitildi (Apple Silicon, MPS); girdiler normalize edilmeden ham değerlerle verildi.",
       "sonuclar": [
         {
-          "etiket": "[DOLDUR: metrik adı, örn. RMSE]",
-          "deger": "[DOLDUR]",
-          "not": "[DOLDUR: neye göre, örn. en iyi taban modele karşı]"
+          "etiket": "nRMSE, 2024 test (tüm ufuklar)",
+          "deger": "%23,32 · %25,51",
+          "not": "PatchTST · Autoformer. RMSE 88,47 · 96,82 W/m²"
+        },
+        {
+          "etiket": "nRMSE, ufka göre",
+          "deger": "%9,53 → %27,32",
+          "not": "PatchTST, t+1 (30 dk) → t+24 (12 saat). Autoformer: %9,60 → %27,89"
+        },
+        {
+          "etiket": "Gündüz/gece sınıflandırma doğruluğu (GHI > 200 W/m²)",
+          "deger": "%94,93 · %94,33",
+          "not": "PatchTST · Autoformer. ROC-AUC %98,65 · %98,36"
+        },
+        {
+          "etiket": "OOD, en iyi şehir (Accuracy)",
+          "deger": "%98,10",
+          "not": "Autoformer, Calama (Atacama). Mumbai %97,45, Cape Town %97,03; PatchTST en iyi Muscat %97,23. Bunlar seçilmiş en iyiler, genel tablo aşağıda"
+        },
+        {
+          "etiket": "OOD, 20 şehir ortalaması (gündüz nRMSE)",
+          "deger": "%45,6 · %68,9",
+          "not": "Autoformer · PatchTST. R² ortalaması 0,57 · −0,01. Autoformer 17 şehirde daha düşük hatalı; R² negatif olan şehir: Autoformer 2 (Londra, Oslo), PatchTST 6"
         }
       ],
-      "farkli": "[DOLDUR: Bu çalışmada standart yaklaşımdan farklı olan nedir? Neden bu fark önemli?]",
-      "sinirlar": "[DOLDUR: Dürüstçe: model nerede zorlanıyor, hangi varsayımlar var, sonraki adım ne?]",
+      "farkli": "Çalışmaların çoğu tek bir iklimde sınanıyor. Burada model yalnızca ABD verisiyle eğitilip, eğitimde hiç görmediği güney yarımküre, çöl ve muson iklimlerini içeren 20 şehirde test edildi.\n\nFiltre tek bir ortak ayar değil, günün rejimine göre seçiliyor ve her seçimin gerekçesi (tepe genliği, bulut gürültüsü, sensör titremesi) rejim bazında gösterildi. SHAP sonuçları iki modelin aynı problemi farklı öznitelikle çözdüğünü gösteriyor: PatchTST berraklık indeksi ve yakın geçmiş ışınıma, Autoformer güneş başucu açısı ve saat döngülerine daha çok dayanıyor.",
+      "sinirlar": "Bu çalışma bir yöntem çalışması; kapsamı şöyle okunmalı.\n\nFiltreler günün tamamına uygulandığı ve hedef de filtrelenmiş GHI olduğu için hatalar ham ölçüme göre değil, yumuşatılmış sinyale göre ölçüldü. Hat bu haliyle gerçek zamanlı tahmin için değil, yöntemin fikrini sınamak için kuruldu. Gerçek zamanlı kullanım için filtrenin yalnızca geçmişe bakacak (nedensel) hâli ve ham hedefle değerlendirme sonraki adım.\n\nDağılım dışı testte sonuçlar iklime göre değişiyor. Kitap bölümü en iyi şehirleri öne çıkarıyor; 20 şehrin tamamında Autoformer 17 şehirde PatchTST'den daha iyi (ortalama nRMSE %45,6 ve %68,9). Yüksek enlem ve kış koşullarında, örneğin Oslo ve Londra'da, ikisi de zorlanıyor. Test yalnızca 3 aylık, kışa denk geliyor ve eğitimden farklı bir veri kaynağından geliyor.\n\nHenüz yapılmayanlar: kalıcılık ya da berrak-gökyüzü gibi taban modellerle kıyas, filtresiz aynı modelle ablasyon, erken durdurma ve sabit tohumla yeniden eğitim. Bunlar filtrelemenin katkısını net göstermek için eklenecek. Bu arada hata ölçümü (nRMSE) gündüz ortalamasıyla normalize edildi; tüm saatlerin ortalamasıyla %49,5 ve %45,2 çıkıyor.\n\nTeknik notlar: PatchTST'de doğrulama kaybı 10. epoch'ta en düşük, kaydedilen model 15. epoch'taki hâli. \"Custom Autoformer\" Auto-Correlation içermeyen, 4,7 bin parametreli hafif bir ayrıştırma modeli. SHAP, girdi zamansal ortalamayla 2 boyuta indirilerek hesaplandı.",
       "yayinId": "kitap-bolumu",
       "video": "",
-      "en": {},
+      "en": {
+        "problem": "GHI forecasting models are usually built and tested on a single plant or a single climate, so their robustness elsewhere is never measured. Teaching a clear day and a chaotic, cloud-driven day with the same filter and layers also invites overfitting to noise.\n\nThis work builds a forecasting pipeline that picks its filter by daily weather regime, is trained only on US data, is tested on 20 cities it never saw, and explains its decisions with SHAP.",
+        "veri": "Training and in-distribution test: NSRDB (NREL/NLR), 5 US cities (Denver, Miami, Phoenix, Seattle, Boston), 1 Jan 2020 – 31 Dec 2024, 30-minute resolution, 438,000 rows in total (87,600 per city). Chronological split: 2020–2022 train (262,800 rows), 2023 validation (87,600), 2024 test (87,600).\n\nOut-of-distribution (OOD) test: 20 global cities from the Open-Meteo Archive API, 1 Jan – 31 Mar 2024 (this is what the code fetches; the book chapter says 2023). Hourly data was interpolated to 30 minutes, giving 4,248 forecast windows per city. Cities were grouped into 6 hard scenarios: hot/arid, persistently overcast/rainy, tropical/monsoon, extreme zenith/albedo, southern hemisphere, and a spatial-memorization check.",
+        "yontem": "An end-to-end pipeline combining regime-adaptive signal filtering, astronomical features and Transformer models. Forecasts are explained with SHAP and evaluated for out-of-distribution (OOD) generalization.\n\nRegimes: daily GHI profiles are split by mean and standard deviation with K-Means (k = 3) into \"sunny\", \"chaotic\" and \"overcast\" (5 cities, 9,125 days). Each regime gets its own filter: Savitzky-Golay (order 3, window 9) on sunny days to preserve peak amplitude, a db4 discrete wavelet transform (2 levels, soft threshold) on chaotic days to suppress cloud-driven high-frequency noise, and a centered 5-step moving average on overcast days to avoid phase lag.\n\nFeatures: 11 channels in total. Besides filtered GHI and meteorological variables, pvlib provides solar zenith angle and clearness index, and hour and month are sin/cos encoded to avoid artificial jumps at midnight and new year.\n\nModels: 96 steps (48 h) in, 24 steps (12 h) out. Custom PatchTST: patch length 16, stride 8, d_model 64, 4 heads, 2 encoder layers, 580,324 parameters. Custom Autoformer: trend/seasonal decomposition with linear projections instead of Auto-Correlation, kernel 25, 4,668 parameters. Both trained with Adam, MSE, learning rate 0.001, batch size 128 for 15 epochs (Apple Silicon, MPS); inputs were fed raw, without normalization.",
+        "farkli": "Most studies test on a single climate. Here the model is trained on US data only and tested on 20 cities it never saw, including southern-hemisphere, desert and monsoon climates.\n\nThe filter is not one global setting but is chosen by the day's regime, and each choice is justified per regime (peak amplitude, cloud noise, sensor jitter). SHAP shows the two models solve the same problem with different features: PatchTST leans on clearness index and recent irradiance, Autoformer on solar zenith angle and time-of-day cycles.",
+        "sinirlar": "This is a methods study, and its scope should be read that way.\n\nFilters are applied to the whole day and the target is filtered GHI, so errors are measured against a smoothed signal, not the raw measurement. The pipeline was built to test the idea, not for real-time forecasting. For real-time use, a causal (past-only) filter and evaluation against the raw target are the next steps.\n\nIn the out-of-distribution test, results vary by climate. The book chapter highlights the best cities; across all 20, Autoformer beats PatchTST in 17 (mean nRMSE 45.6% vs 68.9%). Both struggle at high latitude in winter, for example Oslo and London. The test covers only 3 months in winter and comes from a different data source than training.\n\nNot yet done: comparison with baselines such as persistence or clear-sky, an ablation with the same model without filtering, and retraining with early stopping and a fixed seed. These will be added to show the benefit of filtering clearly. Note that the error metric (nRMSE) is normalized by the daytime mean; with the all-hours mean it is 49.5% and 45.2%.\n\nTechnical notes: for PatchTST, validation loss is lowest at epoch 10 and the saved model is the epoch-15 one. \"Custom Autoformer\" has no Auto-Correlation; it is a light 4.7K-parameter decomposition model. SHAP was computed on inputs averaged over time into 2D.",
+        "tekrar": {
+          "ortam": "Python 3.9 (conda). PyTorch 2.8.0 (MPS on Apple Silicon, CPU otherwise), NumPy 1.26.4, SciPy 1.13.1, pandas 2.3.3, PyArrow 21.0.0, scikit-learn 1.6.1, pvlib 0.13.0, SHAP 0.49.1, Matplotlib 3.9.4, seaborn 0.13.2, openmeteo-requests 1.7.5. PyWavelets and python-dotenv versions were not recorded. requirements.txt in the repo is pinned to these versions.",
+          "veriKaynagi": "Training data comes from the NSRDB GOES API (NREL/NLR, free API key required), OOD data from the Open-Meteo Archive API. The data is not in the repo (data/ is gitignored); notebook 01_data_acquisition downloads 2020–2024. Code license: MIT.",
+          "sure": "Apple Silicon (MPS): Autoformer about 13 s/epoch (15 epochs ≈ 3.5 min), PatchTST about 210 s/epoch (15 epochs ≈ 53 min). OOD and SHAP steps extra."
+        }
+      },
       "tekrar": {
-        "ortam": "[DOLDUR: Python sürümü, ana kütüphane sürümleri (PyTorch, SHAP…), CPU/GPU]",
-        "veriKaynagi": "[DOLDUR: GHI verisi nereden, hangi yıllar, lisans/erişim]",
-        "komutlar": "[DOLDUR: README'deki kurulum ve çalıştırma komutları, satır satır]",
-        "sure": "[DOLDUR: yaklaşık süre ve donanım]"
+        "ortam": "Python 3.9 (conda). PyTorch 2.8.0 (Apple Silicon'da MPS, yoksa CPU), NumPy 1.26.4, SciPy 1.13.1, pandas 2.3.3, PyArrow 21.0.0, scikit-learn 1.6.1, pvlib 0.13.0, SHAP 0.49.1, Matplotlib 3.9.4, seaborn 0.13.2, openmeteo-requests 1.7.5. PyWavelets ve python-dotenv sürümü kaydedilmedi. Depodaki requirements.txt bu sürümlere sabitlendi.",
+        "veriKaynagi": "Eğitim verisi NSRDB GOES API'sinden (NREL/NLR, ücretsiz API anahtarı gerekir), OOD verisi Open-Meteo Archive API'sinden çekilir. Veri depoda yok (data/ .gitignore'da); 01_data_acquisition not defteri 2020–2024 verisini indirir. Kod lisansı MIT.",
+        "komutlar": "git clone https://github.com/MelihKotman/Solar-Forecasting-XAI\ncd Solar-Forecasting-XAI\npip install -r requirements.txt\necho 'NREL_API_KEY=anahtarın' > .env\njupyter lab\n# Not defterlerini sırayla çalıştır: 01_data_acquisition → 02_03_eda_analysis → 04_model_training → 05_model_results → 06_xai_evaluation → 07_ood_generalization",
+        "sure": "Apple Silicon (MPS): Autoformer yaklaşık 13 sn/epoch (15 epoch ≈ 3,5 dk), PatchTST yaklaşık 210 sn/epoch (15 epoch ≈ 53 dk). OOD ve SHAP adımları ayrıca."
       }
     }
   },
