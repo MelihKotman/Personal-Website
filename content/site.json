@@ -94,7 +94,11 @@
       "baslik": "Güneş Enerjisi Üretimi Tahmininde Transformer Tabanlı ve Rejim Duyarlı Uyarlamalı Sinyal Filtreleme: Küresel Ölçekte Genellenebilir Ve Açıklanabilir Boru Hattı Tasarımı",
       "kurum": "Farklı Disiplinlerde Makine Öğrenmesi Uygulamaları: Tahmin, Sınıflandırma ve Açıklanabilirlik Üzerine Vaka Çalışmaları, Bidge Yayınevi",
       "baslangic": "2026-08",
-      "aciklama": ""
+      "aciklama": "",
+      "en": {
+        "baslik": "Transformer-Based and Regime-Aware Adaptive Signal Filtering for Solar Power Generation Forecasting: Designing a Globally Generalizable and Explainable Pipeline (in Turkish)",
+        "kurum": "Machine Learning Applications Across Disciplines: Case Studies on Forecasting, Classification, and Explainability, Bidge Yayınevi"
+      }
     },
     {
       "tur": "yayin",
@@ -102,7 +106,12 @@
       "kurum": "6. Uluslararası Mühendislik Araştırmaları Sempozyumu",
       "baslangic": "2026-05",
       "aciklama": "",
-      "konum": "Düzce"
+      "konum": "Düzce",
+      "en": {
+        "baslik": "Evaluating the Effect of Signal Processing Filters on Sleep Disorder Classification in Tabular Data (in Turkish)",
+        "kurum": "6th International Symposium on Engineering Research",
+        "konum": "Düzce"
+      }
     },
     {
       "tur": "deneyim",
@@ -111,7 +120,13 @@
       "baslangic": "2026-01",
       "aciklama": "Python, Pandas, SciPy ve PyWavelets kullanılarak tabular sağlık verileri için 12 sinyal işleme filtresi içeren veri ön işleme (preprocessing) pipeline’ı geliştirildi.",
       "bitis": "2026-02",
-      "konum": "Bolu"
+      "konum": "Bolu",
+      "en": {
+        "baslik": "Undergraduate Research Intern",
+        "kurum": "BAİBÜ",
+        "konum": "Bolu",
+        "aciklama": "Developed a data preprocessing pipeline with 12 signal-processing filters for tabular health data, using Python, Pandas, SciPy and PyWavelets."
+      }
     },
     {
       "tarih": "Eylül 2026 - Devam",
@@ -120,9 +135,9 @@
       "aciklama": "BAİBÜ Mühendislik Fakültesi Bilgisayar Mühendisliği Bölümü altında kurulan yarışma, savunma sanayii, sanayi iş birliği ve akademik alanlardaki çalışmalarda yer alan araştırma öğrencisiyim",
       "en": {
         "baslik": "Research Student",
-        "aciklama": "I am a graduate student involved in research projects in the fields of the defense industry, industrial collaboration, and academia as part of a competition established under the Department of Computer Engineering at the BAİBÜ Faculty of Engineering.",
-        "kurum": "BAIBU Artificial Intelligence Research Group",
-        "konum": "Bolu"
+        "kurum": "BAİBÜ Artificial Intelligence Research Group",
+        "konum": "Bolu",
+        "aciklama": "Research student in the group set up under the Department of Computer Engineering, BAİBÜ Faculty of Engineering, working on competition, defense industry, industry collaboration and academic projects."
       },
       "baslangic": "2026-09",
       "devam": true,
@@ -137,7 +152,7 @@
       "baslik": "Eğitmen",
       "aciklama": "Senaryo tabanlı takım etkinlikleriyle öğrencilerin problem çözme, analitik düşünme ve karar verme becerilerini geliştirme.",
       "en": {
-        "baslik": "Lecturer",
+        "baslik": "Instructor",
         "aciklama": "Develop students' problem-solving, analytical thinking, and decision-making skills through scenario-based team activities.",
         "kurum": "DENEYAP Türkiye",
         "konum": "Bolu"
@@ -154,10 +169,10 @@
       "baslik": "Lisans Araştırma Stajyeri",
       "aciklama": "Python, R ve SQL kullanılarak olasılık, istatistiksel çıkarım, lineer cebir ve kalkülüs temellerini kapsayan yapılandırılmış bir öz-çalışma müfredatı (DS-Mastery-Journey) geliştirildi; notebook tabanlı laboratuvar çalışmaları hazırlandı.",
       "en": {
-        "baslik": "Research Intern",
-        "aciklama": "A structured self-study curriculum (DS-Mastery-Journey) covering the fundamentals of probability, statistical inference, linear algebra, and calculus was developed using Python, R, and SQL; notebook-based lab exercises were prepared.",
-        "kurum": "BAIBU",
-        "konum": "Bolu"
+        "baslik": "Undergraduate Research Intern",
+        "kurum": "BAİBÜ",
+        "konum": "Bolu",
+        "aciklama": "Developed a structured self-study curriculum (DS-Mastery-Journey) covering the fundamentals of probability, statistical inference, linear algebra and calculus in Python, R and SQL, and prepared notebook-based lab exercises."
       },
       "kurum": "BAİBÜ",
       "konum": "Bolu",

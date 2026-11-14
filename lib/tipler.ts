@@ -78,7 +78,7 @@ export interface Yayin {
   pdf: string;
   /** Yayın sayfasında görünen kısa tanıtım */
   ozet?: string;
-  en?: { ozet?: string };
+  en?: { baslik?: string; yer?: string; yayinevi?: string; ozet?: string };
   gorsel: string;
   gorselTipi: GorselTipi;
   anaSayfada: boolean;
@@ -146,6 +146,8 @@ export interface SiteCevirisi {
   ilgiAlanlari?: string[];
   uygulamaAlanlari?: string[];
   araclar?: AracGrubu[];
+  /** İngilizce özgeçmiş PDF yolu; boşsa Türkçe özgeçmiş kullanılır */
+  ozgecmis?: string;
 }
 
 export interface Site {

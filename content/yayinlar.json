@@ -17,7 +17,11 @@
         "tur": "doi",
         "deger": "10.70269/4277655638"
       }
-    ]
+    ],
+    "en": {
+      "baslik": "Transformer-Based and Regime-Aware Adaptive Signal Filtering for Solar Power Generation Forecasting: Designing a Globally Generalizable and Explainable Pipeline (in Turkish)",
+      "yer": "Machine Learning Applications Across Disciplines: Case Studies on Forecasting, Classification, and Explainability"
+    }
   },
   {
     "id": "konferans-bildirisi",
@@ -34,6 +38,8 @@
     "anaSayfada": true,
     "ozet": "Uyku bozuklukları hem bireysel sağlık hem de toplumsal üretkenlik açısından önemli bir sorun oluşturmaktadır. Literatürde makine öğrenmesi tabanlı tanı sistemleri yaygın olarak incelenmiş olsa da çalışmaların büyük bölümü model mimarilerinin geliştirilmesi ve sınıf dengesizliğinin giderilmesine odaklanmıştır. Buna karşılık, zamansal bağımlılık içermeyen tabular sağlık verilerinde sinyal işleme tabanlı filtreleme yaklaşımlarının model davranışı üzerindeki etkisi sınırlı düzeyde araştırılmıştır. Bu çalışmada, Sleep Health and Lifestyle veri seti üzerinde toplam 12 farklı filtreleme yöntemi (Low-pass, Wavelet, Moving Average, EMA, Savitzky–Golay, LOESS, Spline, Kalman, Median, Hampel, Gaussian ve ham veri senaryosu) farklı makine öğrenmesi ve derin öğrenme modelleri ile sistematik olarak değerlendirilmiştir. Performans analizi, sınıf dengesizliğini daha dengeli yansıtmak amacıyla makro ortalamalı F1-skoru ve makro ROC-AUC metrikleri üzerinden gerçekleştirilmiştir. Elde edilen bulgular, filtreleme etkisinin veri yapısı ve model türüne bağlı olarak değiştiğini göstermektedir. Özellikle Wavelet tabanlı yaklaşım birçok modelde performansı koruyarak daha dengeli karar sınırları sunmuş, Hampel filtresi ise aykırı değerlere karşı kararlı sonuçlar üretmiştir. Buna karşılık, agresif yumuşatma tekniklerinin ayırt edici varyansı azaltabildiği gözlemlenmiştir. Bu çalışma, tabular sağlık verilerinde uygun filtre seçiminin model davranışını stabilize edebileceğini ve filtre–model uyumunun performans değerlendirmelerinde kritik bir değişken olduğunu deneysel olarak ortaya koymaktadır.",
     "en": {
+      "baslik": "Evaluating the Effect of Signal Processing Filters on Sleep Disorder Classification in Tabular Data (in Turkish)",
+      "yer": "6th International Symposium on Engineering Research",
       "ozet": "Sleep disorders pose a significant problem for both individual health and societal productivity. Although machine learning-based diagnostic systems have been widely studied in the literature, most studies have focused on developing model architectures and addressing class imbalance. In contrast, the effect of signal-processing-based filtering approaches on model behaviour in tabular health data, which lacks temporal dependencies, has been investigated to a limited extent. In this study, 12 filtering methods (Low-pass, Wavelet, Moving Average, EMA, Savitzky–Golay, LOESS, Spline, Kalman, Median, Hampel, Gaussian, and raw data) were systematically evaluated across multiple machine learning and deep learning models on the Sleep Health and Lifestyle dataset. Performance was evaluated using the macro-averaged F1-score and macro-ROC-AUC to better reflect class imbalance. The findings indicate that the filtering effect varies depending on the data structure and model type. Specifically, the Wavelet-based approach maintained performance across many models while offering more balanced decision boundaries, and the Hampel filter produced stable results against outliers. In contrast, aggressive smoothing techniques were observed to reduce discriminative variance. This study experimentally demonstrates that appropriate filter selection in tabular health data can stabilise model behaviour and that filter–model compatibility is a critical variable in performance evaluations."
     },
     "kimlikler": [

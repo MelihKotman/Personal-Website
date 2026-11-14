@@ -27,7 +27,7 @@
     "en": {
       "kategori": "Learning",
       "ozet": "An independent project for learning LLM and RAG architectures.",
-      "aciklama": "A practical learning repository, primarily in Turkish, designed to help you understand how Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) actually work—focusing on their algorithmic foundations rather than merely ‘learning how to use them’. The subject matter is covered through numbered Jupyter notebooks, first exploring the inner workings of an LLM (Phase 1), followed by RAG systems built upon it (Phase 2). It follows the same working methodology as the DS-Mastery-Journey repository.\n\nTranslated with DeepL.com (free version)",
+      "aciklama": "A hands-on learning repository, mostly in Turkish, for understanding how Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) actually work, starting from their algorithmic foundations rather than just “learning to use” them. The material is covered in numbered Jupyter notebooks: first the inner workings of an LLM (Phase 1), then the RAG systems built on top of it (Phase 2). It follows the same working discipline as the DS-Mastery-Journey repository.",
       "baslik": "LLM and RAG Journey"
     }
   },
@@ -57,8 +57,8 @@
     "anaSayfada": false,
     "en": {
       "kategori": "Learning",
-      "ozet": "A comprehensive laboratory for my Data Science & Machine Learning journey. Contains end-to-end projects, Kaggle notebooks (XGBoost, RF, CNN), and detailed technical notes from EDA to Deep Learning.",
-      "aciklama": "A structured, self-paced curriculum I created to learn data science and machine learning, starting from the mathematical fundamentals and using real-world datasets and three different tools (Python · R · SQL). The goal is not merely to “know how to use” these methods, but to understand why they work and to create a reliable reference that can be confidently applied in projects and professional settings.\n\n\nTranslated with DeepL.com (free version)",
+      "ozet": "A comprehensive workspace for my data science and machine learning journey. Includes end-to-end projects, Kaggle notebooks (XGBoost, RF, CNN) and detailed technical notes from EDA to deep learning.",
+      "aciklama": "A structured, self-paced curriculum I built to learn data science and machine learning from the mathematical foundations up, using real datasets and three tools (Python · R · SQL). The goal is not just to “know how to use” the methods but to understand why they work, and to end up with a reference I can rely on in projects and professional work.",
       "baslik": "Data Science Mastery Journey"
     }
   },
@@ -85,7 +85,7 @@
     "en": {
       "kategori": "Energy",
       "ozet": "Real-time energy consumption forecasting platform.",
-      "aciklama": "Real-time energy consumption forecasting platform. Polyglot microservice architecture, anomaly detection and live error metrics.",
+      "aciklama": "homeVolt is a microservice-architecture prototype that forecasts energy consumption in real time from smart meter data, with anomaly detection and a multi-page management interface.",
       "baslik": "homeVolt"
     }
   },
@@ -141,7 +141,7 @@
     "en": {
       "baslik": "Aircraft IFF Classifier",
       "kategori": "Defense",
-      "ozet": "Seven-class aircraft recognition, 97.8% test accuracy.",
+      "ozet": "A vision-based IFF (Identification Friend or Foe) system. Recognizes aircraft from photos and classifies them as friend, foe or civilian.",
       "aciklama": "A seven-class model that tells apart the F-16, F-35, TB2, MiG-29, Su-57, Heron and civil aircraft. 97.8% test accuracy, with a desktop interface running asynchronous inference."
     }
   },
@@ -166,8 +166,8 @@
     "en": {
       "baslik": "Phishing URL Detection",
       "kategori": "Security",
-      "ozet": "A Hybrid Phishing URL Detection System leveraging 1D-CNN and Whitelist architecture for fast and high-accuracy threat hunting.  Resources",
-      "aciklama": "To develop a robust cybersecurity system capable of detecting malicious URLs by comparing Classical Machine Learning (Random Forest) and State-of-the-Art Deep Learning (CNN) approaches, ultimately culminating in a Hybrid Production Engine."
+      "ozet": "A hybrid phishing URL detection system that combines a 1D-CNN with a whitelist layer for fast, high-accuracy threat detection.",
+      "aciklama": "Compares classical machine learning (Random Forest) with deep learning (CNN) to build a robust malicious-URL detection system, and ultimately a hybrid production engine."
     }
   },
   {

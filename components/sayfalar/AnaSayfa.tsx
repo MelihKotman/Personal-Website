@@ -16,7 +16,7 @@ export default function AnaSayfa({ dil }: { dil: Dil }) {
   const y = YOLLAR[dil];
   const site = yerellestir(siteOku(), dil);
   const tumProjeler = projeleriOku().map((p) => yerellestir(p, dil));
-  const tumYayinlar = yayinlariOku();
+  const tumYayinlar = yayinlariOku().map((y) => yerellestir(y, dil));
   const projeler = tumProjeler.filter((p) => p.anaSayfada);
   const yayinlar = tumYayinlar.filter((x) => x.anaSayfada);
   const hucreler = sahneVerisi().hucreler;
