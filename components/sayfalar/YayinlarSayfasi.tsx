@@ -1,3 +1,4 @@
+import AgGrafigi from '@/components/AgGrafigi';
 import Iletisim from '@/components/Iletisim';
 import Ikon from '@/components/Ikon';
 import RenkDongusu from '@/components/RenkDongusu';
@@ -25,6 +26,16 @@ export default function YayinlarSayfasi({ dil }: { dil: Dil }) {
       </section>
 
       <YayinListesi yayinlar={yayinlar} dil={dil} />
+
+      <section className="ag-bolum" data-tema="koyu">
+        <div className="kap ag-ic">
+          <div className="bolum-ust bolum-ust-koyu" data-belir="">
+            <h2 className="orta-baslik">{t.birlikteCalistiklarim}</h2>
+            <span className="ust-etiket">{t.ortakYazarAgi}</span>
+          </div>
+          <AgGrafigi yayinlar={yayinlar} benimAdim={site.ad} dil={dil} />
+        </div>
+      </section>
 
       {site.akademikProfiller.length > 0 && (
         <section className="kap profil-sade" aria-label={t.akademikProfiller}>

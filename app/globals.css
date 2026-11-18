@@ -927,6 +927,40 @@ html.menu-acik { overflow: hidden; }
 .l-yayin { border: 3px solid var(--vurgu); }
 .l-kisi { background: var(--beyaz); border-radius: 50%; }
 
+/* ---------- Yayınlar: ağ ---------- */
+.ag-bolum { background: var(--siyah); color: var(--beyaz); }
+.ag-ic { padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 24px; }
+.bolum-ust-koyu { border-top-color: #2A2A2C; }
+.bolum-ust-koyu .ust-etiket { color: #9A9A9A; }
+.ag { display: flex; flex-direction: column; gap: 16px; }
+.ag-svg { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 560; touch-action: none; user-select: none; }
+.ag-kenar { stroke: #3A3A3C; stroke-width: 1.5; transition: stroke .2s ease, opacity .2s ease; }
+.ag-kenar.yanik { stroke: var(--vurgu); stroke-width: 2.5; }
+.ag-kenar.sonuk { opacity: .25; }
+.ag-dugum { cursor: grab; transition: opacity .2s ease; }
+.ag-dugum:active { cursor: grabbing; }
+.ag-dugum.sonuk { opacity: .25; }
+.ag-ben { cursor: default; }
+.ag-ben circle { fill: var(--vurgu); transition: fill .6s ease; }
+.ag-ben .ag-halka { fill: none; stroke: var(--vurgu); stroke-width: 1.5; stroke-dasharray: 4 6; transform-box: fill-box; transform-origin: center; animation: don 18s linear infinite; }
+@keyframes don { to { transform: rotate(360deg); } }
+.ag-ben-yazi { font-family: var(--ozel-font); font-weight: 700; font-size: 17px; fill: var(--siyah); pointer-events: none; }
+.ag-yayin rect { fill: var(--siyah); stroke: var(--vurgu); stroke-width: 3; transition: fill .2s ease, transform .2s ease; }
+.ag-yayin.secili rect, .ag-yayin:hover rect { fill: var(--vurgu); transform: scale(1.25); }
+.ag-yayin { cursor: pointer; }
+.ag-kisi circle { fill: var(--beyaz); stroke: var(--siyah); stroke-width: 3; transition: fill .2s ease; }
+.ag-kisi.secili circle { fill: var(--vurgu); }
+.ag-etiket, .ag-yil { font-family: var(--govde-font); font-size: 14px; font-weight: 600; fill: #CFCFCF; pointer-events: none; paint-order: stroke; stroke: var(--siyah); stroke-width: 4px; }
+.ag-yil { font-family: var(--ozel-font); fill: #9A9A9A; }
+.ag-bilgi { min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 15px; }
+.ag-bilgi-ad { font-family: var(--baslik-font); font-weight: 700; font-size: 22px; }
+.ag-lejant { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.ag-lejant i { display: inline-block; width: 14px; height: 14px; }
+.l-ben { background: var(--vurgu); border-radius: 50%; }
+.l-yayin { border: 3px solid var(--vurgu); }
+.l-kisi { background: var(--beyaz); border-radius: 50%; }
+.ag-not { font-size: 14px; color: #9A9A9A; border-left: 3px solid var(--vurgu); padding-left: 12px; }
+
 /* ---------- Yayınlar: arama, filtre, BibTeX ---------- */
 .yayin-arac { padding-top: 64px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 4px; }
 .yayin-arac .filtre { padding-top: 12px; padding-bottom: 0; }
