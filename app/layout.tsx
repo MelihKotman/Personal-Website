@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Pixelify_Sans, Space_Grotesk } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import DilAyari from '@/components/DilAyari';
 import Gozlemci from '@/components/Gozlemci';
 import Yukleyici from '@/components/Yukleyici';
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Gozlemci />
         <DilAyari />
+        <Analytics />
       </body>
     </html>
   );
