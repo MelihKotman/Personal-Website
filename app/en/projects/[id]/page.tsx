@@ -4,6 +4,7 @@ import VakaSayfasi from '@/components/sayfalar/VakaSayfasi';
 import { yerellestir } from '@/lib/dil';
 import { projeleriOku } from '@/lib/icerik';
 import { vakaGorunur } from '@/lib/taslak';
+import { alternatifler } from '@/lib/alternatif';
 
 // Yalnızca yayına hazır vakalar önceden üretilir; diğerleri istek geldiğinde de notFound() ile 404 döner.
 export function generateStaticParams() {
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const p = projeleriOku().find((x) => x.id === id);
   if (!p || !vakaGorunur(p)) return {};
   const l = yerellestir(p, 'en');
-  return { title: l.baslik.trim(), description: l.ozet, alternates: { languages: { tr: `/projeler/${id}` } } };
+  return { title: l.baslik.trim(), description: l.ozet, alternates: alternatifler(`/projeler/${id}`, `/en/projects/${id}`, 'en') };
 }
 
 export default async function Sayfa({ params }: { params: Promise<{ id: string }> }) {

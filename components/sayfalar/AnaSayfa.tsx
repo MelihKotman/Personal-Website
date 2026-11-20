@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Hero from '@/components/Hero';
 import { OkIkonu } from '@/components/Ikon';
 import Iletisim from '@/components/Iletisim';
+import KisiVerisi from '@/components/KisiVerisi';
 import Terminal from '@/components/Terminal';
 import Ust from '@/components/Ust';
 import { METIN, YOLLAR, yayinTuru, yerellestir, type Dil } from '@/lib/dil';
@@ -21,6 +22,15 @@ export default function AnaSayfa({ dil }: { dil: Dil }) {
 
   return (
     <main>
+      <KisiVerisi
+        ad={site.ad}
+        unvan={site.unvan}
+        okul={site.kurum}
+        kisaca={site.kisaca}
+        portre={site.portre}
+        baglantilar={[...site.baglantilar, ...site.akademikProfiller]}
+        dil={dil}
+      />
       <Ust aktif="ana" dil={dil} kisaltma={site.kisaltma} koyu bosluk={false} durum={site.durum} ozgecmis={site.ozgecmis} />
       <Hero ad={site.ad} dil={dil} />
 

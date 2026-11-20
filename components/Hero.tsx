@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BANT_METINLERI, BANT_METINLERI_EN, FIILLER, FIILLER_EN, MODELLER, MODELLER_EN, RENKLER, SAHNE_ETIKETLERI, SAHNE_SURESI,
   sahneVerisi, yuzde,
@@ -19,6 +19,20 @@ export default function Hero({ ad, dil = 'tr' }: { ad: string; dil?: Dil }) {
   const [hazir, setHazir] = useState(false);
   const [durdu, setDurdu] = useState(false);
   const [tik, setTik] = useState(0);
+  // Sekme arka plandaysa ya da hero ekrandan çıktıysa döngü durur (telefonda pil ve akıcılık için)
+  const heroRef = useRef<HTMLElement>(null);
+  const [gorunur, setGorunur] = useState(true);
+  const [sekmeAcik, setSekmeAcik] = useState(true);
+
+  useEffect(() => {
+    const sekme = () => setSekmeAcik(document.visibilityState === 'visible');
+    sekme();
+    document.addEventListener('visibilitychange', sekme);
+    const el = heroRef.current;
+    const gozlem = el ? new IntersectionObserver((e) => setGorunur(e[0].isIntersecting), { threshold: 0.05 }) : null;
+    if (el && gozlem) gozlem.observe(el);
+    return () => { document.removeEventListener('visibilitychange', sekme); gozlem?.disconnect(); };
+  }, []);
 
   // Açılış: noktalar ortada doğar, sonra ilk sahneye dağılır
   useEffect(() => {
@@ -33,14 +47,14 @@ export default function Hero({ ad, dil = 'tr' }: { ad: string; dil?: Dil }) {
 
   // Sahne döngüsü
   useEffect(() => {
-    if (!hazir || durdu) return;
+    if (!hazir || durdu || !gorunur || !sekmeAcik) return;
     setTik((t) => t + 1);
     const id = setInterval(() => {
       setSahne((s) => (s + 1) % 10);
       setTik((t) => t + 1);
     }, SAHNE_SURESI);
     return () => clearInterval(id);
-  }, [hazir, durdu]);
+  }, [hazir, durdu, gorunur, sekmeAcik]);
 
   // Sahnenin rengi tüm sayfaya yayılır
   useEffect(() => {
@@ -57,7 +71,7 @@ export default function Hero({ ad, dil = 'tr' }: { ad: string; dil?: Dil }) {
 
   return (
     <>
-      <section className="hero" data-tema="koyu">
+      <section ref={heroRef} className="hero" data-tema="koyu">
         <div className="sahne" aria-hidden="true">
           <svg viewBox="0 0 1280 720" preserveAspectRatio="none">
             <defs>

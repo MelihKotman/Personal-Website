@@ -250,7 +250,7 @@
       "Time series forecasting",
       "Image classification",
       "LLMs and RAG",
-      "Embedded systems"
+      "Machine Learning"
     ],
     "uygulamaAlanlari": [
       "Artificial Intelligence",
@@ -276,6 +276,7 @@
         "baslik": "Hardware",
         "icerik": "Arduino, FPGA, Verilog"
       }
-    ]
+    ],
+    "ozgecmis": "/uploads/melihkotmanenglishcv.pdf"
   }
 }

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { Inter, JetBrains_Mono, Pixelify_Sans, Space_Grotesk } from 'next/font/google';
 import DilAyari from '@/components/DilAyari';
 import Gozlemci from '@/components/Gozlemci';
@@ -19,7 +20,7 @@ export function generateMetadata(): Metadata {
     metadataBase: new URL(SITE_ADRESI),
     title: { default: site.ad, template: `%s — ${site.ad}` },
     description: site.kisaca,
-    alternates: { canonical: '/', languages: { tr: '/', en: '/en' } },
+    alternates: { canonical: '/', languages: { tr: '/', en: '/en', 'x-default': '/' } },
     openGraph: { type: 'website', siteName: site.ad, title: site.ad, description: site.kisaca, locale: 'tr_TR', alternateLocale: ['en_US'] },
     twitter: { card: 'summary_large_image', title: site.ad, description: site.kisaca },
     verification: { google: 'YGHIdE0o2icEw3UUNwA8r17Kq1ggq5-0schAuo9uNBk' },
@@ -44,6 +45,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Gozlemci />
         <DilAyari />
+        {/* Çerezsiz ziyaret sayımı; yalnızca Vercel'de Web Analytics açıkken veri toplar */}
+        <Analytics />
       </body>
     </html>
   );
