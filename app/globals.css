@@ -1213,3 +1213,25 @@ button.dugme[aria-expanded='true'] { background: var(--vurgu); border-color: var
   .cv-bolum { padding-top: 10px; }
   body { background: #fff !important; }
 }
+
+/* ---------- Devam eden projeler ---------- */
+.proje-liste-bolumlu { padding-bottom: 56px; }
+.proje-liste-bolumlu + .proje-liste-bolumlu { padding-top: 8px; }
+.proje-bolum-baslik {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  margin: 0 0 4px; font-family: var(--mono-font); font-size: 13px; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase; color: #9A9A9A;
+}
+.proje-bolum-sayi { color: var(--vurgu); font-variant-numeric: tabular-nums; }
+.proje-durum { margin-top: 12px; color: #D8D8D8; font-size: 12px; }
+.proje-asama { margin: 0; display: flex; gap: 10px; align-items: baseline; font-size: 14px; color: #E9E9E9; max-width: 62ch; }
+.proje-asama span {
+  flex: 0 0 auto; font-family: var(--mono-font); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--siyah); background: #2ECC71; padding: 2px 7px;
+}
+.durum-nokta {
+  display: inline-block; width: 7px; height: 7px; margin-right: 8px; vertical-align: middle; border-radius: 50%;
+  background: #2ECC71; animation: nabiz 2.2s ease-out infinite;
+}
+.ozet-satir-devam .ozet-sag strong { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .durum-nokta, .proje-durum i { animation: none; } }

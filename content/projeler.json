@@ -1,5 +1,47 @@
 [
   {
+    "id": "rekabetci-coklu-ajan-pekistirmeli-ogrenm-y6qj",
+    "baslik": "Rekabetçi çoklu ajan pekiştirmeli öğrenme (MARL) / Kendi Kendine Oynama",
+    "kategori": "Savunma",
+    "ozet": "Bu çalışma, füze güdümü ile hedefin kaçınma ve karşı önlem kullanımını iki taraflı bir öğrenme problemi olarak kurmaktadır. Amaç, senaryolu hedeflere karşı bildirilen yüksek vuruş oranlarının rakip uyarlandığında ne kadarının korunduğunu ölçmek ve dengeye daha yakın güdüm politikaları elde etmektir.",
+    "aciklama": "",
+    "teknolojiler": [],
+    "github": "",
+    "demo": "",
+    "anaSayfada": false,
+    "durum": "devam",
+    "en": {
+      "baslik": "Competitive multi-agent reinforcement learning (MARL) / Self-Play",
+      "ozet": "This study frames missile guidance and the target’s evasion and countermeasure use as a two-player learning problem. The aim is to measure how much of the reported high hit rates against scripted targets is maintained when the adversary adapts, and to derive guidance policies that are closer to equilibrium.",
+      "kategori": "Defence"
+    }
+  },
+  {
+    "id": "deprem-sonrasi-uydu-goruntulerinden-kani-w1o1",
+    "baslik": "Deprem Sonrası Uydu Görüntülerinden Kanıta Dayalı ve Belirsizlik Farkında Hasar Raporlama: Görsel-Dil Modeli ve Küratörlü Bilgi Tabanı ile Eşleştirilmiş Bir Değerlendirme",
+    "kategori": "Doğal Afet",
+    "ozet": "2023 Kahramanmaraş depremlerine ait uydu görüntülerinden bina hasarı raporlayan görsel-dil modellerinin (VLM) doğruluğunu, kanıta bağlılığını ve belirsizlik farkındalığını artırmak amacıyla; görüntü modeli çıktılarının, mevzuat tabanlı bilgi erişiminin (RAG) ve yetersiz kanıtta \"bilinmiyor\" kuralının katkılarını tek değişkenli bir tasarımla ölçmeyi amaçlayan bir TÜBİTAK 2209-A araştırma önerisidir.",
+    "aciklama": "Bu proje, 2023 Kahramanmaraş depremlerine ait uydu görüntülerinden bina hasarı raporlayan görsel-dil modellerinin (VLM) güvenilirliğini artırmak için; görüntü modeli çıktılarının, mevzuat tabanlı bilgi tabanının ve yetersiz kanıtta \"bilinmiyor\" diyebilme kuralının katkılarını tek değişkenli bir tasarımla ölçen bir TÜBİTAK 2209-A araştırma önerisidir.",
+    "teknolojiler": [
+      "VLM",
+      "RAG",
+      "Python",
+      "ChangeOS"
+    ],
+    "github": "https://github.com/MelihKotman/Deprem-VLM-RAG",
+    "demo": "",
+    "anaSayfada": false,
+    "durum": "devam",
+    "asama": "Adım 10: Kaynak Doğrulama",
+    "en": {
+      "baslik": "Evidence-Based and Uncertainty-Aware Damage Reporting from Post-Earthquake Satellite Imagery: A Paired Evaluation with a Vision-Language Model and a Curated Knowledge Base",
+      "kategori": "Natural Disaster",
+      "ozet": "To improve the accuracy, evidence-based reliability and uncertainty awareness of visual-language models (VLMs) that report building damage based on satellite imagery of the 2023 Kahramanmaraş earthquakes; to measure the contributions of image model outputs, regulation-based access to information (RAG) and the ‘unknown’ rule in cases of insufficient evidence, using a single-factor design",
+      "asama": "Step 10: Verification of RAG",
+      "aciklama": "This project aims to enhance the reliability of visual-language models (VLM) that report building damage based on satellite imagery of the 2023 Kahramanmaraş earthquakes; measuring the contributions of image model outputs, a regulation-based knowledge base and a rule allowing for a ‘unknown’ classification in cases of insufficient evidence, using a single-factor design."
+    }
+  },
+  {
     "id": "llm-rag-journey",
     "baslik": "LLM ve RAG Uzmanlaşma",
     "kategori": "Öğrenme",
@@ -27,7 +69,8 @@
       "ozet": "An independent project for learning LLM and RAG architectures.",
       "aciklama": "A hands-on learning repository, mostly in Turkish, for understanding how Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) actually work, starting from their algorithmic foundations rather than just “learning to use” them. The material is covered in numbered Jupyter notebooks: first the inner workings of an LLM (Phase 1), then the RAG systems built on top of it (Phase 2). It follows the same working discipline as the DS-Mastery-Journey repository.",
       "baslik": "LLM and RAG Journey"
-    }
+    },
+    "durum": "devam"
   },
   {
     "id": "ds-mastery-journey",

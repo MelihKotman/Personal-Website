@@ -18,6 +18,8 @@ export const YAYIN_TURLERI = [
   'Diğer',
 ];
 
+export type ProjeDurumu = 'devam' | 'tamam';
+
 export interface Proje {
   id: string;
   baslik: string;
@@ -28,7 +30,11 @@ export interface Proje {
   github: string;
   demo: string;
   anaSayfada: boolean;
-  en?: { baslik?: string; kategori?: string; ozet?: string; aciklama?: string };
+  /** 'devam' ise "Devam eden projeler" bölümünde görünür; boşsa tamamlanmış sayılır */
+  durum?: ProjeDurumu;
+  /** Yalnızca devam edenler için: şu an hangi aşamada, örn. "Faz 2: RAG notebook'ları" */
+  asama?: string;
+  en?: { baslik?: string; kategori?: string; ozet?: string; aciklama?: string; asama?: string };
   /** İsteğe bağlı vaka çalışması sayfası (/projeler/<id>); hazır olana dek yalnızca yerelde görünür */
   vaka?: VakaCalismasi;
 }

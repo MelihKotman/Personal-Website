@@ -149,7 +149,7 @@ export default function AdminPanel() {
           kayitlar={icerik.projeler}
           bos={BOS_PROJE}
           yeniEtiket="Yeni proje ekle"
-          altBilgi={(p) => [p.kategori, p.ozet].filter(Boolean).join(' · ')}
+          altBilgi={(p) => [p.durum === 'devam' ? '● Devam ediyor' : '', p.kategori, p.ozet].filter(Boolean).join(' · ')}
           onDegis={(v) => kaydet('projeler', v)}
           Form={ProjeFormu}
         />
@@ -744,6 +744,17 @@ function ProjeFormu({ deger, onKaydet, onIptal }: FormProps<Proje>) {
       <Alan etiket="Kısa özet" ipucu="Ana sayfadaki kartta görünen tek cümle.">
         <input value={p.ozet} onChange={(e) => d('ozet', e.target.value)} />
       </Alan>
+      <div className="ap-iki">
+        <Alan etiket="Durum" ipucu="Devam edenler Projeler sayfasında ayrı bölümde ve ana sayfada &quot;Şu an üzerinde çalıştıklarım&quot; altında görünür.">
+          <select value={p.durum ?? 'tamam'} onChange={(e) => d('durum', e.target.value as Proje['durum'])}>
+            <option value="tamam">Tamamlandı</option>
+            <option value="devam">Devam ediyor</option>
+          </select>
+        </Alan>
+        <Alan etiket="Şu anki aşama" ipucu="Yalnızca devam edenlerde görünür. Örn. Faz 2: RAG notebook'ları">
+          <input value={p.asama ?? ''} onChange={(e) => d('asama', e.target.value)} disabled={p.durum !== 'devam'} />
+        </Alan>
+      </div>
       <Alan etiket="Açıklama" ipucu="Projeler sayfasında görünen uzun metin.">
         <textarea rows={4} value={p.aciklama} onChange={(e) => d('aciklama', e.target.value)} />
       </Alan>
@@ -766,6 +777,9 @@ function ProjeFormu({ deger, onKaydet, onIptal }: FormProps<Proje>) {
           <Alan etiket="Category"><input value={p.en?.kategori ?? ''} onChange={(e) => d('en', { ...p.en, kategori: e.target.value })} /></Alan>
         </div>
         <Alan etiket="Short summary"><input value={p.en?.ozet ?? ''} onChange={(e) => d('en', { ...p.en, ozet: e.target.value })} /></Alan>
+        {p.durum === 'devam' && (
+          <Alan etiket="Current stage"><input value={p.en?.asama ?? ''} onChange={(e) => d('en', { ...p.en, asama: e.target.value })} /></Alan>
+        )}
         <Alan etiket="Description"><textarea rows={3} value={p.en?.aciklama ?? ''} onChange={(e) => d('en', { ...p.en, aciklama: e.target.value })} /></Alan>
       </fieldset>
       <label className="ap-anahtar">

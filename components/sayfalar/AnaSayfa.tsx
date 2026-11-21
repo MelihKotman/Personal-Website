@@ -16,7 +16,9 @@ export default function AnaSayfa({ dil }: { dil: Dil }) {
   const site = yerellestir(siteOku(), dil);
   const tumProjeler = projeleriOku().map((p) => yerellestir(p, dil));
   const tumYayinlar = yayinlariOku().map((y) => yerellestir(y, dil));
-  const projeler = tumProjeler.filter((p) => p.anaSayfada);
+  const devamEdenler = tumProjeler.filter((p) => p.durum === 'devam');
+  // Devam edenler kendi bölümünde göründüğü için öne çıkanlarda tekrar edilmez
+  const projeler = tumProjeler.filter((p) => p.anaSayfada && p.durum !== 'devam');
   const yayinlar = tumYayinlar.filter((x) => x.anaSayfada);
   const hucreler = sahneVerisi().hucreler.slice(0, 22 * 3);
 
@@ -89,6 +91,29 @@ export default function AnaSayfa({ dil }: { dil: Dil }) {
           </span>
         </a>
       </section>
+
+      {devamEdenler.length > 0 && (
+        <section className="kap bolum-alt">
+          <div className="bolum-ust" data-belir="">
+            <h2 className="orta-baslik">{t.suAn}</h2>
+            <Link href={`${y.projeler}#devam-eden`} className="metin-baglanti">{t.devamEden}</Link>
+          </div>
+          <div className="ozet-liste">
+            {devamEdenler.map((p) => (
+              <Link key={p.id} href={`${y.projeler}#${p.id}`} className="ozet-satir ozet-satir-devam" data-belir="">
+                <span className="ozet-sol">
+                  <span className="ust-etiket"><span className="durum-nokta" aria-hidden="true" />{p.kategori || t.devamEdiyor}</span>
+                  <span className="ozet-baslik">{p.baslik}</span>
+                </span>
+                <span className="ozet-sag">
+                  {p.asama ? <><strong>{t.suAnki}:</strong> {p.asama}</> : p.ozet}
+                </span>
+                <span className="ozet-ok" aria-hidden="true"><OkIkonu /></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {projeler.length > 0 && (
         <section className="kap bolum-alt">

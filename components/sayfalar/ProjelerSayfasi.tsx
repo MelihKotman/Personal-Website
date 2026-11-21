@@ -17,6 +17,10 @@ export default async function ProjelerSayfasi({ dil }: { dil: Dil }) {
     ...projeler.map((p) => (p.github ? repoBilgisi(p.github) : Promise.resolve(null))),
   ]);
   const github: Record<string, RepoBilgisi | null> = Object.fromEntries(projeler.map((p, i) => [p.id, repolar[i]]));
+  const vakalar = Object.fromEntries(projeler.map((p) => [p.id, vakaGorunur(p)]));
+  const devamEdenler = projeler.filter((p) => p.durum === 'devam');
+  const tamamlananlar = projeler.filter((p) => p.durum !== 'devam');
+  const bolumlu = devamEdenler.length > 0;
 
   return (
     <main className="sayfa-koyu" data-tema="koyu">
@@ -32,13 +36,30 @@ export default async function ProjelerSayfasi({ dil }: { dil: Dil }) {
         </a>
       </section>
 
-      <ProjeListesi
-        projeler={projeler}
-        githubUrl={site.github.url}
-        github={github}
-        dil={dil}
-        vakalar={Object.fromEntries(projeler.map((p) => [p.id, vakaGorunur(p)]))}
-      />
+      {bolumlu && (
+        <ProjeListesi
+          projeler={devamEdenler}
+          githubUrl={site.github.url}
+          github={github}
+          dil={dil}
+          vakalar={vakalar}
+          baslik={t.devamEden}
+          sayi={devamEdenler.length}
+          kimlik="devam-eden"
+        />
+      )}
+      {tamamlananlar.length > 0 && (
+        <ProjeListesi
+          projeler={tamamlananlar}
+          githubUrl={site.github.url}
+          github={github}
+          dil={dil}
+          vakalar={vakalar}
+          baslik={bolumlu ? t.tamamlanan : undefined}
+          sayi={bolumlu ? tamamlananlar.length : undefined}
+          kimlik={bolumlu ? 'tamamlanan' : undefined}
+        />
+      )}
 
       <Iletisim baglantilar={site.baglantilar} dil={dil} />
     </main>
