@@ -15,7 +15,7 @@
       "proje": "Projeler",
       "yayin": "Yayınlar",
       "yetkinlik": "Yetkinlikler",
-      "diger": "Sertifikalar ve Diller"
+      "diger": "Sertifikalar, Sınavlar ve Diller"
     },
     "egitim": [
       {
@@ -27,7 +27,7 @@
     "deneyim": [
       {
         "baslik": "Tez Öğrencisi (SAYZEK-ATP 2026–2027)",
-        "kurum": "SAYZEK Akademik Tez Programı · Bolu Abant İzzet Baysal Üniversitesi",
+        "kurum": "SAYZEK Akademik Tez Programı · BAİBÜ",
         "donem": "Kasım 2026 – Devam",
         "maddeler": [
           "\"Büyük Dil Modelleri ile Açık Kaynak Metin Verisinden Karar Destek Brifingi Üretilmesi\" konulu tez; akademik danışman ve SAYZEK sektör mentörü eşliğinde, EVREN platformu altyapısıyla.",
@@ -203,7 +203,7 @@
       "proje": "Projects",
       "yayin": "Publications",
       "yetkinlik": "Technical Skills",
-      "diger": "Certificates and Languages"
+      "diger": "Certificates, Exams and Languages"
     },
     "egitim": [
       {
@@ -215,7 +215,7 @@
     "deneyim": [
       {
         "baslik": "Thesis Student (SAYZEK-ATP 2026–2027)",
-        "kurum": "SAYZEK Academic Thesis Program · Bolu Abant İzzet Baysal University",
+        "kurum": "SAYZEK Academic Thesis Program · BAİBÜ",
         "donem": "Nov 2026 – Present",
         "maddeler": [
           "Thesis on \"Generating Decision-Support Briefings from Open-Source Text Data with Large Language Models\", with an academic advisor and a SAYZEK industry mentor, using the EVREN platform.",
