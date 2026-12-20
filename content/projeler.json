@@ -20,25 +20,57 @@
     "id": "deprem-sonrasi-uydu-goruntulerinden-kani-w1o1",
     "baslik": "Deprem Sonrası Uydu Görüntülerinden Kanıta Dayalı ve Belirsizlik Farkında Hasar Raporlama: Görsel-Dil Modeli ve Küratörlü Bilgi Tabanı ile Eşleştirilmiş Bir Değerlendirme",
     "kategori": "Doğal Afet",
-    "ozet": "2023 Kahramanmaraş depremlerine ait uydu görüntülerinden bina hasarı raporlayan görsel-dil modellerinin (VLM) doğruluğunu, kanıta bağlılığını ve belirsizlik farkındalığını artırmak amacıyla; görüntü modeli çıktılarının, mevzuat tabanlı bilgi erişiminin (RAG) ve yetersiz kanıtta \"bilinmiyor\" kuralının katkılarını tek değişkenli bir tasarımla ölçmeyi amaçlayan bir TÜBİTAK 2209-A araştırma önerisidir.",
-    "aciklama": "Bu proje, 2023 Kahramanmaraş depremlerine ait uydu görüntülerinden bina hasarı raporlayan görsel-dil modellerinin (VLM) güvenilirliğini artırmak için; görüntü modeli çıktılarının, mevzuat tabanlı bilgi tabanının ve yetersiz kanıtta \"bilinmiyor\" diyebilme kuralının katkılarını tek değişkenli bir tasarımla ölçen bir TÜBİTAK 2209-A araştırma önerisidir.",
+    "ozet": "2023 Kahramanmaraş depremlerine ait uydu görüntülerinden bina hasarı raporlayan görsel-dil modellerinin (VLM) kanıta bağlılığını ve belirsizlik farkındalığını ölçen bir çalışma. Görüntü modeli çıktısı, mevzuat tabanlı bilgi erişimi (RAG) ve yetersiz kanıtta \"bilinmiyor\" kuralının katkısı beş kollu, tek değişkenli bir tasarımla ayrıştırılıyor. Deneyler tamamlandı, makale yazım aşamasında.",
+    "aciklama": "Antakya ve Defne'deki 396 test karosu üzerinde üç farklı VLM ailesi (Gemini 3.8 Flash, GPT-6-Luna, açık ağırlıklı Qwen3-VL-8B) beş koşulda (yalnız görüntü → ChangeOS hasar maskesi → bilgi tabanı → \"bilinmiyor\" kuralı) rapor üretti. Raporlardaki her atıfın bilgi tabanındaki kaynağı gerçekten destekleyip desteklemediği, farklı model ailelerinden üç hakem modelle kör olarak değerlendirildi; negatif kontrol çiftleriyle hakem yanlılığı ayrıca ölçüldü. Kod deneylerden önce dondurularak (adim12-freeze) etiketlendi, her çıktı SHA-1 ile kayıt altında. Bağımsız alan uzmanlarının kör insan doğrulaması sürüyor.",
     "teknolojiler": [
       "VLM",
       "RAG",
       "Python",
-      "ChangeOS"
+      "ChangeOS",
+      "Gemini API",
+      "Qwen3-VL",
+      "Hibrit erişim (BM25 + yoğun)",
+      "LLM-as-a-judge",
+      "LaTeX"
     ],
     "github": "https://github.com/MelihKotman/Deprem-VLM-RAG",
     "demo": "",
     "anaSayfada": false,
     "durum": "devam",
-    "asama": "Adım 10: Kaynak Doğrulama",
+    "asama": "Deneyler tamamlandı; makale taslağı hazır, uzman doğrulaması bekleniyor",
     "en": {
       "baslik": "Evidence-Based and Uncertainty-Aware Damage Reporting from Post-Earthquake Satellite Imagery: A Paired Evaluation with a Vision-Language Model and a Curated Knowledge Base",
       "kategori": "Natural Disaster",
-      "ozet": "To improve the accuracy, evidence-based reliability and uncertainty awareness of visual-language models (VLMs) that report building damage based on satellite imagery of the 2023 Kahramanmaraş earthquakes; to measure the contributions of image model outputs, regulation-based access to information (RAG) and the ‘unknown’ rule in cases of insufficient evidence, using a single-factor design",
-      "asama": "Step 10: Verification of RAG",
-      "aciklama": "This project aims to enhance the reliability of visual-language models (VLM) that report building damage based on satellite imagery of the 2023 Kahramanmaraş earthquakes; measuring the contributions of image model outputs, a regulation-based knowledge base and a rule allowing for a ‘unknown’ classification in cases of insufficient evidence, using a single-factor design."
+      "ozet": "A study measuring how evidence-grounded and uncertainty-aware vision-language models (VLMs) are when reporting building damage from satellite imagery of the 2023 Kahramanmaraş earthquakes. The contributions of image-model outputs, regulation-based retrieval (RAG) and an 'unknown' rule for insufficient evidence are isolated with a five-arm, single-factor design. Experiments are complete and the paper is being written.",
+      "asama": "Experiments complete; paper draft ready, awaiting expert validation",
+      "aciklama": "Three VLM families (Gemini 3.8 Flash, GPT-6-Luna and the open-weight Qwen3-VL-8B) generated reports for 396 test tiles from Antakya and Defne under five conditions (image only → ChangeOS damage mask → knowledge base → 'unknown' rule). Whether each citation is actually supported by its knowledge-base source was judged blind by three judge models from different families, with negative-control pairs to measure judge bias. The code was frozen and tagged before the runs (adim12-freeze) and every output is tracked by SHA-1. Blind human validation by independent domain experts is in progress."
+    }
+  },
+  {
+    "id": "sayzek-karar-destek-brifingi",
+    "baslik": "Büyük Dil Modelleri ile Açık Kaynak Metin Verisinden Karar Destek Brifingi Üretilmesi",
+    "kategori": "Karar Destek",
+    "ozet": "SAYZEK Akademik Tez Programı (2026–2027) kapsamında yürüttüğüm bitirme tezi. Türkçe açık kaynak metinlerden (haber, rapor, tutanak) varlıkları ve olayları çıkaran, zaman çizelgesi kuran, belgeler arası çelişkileri işaretleyen ve her iddiayı kaynak pasaja bağlayan kısa bir brifing üreten LLM tabanlı karar destek prototipi.",
+    "aciklama": "Danışman: Dr. Öğr. Üyesi Mehmet Milli; SAYZEK sektör mentörü eşliğinde, EVREN platformu altyapısıyla yürütülüyor. Birincil alan afet ve kriz olarak seçildi. Altı senaryo ve 41 vaka kartıyla değerlendirme kümesinin temeli kuruldu. Önce framework'süz kontrollü bir RAG hattı (baseline), ardından çok adımlı doğrulama akışı; API tabanlı modeller ile yerel/açık ağırlıklı Türkçe yetenekli modeller karşılaştırılacak. Çıktılar: uçtan uca prototip, değerlendirme veri seti, insan değerlendirmeli başarım raporu ve hakemli makale.",
+    "teknolojiler": [
+      "LLM",
+      "RAG",
+      "Python",
+      "Qdrant",
+      "Gemini API",
+      "Türkçe NLP"
+    ],
+    "github": "",
+    "demo": "",
+    "anaSayfada": false,
+    "durum": "devam",
+    "asama": "Vaka havuzu ve senaryo kartları; Ocak ara raporu (IEEE taslak) hazırlığı",
+    "en": {
+      "baslik": "Generating Decision-Support Briefings from Open-Source Text Data with Large Language Models",
+      "kategori": "Decision Support",
+      "ozet": "My graduation thesis within the SAYZEK Academic Thesis Program (2026–2027). An LLM-based decision-support prototype that extracts entities and events from Turkish open-source texts (news, reports, minutes), builds a timeline, flags contradictions across documents and produces a short briefing in which every claim is linked to its source passage.",
+      "aciklama": "Supervised by Asst. Prof. Mehmet Milli with a SAYZEK industry mentor, using the EVREN platform. Disaster and crisis was chosen as the primary domain; the basis of the evaluation set has been laid with six scenarios and 41 case cards. A framework-free controlled RAG pipeline (baseline) comes first, followed by a multi-step verification flow, comparing API-based models with local open-weight models that handle Turkish. Deliverables: an end-to-end prototype, an evaluation dataset, a human-evaluated performance report and a peer-reviewed paper.",
+      "asama": "Case pool and scenario cards; preparing the January interim report (IEEE draft)"
     }
   },
   {
@@ -71,6 +103,79 @@
       "baslik": "LLM and RAG Journey"
     },
     "durum": "devam"
+  },
+  {
+    "id": "turk-yemegi-tanima",
+    "baslik": "Türk Yemeği Tanıma",
+    "kategori": "Bilgisayarlı Görü",
+    "ozet": "Bir tabak fotoğrafından 34 Türk yemeğini tanıyan, sıfırdan eğitilmiş sade bir CNN ve kamera destekli masaüstü uygulaması.",
+    "aciklama": "Yapay Sinir Ağları dersi projesi. PyTorch ile sıfırdan yazılan 2,36 milyon parametreli CNN, 14.327 görüntülük (MD5 + dHash ile kopyaları temizlenmiş) veri üzerinde eğitildi; 1.557 fotoğraflık test kümesinde doğruluk 0,753 (%95 GA 0,732–0,774), makro-F1 0,752, ilk 3 doğruluğu 0,910. PySide6 arayüzü dosya, pano, URL ve laptop kamerasından tahmin yapıyor, güven düşükse \"Tanımıyorum\" diyor ve Grad-CAM ile modelin baktığı yeri gösteriyor.",
+    "teknolojiler": [
+      "Python",
+      "PyTorch",
+      "PySide6",
+      "scikit-learn",
+      "NumPy",
+      "Pandas",
+      "Grad-CAM"
+    ],
+    "github": "https://github.com/MelihKotman/Turk-Yemegi-Tanima",
+    "demo": "",
+    "anaSayfada": false,
+    "en": {
+      "baslik": "Turkish Food Recognition",
+      "kategori": "Computer Vision",
+      "ozet": "A simple CNN trained from scratch that recognises 34 Turkish dishes from a photo of a plate, with a camera-enabled desktop app.",
+      "aciklama": "Artificial Neural Networks course project. A 2.36M-parameter CNN written from scratch in PyTorch was trained on 14,327 images (duplicates removed with MD5 + dHash); on a 1,557-image test set it reaches 0.753 accuracy (95% CI 0.732–0.774), 0.752 macro-F1 and 0.910 top-3 accuracy. The PySide6 interface predicts from a file, the clipboard, a URL or the laptop camera, says 'I don't recognise this' when confidence is low and shows where the model looks with Grad-CAM."
+    },
+    "vaka": {
+      "taslak": true,
+      "problem": "Türk mutfağında birbirine çok benzeyen yemekler var (Döner–İskender, Tantuni–Kokoreç, Kebap–Adana). Dersin şartı, önceden eğitilmiş ağırlık kullanmadan sıfırdan bir model kurmaktı. Soru: küçük ve sade bir CNN, web kaynaklı gürültülü veriyle 34 sınıfı ne kadar ayırabilir ve nerede yanılır?",
+      "veri": "34 sınıf, iki kaynak: 25 sınıf TurkishFoods-25 (Kayıkçı, Başol, Dörter, UBMK 2019, DOI: 10.1109/UBMK.2019.8906992), 9 sınıf Hugging Face alpsahin/Turkish-Food-Dataset-v3'ten eklendi. Aynı fotoğrafın bölümler arasına sızmasını önlemek için MD5 (birebir) ve 64 bit dHash (Hamming ≤ 4) ile kopyalar temizlendi: eğitim 11.208, doğrulama 1.562, test 1.557 görüntü. İki kaynağın çözünürlük ve sıkıştırma farkını modelin öğrenmemesi için tüm görüntüler ortadan kırpılıp JPEG kalite 75 ile yeniden kodlandı.",
+      "yontem": "5 bloklu sade CNN: her blokta [Conv3×3 → BatchNorm → ReLU] × 2 ve MaxPool, kanallar 32-64-128-256-256, ardından global ortalama havuzlama, Dropout 0,3 ve 34 çıkışlı softmax. Giriş 160×160. AdamW (lr 0,002, kosinüs çizelgesi), etiket yumuşatma 0,1, sınıf ağırlıklı kayıp, 40 epoch, erken durdurma. Epoch seçimi doğrulama kümesine göre yapıldı; test kümesine eğitim bittikten sonra bir kez bakıldı. \"Tanımıyorum\" süzgeci için en yüksek softmax olasılığına doğrulama kümesinden eşik (0,291) konuldu.",
+      "sonuclar": [
+        {
+          "etiket": "Doğruluk",
+          "deger": "0,753",
+          "not": "Test, n = 1.557; %95 bootstrap GA 0,732–0,774. Rastgele tahmin ≈ %2,9"
+        },
+        {
+          "etiket": "Makro-F1",
+          "deger": "0,752",
+          "not": "%95 GA 0,728–0,771"
+        },
+        {
+          "etiket": "İlk 3 doğruluğu",
+          "deger": "0,910",
+          "not": "Doğru yemek ilk üç tahminin içinde"
+        },
+        {
+          "etiket": "ECE",
+          "deger": "0,077",
+          "not": "Güven kalibrasyonu, düşük iyi"
+        }
+      ],
+      "farkli": "Sayılar tek başına verilmedi: güven aralıkları, kalibrasyon (ECE), en çok karışan sınıf çiftleri ve aşırı öğrenme durumu birlikte raporlandı. Veri sızıntısına karşı yakın-kopya temizliği ve kaynak kaynaklı kestirme (shortcut) riskine karşı yeniden kodlama yapıldı. Her karar, gerekçesi ve elenen alternatifiyle karar günlüğüne yazıldı.",
+      "sinirlar": "Tüm sayılar tek tohumdan gelir; ablasyon yapılmadı. En zayıf sınıflar Kebap (F1 0,56), Döner (0,59) ve Tantuni (0,62); Kebap sınıfında etiket gürültüsü olabilir. \"Tanımıyorum\" süzgeci kusurlu: gerçek test fotoğraflarının %10,7'sini yanlışlıkla reddediyor, yabancı görüntülerin yarısından fazlasını geçiriyor. Model tam yakınsamamış olabilir (son epoch eğitim 0,836, doğrulama 0,769). Karşılaştırma için önceden eğitilmiş ConvNeXt-Tiny aynı veride 0,892'ye ulaştı.",
+      "tekrar": {
+        "ortam": "Python 3, PyTorch + torchvision, PySide6; Apple Silicon'da MPS, yoksa CPU",
+        "veriKaynagi": "TurkishFoods-25 ve Hugging Face alpsahin/Turkish-Food-Dataset-v3; indirme betikleri depoda (veri ve ağırlıklar depoya konmadı, lisans belirsiz)",
+        "komutlar": "pip install -r requirements.txt\npython tools/download_data.py\npython tools/download_new_classes.py\npython tools/download_ood.py\npython -m src.train --run cnn_s42 --model simple_cnn\npython -m src.ood cnn_s42\npython -m app.desktop_app --run cnn_s42",
+        "sure": "~82 dk eğitim, Apple GPU (MPS)"
+      },
+      "en": {
+        "problem": "Turkish cuisine has many look-alike dishes (Döner–İskender, Tantuni–Kokoreç, Kebap–Adana). The course required building a model from scratch without pretrained weights. Question: how well can a small, plain CNN separate 34 classes from noisy web-sourced data, and where does it fail?",
+        "veri": "34 classes from two sources: 25 from TurkishFoods-25 (Kayıkçı, Başol, Dörter, UBMK 2019, DOI: 10.1109/UBMK.2019.8906992) and 9 added from Hugging Face alpsahin/Turkish-Food-Dataset-v3. Duplicates were removed with MD5 (exact) and 64-bit dHash (Hamming ≤ 4) to prevent leakage across splits: 11,208 train, 1,562 validation, 1,557 test images. All images were centre-cropped and re-encoded at JPEG quality 75 so the model would not learn resolution or compression differences between sources.",
+        "yontem": "A 5-block plain CNN: [Conv3×3 → BatchNorm → ReLU] × 2 plus MaxPool per block, channels 32-64-128-256-256, then global average pooling, Dropout 0.3 and a 34-way softmax. Input 160×160. AdamW (lr 0.002, cosine schedule), label smoothing 0.1, class-weighted loss, 40 epochs, early stopping. The epoch was chosen on validation; the test set was looked at once after training. For 'I don't recognise this', a threshold (0.291) on the maximum softmax probability was set on validation.",
+        "farkli": "Numbers are not reported alone: confidence intervals, calibration (ECE), the most confused pairs and the overfitting gap are given together. Near-duplicate removal guards against leakage and re-encoding against source shortcuts. Every decision is logged with its rationale and the rejected alternative.",
+        "sinirlar": "All numbers come from a single seed; no ablations. Weakest classes are Kebap (F1 0.56), Döner (0.59) and Tantuni (0.62); Kebap may have label noise. The rejection filter is imperfect: it wrongly rejects 10.7% of real test photos and lets more than half of foreign images through. The model may not have fully converged (last epoch train 0.836, validation 0.769). For comparison, a pretrained ConvNeXt-Tiny reaches 0.892 on the same data.",
+        "tekrar": {
+          "ortam": "Python 3, PyTorch + torchvision, PySide6; MPS on Apple Silicon, otherwise CPU",
+          "veriKaynagi": "TurkishFoods-25 and Hugging Face alpsahin/Turkish-Food-Dataset-v3; download scripts are in the repo (data and weights are not included, licence unclear)",
+          "sure": "~82 min training, Apple GPU (MPS)"
+        }
+      }
+    }
   },
   {
     "id": "ds-mastery-journey",

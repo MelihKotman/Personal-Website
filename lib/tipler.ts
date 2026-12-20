@@ -217,7 +217,7 @@ export function doiMetni(doi: string): string {
   return doi.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '');
 }
 
-/** content/cv.json: LaTeX CV'nin web karşılığı. Metinler CV'dekiyle birebir aynı tutulur. */
+/** content/cv.json: CV'nin güncel kaynağı (CV artık siteden alınır; LaTeX sürümü eski hâliyle arşivde kalır). */
 export interface CvAnahtarDeger { ad: string; deger: string }
 export interface CvDili {
   unvan: string;

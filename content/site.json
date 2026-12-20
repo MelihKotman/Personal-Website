@@ -151,12 +151,29 @@
       }
     },
     {
+      "tur": "deneyim",
+      "baslik": "Tez Öğrencisi (SAYZEK-ATP 2026–2027)",
+      "kurum": "SAYZEK Akademik Tez Programı",
+      "konum": "Bolu",
+      "baslangic": "2026-11",
+      "bitis": "",
+      "devam": true,
+      "etiketler": [],
+      "aciklama": "\"Büyük Dil Modelleri ile Açık Kaynak Metin Verisinden Karar Destek Brifingi Üretilmesi\" konulu tez; akademik danışman ve sektör mentörü eşliğinde.",
+      "en": {
+        "baslik": "Thesis Student (SAYZEK-ATP 2026–2027)",
+        "kurum": "SAYZEK Academic Thesis Program",
+        "konum": "Bolu",
+        "aciklama": "Thesis on generating decision-support briefings from open-source text data with large language models, with an academic advisor and an industry mentor."
+      }
+    },
+    {
       "tarih": "Eylül 2026 - Devam",
       "tur": "deneyim",
-      "baslik": "Araştırmacı Öğrenci",
+      "baslik": "Araştırmacı Öğrenci & LLM Takım Lideri",
       "aciklama": "BAİBÜ Mühendislik Fakültesi Bilgisayar Mühendisliği Bölümü altında kurulan yarışma, savunma sanayii, sanayi iş birliği ve akademik alanlardaki çalışmalarda yer alan araştırma öğrencisiyim",
       "en": {
-        "baslik": "Research Student",
+        "baslik": "Research Student & LLM Team Lead",
         "kurum": "BAİBÜ Artificial Intelligence Research Group",
         "konum": "Bolu",
         "aciklama": "Research student in the group set up under the Department of Computer Engineering, BAİBÜ Faculty of Engineering, working on competition, defense industry, industry collaboration and academic projects."

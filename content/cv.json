@@ -7,7 +7,7 @@
   },
   "tr": {
     "unvan": "Data Scientist & Machine Learning Engineering Student",
-    "ozet": "Veri bilimi ve makine öğrenmesi alanında uzmanlaşan son sınıf Bilgisayar Mühendisliği öğrencisiyim. Uçtan uca veri pipeline’ları, makine öğrenmesi modelleri ve açıklanabilir yapay zeka üzerine çalışıyorum.",
+    "ozet": "Veri bilimi ve makine öğrenmesi alanında uzmanlaşan son sınıf Bilgisayar Mühendisliği öğrencisiyim. Uçtan uca veri pipeline'ları, açıklanabilir yapay zekâ ve kaynağa dayalı LLM/RAG ile görsel-dil modeli (VLM) sistemleri üzerine çalışıyorum. SAYZEK Akademik Tez Programı (2026–2027) öğrencisiyim ve BAİBÜ Yapay Zekâ Araştırma Grubu'nda LLM takımını yönetiyorum.",
     "bolumler": {
       "ozet": "Hakkımda",
       "egitim": "Eğitim",
@@ -25,6 +25,24 @@
       }
     ],
     "deneyim": [
+      {
+        "baslik": "Tez Öğrencisi (SAYZEK-ATP 2026–2027)",
+        "kurum": "SAYZEK Akademik Tez Programı · Bolu Abant İzzet Baysal Üniversitesi",
+        "donem": "Kasım 2026 – Devam",
+        "maddeler": [
+          "\"Büyük Dil Modelleri ile Açık Kaynak Metin Verisinden Karar Destek Brifingi Üretilmesi\" konulu tez; akademik danışman ve SAYZEK sektör mentörü eşliğinde, EVREN platformu altyapısıyla.",
+          "Türkçe açık kaynak metinlerden varlık ve olay çıkaran, zaman çizelgesi kuran, çelişkileri işaretleyen ve her iddiayı kaynak pasaja bağlayan LLM/RAG tabanlı brifing prototipi; afet ve kriz alanında 6 senaryo ve 41 vaka kartıyla değerlendirme kümesi hazırlanıyor."
+        ]
+      },
+      {
+        "baslik": "Araştırmacı Öğrenci & LLM Takım Lideri",
+        "kurum": "BAİBÜ Yapay Zekâ Araştırma Grubu",
+        "donem": "Eylül 2026 – Devam",
+        "maddeler": [
+          "Bilgisayar Mühendisliği bölümü altında yarışma, savunma sanayii, sanayi iş birliği ve akademik yayın odaklı araştırma grubunda LLM takımını yönetme (TEKNOFEST, diğer yarışmalar ve BAP projeleri).",
+          "Grubun kuruluş sürecinde görev alma: logo ve görsel kimlik, LinkedIn sayfası, üye alım formu ve araştırmada yapay zekâ kullanımını anlatan Instagram video serisi."
+        ]
+      },
       {
         "baslik": "Eğitmen",
         "kurum": "DENEYAP Türkiye",
@@ -68,6 +86,14 @@
     ],
     "proje": [
       {
+        "ad": "Deprem Sonrası Uydu Görüntülerinden Kanıta Dayalı Hasar Raporlama",
+        "teknolojiler": "Python, VLM, RAG, ChangeOS, Gemini API, Qwen3-VL, LaTeX",
+        "maddeler": [
+          "2023 Kahramanmaraş depremleri uydu görüntülerinde üç VLM ailesinin hasar raporlarını beş kollu tek değişkenli tasarımla karşılaştırma: görüntü modeli çıktısı, mevzuat tabanlı bilgi erişimi ve \"bilinmiyor\" kuralının katkısı.",
+          "Atıf isabetinin farklı model ailelerinden üç hakem modelle kör değerlendirilmesi ve negatif kontrollerle hakem yanlılığının ölçülmesi; deneyler tamamlandı, makale yazım aşamasında."
+        ]
+      },
+      {
         "ad": "Solar-XAI-Forecasting (Bitirme Projesi)",
         "teknolojiler": "Python, PatchTST, Autoformer, PyTorch, XAI",
         "maddeler": [
@@ -87,6 +113,13 @@
         "teknolojiler": "Python, Pandas, Scikit-Learn",
         "maddeler": [
           "Dengesiz veri setinde model performansını incelemek amacıyla Wavelet ve Hampel dâhil 12 farklı filtre, çeşitli makine öğrenmesi modelleriyle karşılaştırıldı."
+        ]
+      },
+      {
+        "ad": "Türk Yemeği Tanıma",
+        "teknolojiler": "Python, PyTorch, PySide6, Scikit-Learn",
+        "maddeler": [
+          "Sıfırdan eğitilen sade CNN ile 34 sınıflı Türk yemeği tanıma (test doğruluğu 0,753, ilk 3 doğruluğu 0,910); kopya temizliği, güven aralıkları ve kalibrasyonla raporlandı, kamera destekli masaüstü uygulaması geliştirildi."
         ]
       },
       {
@@ -133,18 +166,26 @@
         "deger": "Pandas, NumPy, Scikit-Learn, PyTorch, TensorFlow, LightGBM, 1D-CNN, LSTM, XAI (SHAP), SciPy, PyWavelets"
       },
       {
+        "ad": "LLM & RAG",
+        "deger": "RAG, hibrit erişim (BM25 + yoğun vektör), Qdrant, görsel-dil modelleri (VLM), LLM-as-a-judge, Gemini/OpenAI API, Hugging Face"
+      },
+      {
         "ad": "Diller",
         "deger": "Python, SQL, C/C++, Java"
       },
       {
         "ad": "Araçlar & Ortamlar",
-        "deger": "Git/GitHub, Linux Sistem Yönetimi, Virtualization (UTM/Ubuntu/Kali)"
+        "deger": "Git/GitHub, Linux Sistem Yönetimi, Virtualization (UTM/Ubuntu/Kali), LaTeX"
       }
     ],
     "diger": [
       {
         "ad": "Diller",
         "deger": "Türkçe (Ana Dil), İngilizce (B1)"
+      },
+      {
+        "ad": "Sınavlar",
+        "deger": "ALES 2026/3 (29 Kasım 2026): Sayısal 85,97 (156.258 aday arasında 2.750.), Eşit Ağırlık 85,56 (1.843.), Sözel 84,02 (4.513.)"
       },
       {
         "ad": "Sertifikalar",
@@ -154,7 +195,7 @@
   },
   "en": {
     "unvan": "Data Scientist & Machine Learning Engineering Student",
-    "ozet": "Senior Computer Engineering student specializing in Data Science and Machine Learning. Experienced in developing end-to-end data pipelines and designing MLOps workflows using various machine learning and deep learning algorithms.",
+    "ozet": "Senior Computer Engineering student specializing in Data Science and Machine Learning. I work on end-to-end data pipelines, explainable AI, and source-grounded LLM/RAG and vision-language model (VLM) systems. I am a student in the SAYZEK Academic Thesis Program (2026–2027) and lead the LLM team of the BAİBÜ AI Research Group.",
     "bolumler": {
       "ozet": "Summary",
       "egitim": "Education",
@@ -172,6 +213,24 @@
       }
     ],
     "deneyim": [
+      {
+        "baslik": "Thesis Student (SAYZEK-ATP 2026–2027)",
+        "kurum": "SAYZEK Academic Thesis Program · Bolu Abant İzzet Baysal University",
+        "donem": "Nov 2026 – Present",
+        "maddeler": [
+          "Thesis on \"Generating Decision-Support Briefings from Open-Source Text Data with Large Language Models\", with an academic advisor and a SAYZEK industry mentor, using the EVREN platform.",
+          "LLM/RAG briefing prototype that extracts entities and events from Turkish open-source texts, builds a timeline, flags contradictions and links every claim to its source passage; building an evaluation set of 6 scenarios and 41 case cards in the disaster and crisis domain."
+        ]
+      },
+      {
+        "baslik": "Research Student & LLM Team Lead",
+        "kurum": "BAİBÜ AI Research Group",
+        "donem": "Sep 2026 – Present",
+        "maddeler": [
+          "Leading the LLM team of a research group under the Department of Computer Engineering focused on competitions, defense industry, industry collaboration and academic publishing (TEKNOFEST, other competitions and university-funded BAP projects).",
+          "Took part in setting up the group: logo and visual identity, LinkedIn page, member recruitment form and an Instagram video series on using AI in research."
+        ]
+      },
       {
         "baslik": "Instructor",
         "kurum": "DENEYAP Türkiye",
@@ -216,6 +275,14 @@
     ],
     "proje": [
       {
+        "ad": "Evidence-Based Damage Reporting from Post-Earthquake Satellite Imagery",
+        "teknolojiler": "Python, VLM, RAG, ChangeOS, Gemini API, Qwen3-VL, LaTeX",
+        "maddeler": [
+          "Compared damage reports from three VLM families on satellite imagery of the 2023 Kahramanmaraş earthquakes with a five-arm, single-factor design isolating the image-model output, regulation-based retrieval and an 'unknown' rule.",
+          "Citation accuracy judged blind by three judge models from different families, with negative controls to measure judge bias; experiments complete, paper in preparation."
+        ]
+      },
+      {
         "ad": "Solar-XAI-Forecasting (Senior Capstone Project)",
         "teknolojiler": "Python, PatchTST, Autoformer, PyTorch, XAI",
         "maddeler": [
@@ -236,6 +303,13 @@
         "teknolojiler": "Python, Pandas, Scikit-Learn",
         "maddeler": [
           "Applied 12 distinct filters (including Wavelet and Hampel) to stabilize decision boundaries on imbalanced datasets."
+        ]
+      },
+      {
+        "ad": "Turkish Food Recognition",
+        "teknolojiler": "Python, PyTorch, PySide6, Scikit-Learn",
+        "maddeler": [
+          "34-class Turkish food recognition with a plain CNN trained from scratch (test accuracy 0.753, top-3 accuracy 0.910); reported with duplicate removal, confidence intervals and calibration, plus a camera-enabled desktop app."
         ]
       },
       {
@@ -282,18 +356,26 @@
         "deger": "Pandas, NumPy, Scikit-Learn, PyTorch, TensorFlow, LightGBM, 1D-CNN, LSTM, XAI (SHAP), SciPy, PyWavelets"
       },
       {
+        "ad": "LLM & RAG",
+        "deger": "RAG, hybrid retrieval (BM25 + dense), Qdrant, vision-language models (VLM), LLM-as-a-judge, Gemini/OpenAI API, Hugging Face"
+      },
+      {
         "ad": "Languages",
         "deger": "Python, SQL, C/C++, Java"
       },
       {
         "ad": "Tools & Environments",
-        "deger": "Git/GitHub, Linux System Administration, Virtualization (UTM/Ubuntu/Kali)"
+        "deger": "Git/GitHub, Linux System Administration, Virtualization (UTM/Ubuntu/Kali), LaTeX"
       }
     ],
     "diger": [
       {
         "ad": "Languages",
         "deger": "Turkish (Native), English (B1)"
+      },
+      {
+        "ad": "Exams",
+        "deger": "ALES 2026/3 (Turkish graduate entrance exam, 29 Nov 2026): Quantitative 85.97 (rank 2,750 of 156,258), Equally Weighted 85.56 (rank 1,843), Verbal 84.02 (rank 4,513)"
       },
       {
         "ad": "Certificates",
