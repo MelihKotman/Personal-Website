@@ -52,7 +52,15 @@
         ]
       },
       {
-        "baslik": "Lisans Araştırmacısı (Staj)",
+        "baslik": "Lisans Araştırmacısı (Staj II)",
+        "kurum": "Bolu Abant İzzet Baysal Üniversitesi",
+        "donem": "Ağustos 2026",
+        "maddeler": [
+          "Python, R ve SQL kullanılarak olasılık, istatistiksel çıkarım, lineer cebir ve kalkülüs temellerini kapsayan yapılandırılmış bir öz-çalışma müfredatı (DS-Mastery-Journey) geliştirildi; notebook tabanlı laboratuvar çalışmaları hazırlandı."
+        ]
+      },
+      {
+        "baslik": "Lisans Araştırmacısı (Staj I)",
         "kurum": "Bolu Abant İzzet Baysal Üniversitesi",
         "donem": "Ocak 2026 – Şubat 2026",
         "maddeler": [
@@ -222,7 +230,15 @@
         ]
       },
       {
-        "baslik": "Undergraduate Researcher (Internship)",
+        "baslik": "Undergraduate Researcher (Internship II)",
+        "kurum": "Bolu Abant Izzet Baysal University",
+        "donem": "Aug 2026",
+        "maddeler": [
+          "A structured self-study curriculum (DS-Mastery-Journey) covering the fundamentals of probability, statistical inference, linear algebra, and calculus was developed using Python, R, and SQL; notebook-based lab exercises were prepared."
+        ]
+      },
+      {
+        "baslik": "Undergraduate Researcher (Internship I)",
         "kurum": "Bolu Abant Izzet Baysal University",
         "donem": "Jan 2026 – Feb 2026",
         "maddeler": [
