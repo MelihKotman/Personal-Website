@@ -15,7 +15,7 @@
       "proje": "Projeler",
       "yayin": "Yayınlar",
       "yetkinlik": "Yetkinlikler",
-      "diger": "Sertifikalar, Sınavlar ve Diller"
+      "diger": "Sınavlar ve Diller"
     },
     "egitim": [
       {
@@ -52,15 +52,7 @@
         ]
       },
       {
-        "baslik": "Lisans Araştırmacısı (Staj II)",
-        "kurum": "Bolu Abant İzzet Baysal Üniversitesi",
-        "donem": "Ağustos 2026",
-        "maddeler": [
-          "Python, R ve SQL kullanılarak olasılık, istatistiksel çıkarım, lineer cebir ve kalkülüs temellerini kapsayan yapılandırılmış bir öz-çalışma müfredatı (DS-Mastery-Journey) geliştirildi; notebook tabanlı laboratuvar çalışmaları hazırlandı."
-        ]
-      },
-      {
-        "baslik": "Lisans Araştırmacısı (Staj I)",
+        "baslik": "Lisans Araştırmacısı (Staj)",
         "kurum": "Bolu Abant İzzet Baysal Üniversitesi",
         "donem": "Ocak 2026 – Şubat 2026",
         "maddeler": [
@@ -106,13 +98,6 @@
         "teknolojiler": "Python, FastAPI, Next.js, LightGBM, TimescaleDB",
         "maddeler": [
           "Gerçek zamanlı enerji tüketimi tahmini ve anomali tespiti için LightGBM, FastAPI, Next.js ve TimescaleDB tabanlı uçtan uca veri pipeline’ı geliştirildi; model açıklanabilirliği dashboard’a entegre edildi."
-        ]
-      },
-      {
-        "ad": "Tabular Verilerde Sinyal İşleme ve Uyku Bozukluğu Analizi",
-        "teknolojiler": "Python, Pandas, Scikit-Learn",
-        "maddeler": [
-          "Dengesiz veri setinde model performansını incelemek amacıyla Wavelet ve Hampel dâhil 12 farklı filtre, çeşitli makine öğrenmesi modelleriyle karşılaştırıldı."
         ]
       },
       {
@@ -175,7 +160,7 @@
       },
       {
         "ad": "Araçlar & Ortamlar",
-        "deger": "Git/GitHub, Linux Sistem Yönetimi, Virtualization (UTM/Ubuntu/Kali), LaTeX"
+        "deger": "Git/GitHub, LaTeX"
       }
     ],
     "diger": [
@@ -186,10 +171,6 @@
       {
         "ad": "Sınavlar",
         "deger": "ALES 2026/3 (29 Kasım 2026): Sayısal 85,97 (156.258 aday arasında 2.750.), Eşit Ağırlık 85,56 (1.843.), Sözel 84,02 (4.513.)"
-      },
-      {
-        "ad": "Sertifikalar",
-        "deger": "Python Programlama 101-401 (Turkcell Geleceği Yazanlar), Veri Analizi Okulu Katılım Belgesi ve Başarı Belgesi (Nüfus ve Sosyal Araştırmalar Enstitüsü - Marmara Üniversitesi)."
       }
     ]
   },
@@ -203,7 +184,7 @@
       "proje": "Projects",
       "yayin": "Publications",
       "yetkinlik": "Technical Skills",
-      "diger": "Certificates, Exams and Languages"
+      "diger": "Exams and Languages"
     },
     "egitim": [
       {
@@ -241,15 +222,7 @@
         ]
       },
       {
-        "baslik": "Undergraduate Researcher (Internship II)",
-        "kurum": "Bolu Abant Izzet Baysal University",
-        "donem": "Aug 2026",
-        "maddeler": [
-          "A structured self-study curriculum (DS-Mastery-Journey) covering the fundamentals of probability, statistical inference, linear algebra, and calculus was developed using Python, R, and SQL; notebook-based lab exercises were prepared."
-        ]
-      },
-      {
-        "baslik": "Undergraduate Researcher (Internship I)",
+        "baslik": "Undergraduate Researcher (Internship)",
         "kurum": "Bolu Abant Izzet Baysal University",
         "donem": "Jan 2026 – Feb 2026",
         "maddeler": [
@@ -296,13 +269,6 @@
         "maddeler": [
           "Engineered an end-to-end data pipeline simulating smart meter data for real-time energy consumption forecasting and anomaly detection.",
           "Performed time-series forecasting via LightGBM and reflected live feature importance to an interactive SaaS dashboard using XAI techniques."
-        ]
-      },
-      {
-        "ad": "Signal Processing and Sleep Disorder Analysis on Tabular Data",
-        "teknolojiler": "Python, Pandas, Scikit-Learn",
-        "maddeler": [
-          "Applied 12 distinct filters (including Wavelet and Hampel) to stabilize decision boundaries on imbalanced datasets."
         ]
       },
       {
@@ -365,7 +331,7 @@
       },
       {
         "ad": "Tools & Environments",
-        "deger": "Git/GitHub, Linux System Administration, Virtualization (UTM/Ubuntu/Kali), LaTeX"
+        "deger": "Git/GitHub, LaTeX"
       }
     ],
     "diger": [
@@ -376,10 +342,6 @@
       {
         "ad": "Exams",
         "deger": "ALES 2026/3 (Turkish graduate entrance exam, 29 Nov 2026): Quantitative 85.97 (rank 2,750 of 156,258), Equally Weighted 85.56 (rank 1,843), Verbal 84.02 (rank 4,513)"
-      },
-      {
-        "ad": "Certificates",
-        "deger": "Python Programming 101-401 (Turkcell Gelecegi Yazanlar), Data Analysis School Certificate of Participation and Achievement (Institute of Population and Social Research - Marmara University)."
       }
     ]
   }
